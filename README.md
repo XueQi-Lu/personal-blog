@@ -9,6 +9,22 @@
 - Markdown 文章、代码高亮、阅读时间、上一篇 / 下一篇。
 - 后台支持文章增删改、草稿 / 发布 / 定时发布、封面上传、分类与标签管理。
 
+## 预览
+
+| 首页 · 桌面 | 首页 · 手机 |
+| --- | --- |
+| ![首页桌面](docs/preview/01-home-desktop.webp) | ![首页手机](docs/preview/02-home-mobile.webp) |
+
+| 文章详情 | 文章列表 · 手机 |
+| --- | --- |
+| ![文章详情](docs/preview/03-post-desktop.webp) | ![文章列表手机](docs/preview/04-posts-mobile.webp) |
+
+| 后台概览 | Markdown 编辑器 |
+| --- | --- |
+| ![后台概览](docs/preview/05-admin-dashboard.webp) | ![编辑器](docs/preview/06-admin-editor.webp) |
+
+> 截图存放在 `docs/preview/`（WebP，仅供文档展示，不参与站点构建）。
+
 ## 技术栈
 
 | 层 | 选择 |
@@ -163,6 +179,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 ```
 .
+├── docs/preview/              # README 截图（WebP，不参与构建）
 ├── prisma/
 │   ├── schema.prisma          # Post / Category / Tag / SiteSetting
 │   ├── migrations/            # 数据库迁移
