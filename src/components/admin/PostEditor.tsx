@@ -6,8 +6,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { BookmarkDoodle, ClockDoodle } from "@/components/site/Doodles";
 import { savePostAction, type PostFormState } from "@/lib/actions/posts";
-import { estimateReadingTime, slugify } from "@/lib/utils";
+import { cn, estimateReadingTime, slugify } from "@/lib/utils";
 
 export type EditorPost = {
   id: string;
@@ -83,50 +84,59 @@ export function PostEditor({
     <form action={formAction} className="pb-24">
       {post?.id && <input type="hidden" name="id" value={post.id} />}
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line/40 pb-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="eyebrow text-cyan">
-            {post ? "MISSION LOG · EDIT ENTRY" : "MISSION LOG · NEW ENTRY"}
-          </p>
-          <h1 className="mt-1 font-display text-2xl text-fg">
+          <h1 className="font-brush text-[2rem] leading-none text-fg sm:text-[2.3rem]">
             {post ? "编辑文章" : "新建文章"}
           </h1>
+          <p className="hand mt-2 text-[17px] text-muted">
+            {post ? "edit · 再改一笔" : "new entry · 写下新的一页"}
+          </p>
         </div>
         <div className="flex items-center gap-2">
-          <Link href="/admin/posts" className="btn-ghost text-xs">
+          <Link href="/admin/posts" className="btn-ghost">
             取消
           </Link>
-          <button type="submit" disabled={pending} className="btn-primary text-xs disabled:opacity-60">
+          <button type="submit" disabled={pending} className="btn-primary disabled:opacity-60">
             {pending ? "保存中…" : "保存文章"}
           </button>
         </div>
       </div>
 
       {state?.error && (
-        <p role="alert" className="mb-5 border border-cyan bg-cyan/10 px-4 py-3 font-mono text-sm text-cyan">
+        <p
+          role="alert"
+          className="note mb-5 !border-accent/30 !bg-accent/10 px-4 py-3 text-[13px] text-accent"
+        >
           {state.error}
         </p>
       )}
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_320px]">
+      <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
         {/* Main column */}
-        <div className="space-y-5">
-          <div className="panel p-5">
-            <label htmlFor="title" className="label">
-              标题 <span className="text-pink">*</span>
-            </label>
-            <input
-              id="title"
-              name="title"
-              value={title}
-              onChange={(e) => onTitleChange(e.target.value)}
-              required
-              maxLength={160}
-              placeholder="给这篇文章起一个标题"
-              className="field !text-lg !font-semibold"
+        <div className="min-w-0 space-y-6">
+          <div className="card relative space-y-4 p-5">
+            <span
+              aria-hidden
+              className="tape absolute -right-3 -top-2.5 h-5 w-[66px] rotate-[11deg] opacity-80"
             />
+            <div>
+              <label htmlFor="title" className="label">
+                标题 <span className="text-accent">*</span>
+              </label>
+              <input
+                id="title"
+                name="title"
+                value={title}
+                onChange={(e) => onTitleChange(e.target.value)}
+                required
+                maxLength={160}
+                placeholder="给这一页起个名字"
+                className="field !bg-brush !text-[1.35rem] !leading-tight"
+              />
+            </div>
 
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="slug" className="label">
                   Slug / 链接别名
@@ -142,7 +152,7 @@ export function PostEditor({
                   placeholder="auto-generated-from-title"
                   className="field font-mono !text-xs"
                 />
-                <p className="mt-1.5 text-[11px] text-muted/80">留空或重复时会自动处理。</p>
+                <p className="mt-1.5 text-[12px] text-muted">留空或重复时会自动处理。</p>
               </div>
               <div>
                 <label htmlFor="excerpt" className="label">
@@ -160,9 +170,9 @@ export function PostEditor({
             </div>
           </div>
 
-          <div className="panel overflow-hidden">
-            <div className="flex items-center justify-between gap-2 border-b border-line/40 px-4 py-2.5">
-              <div className="flex gap-1">
+          <div className="card overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-line/20 px-4 py-2.5">
+              <div className="flex gap-1.5">
                 {(
                   [
                     ["write", "编辑"],
@@ -173,11 +183,12 @@ export function PostEditor({
                     key={key}
                     type="button"
                     onClick={() => setTab(key)}
-                    className={
+                    className={cn(
+                      "pill",
                       tab === key
-                        ? "border border-cyan bg-cyan px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-bg-soft"
-                        : "border border-transparent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:border-line/40 hover:text-fg"
-                    }
+                        ? "!border-transparent !bg-accent !text-[#fdfbf6]"
+                        : "pill-ink opacity-80",
+                    )}
                   >
                     {label}
                   </button>
@@ -189,8 +200,8 @@ export function PostEditor({
                     key={tool.label}
                     type="button"
                     onClick={tool.run}
-                    className="border border-line/40 bg-panel px-1.5 py-1 font-mono text-[11px] text-muted transition-colors hover:border-line hover:bg-fg hover:text-bg"
                     title={tool.label}
+                    className="rounded-[6px_3px_7px_4px] border border-line/25 bg-bg-soft px-2 py-1 font-mono text-[11.5px] text-muted transition-colors hover:border-azure hover:bg-panel hover:text-fg"
                   >
                     {tool.label}
                   </button>
@@ -208,33 +219,37 @@ export function PostEditor({
                 rows={26}
                 spellCheck={false}
                 placeholder={"在这里用 Markdown 写作…\n\n## 小标题\n\n正文、`代码`、[链接](https://example.com)、列表、引用都可以。"}
-                className="min-h-[520px] w-full resize-y bg-transparent px-5 py-4 font-mono text-[13px] leading-relaxed text-fg/90 outline-none placeholder:text-muted/40"
+                className="ruled min-h-[520px] w-full resize-y bg-transparent px-5 py-4 text-[13.5px] leading-[32px] text-fg/90 outline-none placeholder:text-muted/50"
               />
             ) : (
               <>
                 <input type="hidden" name="content" value={content} />
-                <div className="min-h-[520px] max-h-[720px] overflow-y-auto px-5 py-4">
+                <div className="ruled min-h-[520px] max-h-[720px] overflow-y-auto px-5 py-4">
                   {content.trim() ? (
-                    <div className="prose-cyber">
+                    <div className="prose-journal">
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
                     </div>
                   ) : (
-                    <p className="text-sm text-muted/80">还没有内容。切回「编辑」开始写作。</p>
+                    <p className="text-sm text-muted">还没有内容。切回「编辑」开始写作。</p>
                   )}
                 </div>
               </>
             )}
 
-            <div className="flex items-center justify-between border-t border-line/20 px-4 py-2 font-mono text-[11px] text-muted/85">
+            <div className="flex items-center justify-between border-t border-dashed border-line/20 px-4 py-2 text-[12px] text-muted">
               <span>{content.length} 字符</span>
-              <span>约 {readingTime} 分钟阅读</span>
+              <span className="hand text-[16px]">约 {readingTime} 分钟读完</span>
             </div>
           </div>
         </div>
 
         {/* Sidebar */}
-        <aside className="space-y-5">
-          <div className="panel space-y-4 p-5">
+        <aside className="min-w-0 space-y-6">
+          <div className="card space-y-4 p-5">
+            <p className="flex items-center gap-2 font-brush text-[1.15rem] text-fg">
+              <ClockDoodle className="h-4 w-4 text-azure" />
+              状态与时间
+            </p>
             <div>
               <label htmlFor="status" className="label">
                 状态
@@ -262,13 +277,17 @@ export function PostEditor({
                 defaultValue={post?.publishedAtLocal ?? ""}
                 className="field !text-xs"
               />
-              <p className="mt-1.5 text-[11px] leading-relaxed text-muted/80">
+              <p className="mt-1.5 text-[12px] leading-[1.85] text-muted">
                 按北京时间（UTC+8）填写。留空时，发布状态下会自动使用当前时间；未来时间即定时发布。
               </p>
             </div>
           </div>
 
-          <div className="panel space-y-4 p-5">
+          <div className="card space-y-4 p-5">
+            <p className="flex items-center gap-2 font-brush text-[1.15rem] text-fg">
+              <BookmarkDoodle className="h-4 w-4 text-accent" />
+              归类
+            </p>
             <div>
               <label htmlFor="categoryId" className="label">
                 分类
@@ -291,24 +310,28 @@ export function PostEditor({
             <div>
               <span className="label">标签</span>
               {tags.length === 0 ? (
-                <p className="text-[11px] text-muted/80">
-                  还没有标签，<Link href="/admin/tags" className="text-cyan">去创建</Link>。
+                <p className="text-[12px] text-muted">
+                  还没有标签，
+                  <Link href="/admin/tags" className="text-accent hover:underline">
+                    去创建
+                  </Link>
+                  。
                 </p>
               ) : (
-                <div className="max-h-44 space-y-1.5 overflow-y-auto pr-1">
+                <div className="max-h-44 space-y-1 overflow-y-auto pr-1">
                   {tags.map((tag) => (
                     <label
                       key={tag.id}
-                      className="flex cursor-pointer items-center gap-2 rounded-none px-2 py-1.5 text-xs text-fg/80 hover:bg-bg-soft"
+                      className="flex cursor-pointer items-center gap-2 rounded-[8px_3px_9px_4px] px-2 py-1.5 text-[13px] text-fg/85 transition-colors hover:bg-bg-soft"
                     >
                       <input
                         type="checkbox"
                         name="tagIds"
                         value={tag.id}
                         defaultChecked={post?.tagIds.includes(tag.id)}
-                        className="h-3.5 w-3.5 accent-[rgb(var(--c-cyan))]"
+                        className="h-3.5 w-3.5 accent-[rgb(var(--c-accent))]"
                       />
-                      #{tag.name}
+                      <span className="font-brush text-[15px]">#{tag.name}</span>
                     </label>
                   ))}
                 </div>
@@ -316,7 +339,7 @@ export function PostEditor({
             </div>
           </div>
 
-          <div className="panel p-5">
+          <div className="card p-5">
             <ImageUploader
               name="coverImage"
               defaultValue={post?.coverImage ?? ""}
@@ -327,12 +350,12 @@ export function PostEditor({
       </div>
 
       {/* Mobile sticky save */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line/60 bg-bg-soft p-3 xl:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line/20 bg-panel/95 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md xl:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-1">
-          <span className="text-[11px] text-muted">
+          <span className="text-[12px] text-muted">
             {status === "PUBLISHED" ? "发布后可见" : "草稿不会出现在前台"}
           </span>
-          <button type="submit" disabled={pending} className="btn-primary text-xs disabled:opacity-60">
+          <button type="submit" disabled={pending} className="btn-primary disabled:opacity-60">
             {pending ? "保存中…" : "保存文章"}
           </button>
         </div>

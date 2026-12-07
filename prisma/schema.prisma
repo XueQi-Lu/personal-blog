@@ -69,7 +69,7 @@ model SiteSetting {
   id          String   @id @default("site")
   siteName    String   @default("雪の間")
   siteNameEn  String   @default("YUKI NO MA")
-  tagline     String   @default("在星图与代码之间，记录一些想法。")
+  tagline     String   @default("在代码与生活之间，记录一些温柔的碎片。")
   description String?
   avatarUrl   String?
   heroImage   String?

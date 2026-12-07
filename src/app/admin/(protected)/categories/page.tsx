@@ -21,31 +21,32 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
 
   return (
     <div className="space-y-6">
-      <header className="border-b border-line/30 pb-4">
-        <p className="eyebrow text-cyan">TOPICS / MANAGER</p>
-        <h1 className="mt-1 font-display text-2xl text-fg">分类管理</h1>
-        <p className="mt-1 font-mono text-[10px] text-muted">
-          TOTAL {String(categories.length).padStart(2, "0")}
+      <header>
+        <h1 className="font-brush text-[2rem] leading-none text-fg sm:text-[2.3rem]">分类管理</h1>
+        <p className="hand mt-2 text-[17px] text-muted">
+          topics · 共 {String(categories.length).padStart(2, "0")} 类
         </p>
       </header>
 
       {sp.error && (
-        <div className="border border-cyan/60 bg-cyan/10 px-4 py-3 font-mono text-[11px] text-cyan">
+        <div className="note !border-accent/30 !bg-accent/10 px-4 py-3 text-[13px] text-accent">
           {sp.error}
         </div>
       )}
       {sp.ok && (
-        <div className="border border-line/40 bg-panel px-4 py-3 font-mono text-[11px] text-fg">
-          操作成功。
-        </div>
+        <div className="note -rotate-[0.4deg] px-4 py-3 text-[13px] text-fg">操作成功。</div>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
-        <form action={createCategoryAction} className="panel h-fit space-y-3 p-5">
-          <p className="font-display text-sm text-fg">新建分类</p>
+      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+        <form action={createCategoryAction} className="card relative h-fit space-y-3.5 p-5">
+          <span
+            aria-hidden
+            className="tape absolute -right-3 -top-2 h-4 w-[56px] rotate-[12deg] opacity-80"
+          />
+          <p className="font-brush text-[1.15rem] text-fg">新建分类</p>
           <div>
             <label htmlFor="new-name" className="label">
-              名称 <span className="text-pink">*</span>
+              名称 <span className="text-accent">*</span>
             </label>
             <input id="new-name" name="name" required maxLength={40} placeholder="例如：前端开发" className="field" />
           </div>
@@ -61,16 +62,16 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
             </label>
             <textarea id="new-desc" name="description" rows={2} className="field resize-none" />
           </div>
-          <button type="submit" className="btn-primary w-full text-xs">
+          <button type="submit" className="btn-primary w-full">
             创建分类
           </button>
         </form>
 
-        <div className="panel overflow-hidden">
+        <div className="card overflow-hidden">
           {categories.length === 0 ? (
             <div className="px-5 py-16 text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-cyan">EMPTY INDEX</p>
-              <p className="mt-3 text-sm text-muted">还没有分类。</p>
+              <p className="hand text-[20px] text-accent">还没有分类</p>
+              <p className="mt-2 text-sm text-muted">左边新建一个，文章就有地方住了。</p>
             </div>
           ) : (
             <ul className="divide-y divide-line/10">
@@ -79,17 +80,17 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
                   <details className="group">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-fg">{cat.name}</p>
-                        <p className="mt-0.5 font-mono text-[10px] text-muted">
+                        <p className="truncate font-brush text-[18px] text-fg">{cat.name}</p>
+                        <p className="mt-0.5 text-[12px] text-muted">
                           /{cat.slug} · {cat._count.posts} 篇文章
                         </p>
                       </div>
-                      <span className="shrink-0 border border-line/30 bg-panel px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-fg transition-colors group-open:border-cyan/60 group-open:text-cyan">
+                      <span className="pill shrink-0 group-open:!bg-accent group-open:!text-[#fdfbf6]">
                         编辑 / 删除
                       </span>
                     </summary>
 
-                    <div className="mt-4 grid gap-4 border border-line/25 bg-bg-soft/60 p-4 md:grid-cols-[1fr_1fr_auto]">
+                    <div className="mt-4 grid gap-4 rounded-[12px_5px_14px_6px] border border-dashed border-line/25 bg-bg-soft/70 p-4 md:grid-cols-[1fr_1fr_auto]">
                       <form action={updateCategoryAction} className="contents">
                         <input type="hidden" name="id" value={cat.id} />
                         <div>
@@ -123,7 +124,7 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
                           />
                         </div>
                         <div className="flex items-end">
-                          <button type="submit" className="btn-primary !py-2 text-xs">
+                          <button type="submit" className="btn-primary">
                             保存
                           </button>
                         </div>
@@ -135,7 +136,7 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
                           fields={{ id: cat.id }}
                           confirmText={`确定删除分类「${cat.name}」吗？该分类下的文章会变成「未分类」，不会被删除。`}
                         >
-                          <button type="submit" className="btn-danger !py-2 text-xs">
+                          <button type="submit" className="btn-danger">
                             删除分类
                           </button>
                         </ConfirmSubmit>

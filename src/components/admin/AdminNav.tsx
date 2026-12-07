@@ -3,49 +3,58 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import {
+  BookmarkDoodle,
+  GearDoodle,
+  GridDoodle,
+  Heart,
+  NoteDoodle,
+} from "@/components/site/Doodles";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
-  { href: "/admin", label: "概览", code: "01", en: "DASH", exact: true },
-  { href: "/admin/posts", label: "文章", code: "02", en: "POSTS" },
-  { href: "/admin/categories", label: "分类", code: "03", en: "CATS" },
-  { href: "/admin/tags", label: "标签", code: "04", en: "TAGS" },
-  { href: "/admin/settings", label: "站点设置", code: "05", en: "CONFIG" },
+  { href: "/admin", label: "概览", en: "desk", Icon: GridDoodle, exact: true },
+  { href: "/admin/posts", label: "文章", en: "notes", Icon: NoteDoodle },
+  { href: "/admin/categories", label: "分类", en: "topics", Icon: BookmarkDoodle },
+  { href: "/admin/tags", label: "标签", en: "sticks", Icon: Heart },
+  { href: "/admin/settings", label: "站点设置", en: "setup", Icon: GearDoodle },
 ];
 
 export function AdminNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="space-y-1">
-      {ITEMS.map((item) => {
-        const active = item.exact
-          ? pathname === item.href
-          : pathname.startsWith(item.href);
+    <nav className="space-y-1.5">
+      {ITEMS.map(({ href, label, en, Icon, exact }) => {
+        const active = exact ? pathname === href : pathname.startsWith(href);
         return (
           <Link
-            key={item.href}
-            href={item.href}
+            key={href}
+            href={href}
             className={cn(
-              "group relative flex items-center justify-between border-l-2 px-3 py-2.5 transition-colors",
+              "group relative flex items-center gap-2.5 rounded-full px-3 py-2 transition-colors",
               active
-                ? "border-cyan bg-bg-soft text-fg"
-                : "border-transparent text-muted hover:bg-bg-soft hover:text-fg",
+                ? "bg-[#f2eee2]/10 text-[#fbf7ec]"
+                : "text-[#f2eee2]/60 hover:bg-[#f2eee2]/5 hover:text-[#fbf7ec]",
             )}
           >
-            <span className="flex items-center gap-2.5">
-              <span className={cn("font-mono text-[8px]", active ? "text-cyan" : "text-muted/50")}>
-                {item.code}
-              </span>
-              <span className="font-mono text-[12px]">{item.label}</span>
+            {active && (
+              <span
+                aria-hidden
+                className="absolute -left-1 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-accent"
+              />
+            )}
+            <Icon className={cn("h-4 w-4 shrink-0", active && "text-accent")} />
+            <span className="min-w-0 flex-1 truncate font-brush text-[15px] leading-none">
+              {label}
             </span>
             <span
               className={cn(
-                "font-mono text-[8px] uppercase tracking-[0.16em]",
-                active ? "text-cyan" : "text-muted/35 group-hover:text-cyan/70",
+                "hand shrink-0 text-[14px] leading-none",
+                active ? "text-[#f2eee2]/70" : "text-[#f2eee2]/30",
               )}
             >
-              {item.en}
+              {en}
             </span>
           </Link>
         );

@@ -17,31 +17,32 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
 
   return (
     <div className="space-y-6">
-      <header className="border-b border-line/30 pb-4">
-        <p className="eyebrow text-cyan">TAGS / MANAGER</p>
-        <h1 className="mt-1 font-display text-2xl text-fg">标签管理</h1>
-        <p className="mt-1 font-mono text-[10px] text-muted">
-          TOTAL {String(tags.length).padStart(2, "0")}
+      <header>
+        <h1 className="font-brush text-[2rem] leading-none text-fg sm:text-[2.3rem]">标签管理</h1>
+        <p className="hand mt-2 text-[17px] text-muted">
+          stickers · 共 {String(tags.length).padStart(2, "0")} 张贴纸
         </p>
       </header>
 
       {sp.error && (
-        <div className="border border-cyan/60 bg-cyan/10 px-4 py-3 font-mono text-[11px] text-cyan">
+        <div className="note !border-accent/30 !bg-accent/10 px-4 py-3 text-[13px] text-accent">
           {sp.error}
         </div>
       )}
       {sp.ok && (
-        <div className="border border-line/40 bg-panel px-4 py-3 font-mono text-[11px] text-fg">
-          操作成功。
-        </div>
+        <div className="note -rotate-[0.4deg] px-4 py-3 text-[13px] text-fg">操作成功。</div>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
-        <form action={createTagAction} className="panel h-fit space-y-3 p-5">
-          <p className="font-display text-sm text-fg">新建标签</p>
+      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+        <form action={createTagAction} className="card relative h-fit space-y-3.5 p-5">
+          <span
+            aria-hidden
+            className="tape tape-blue absolute -left-3 -top-2 h-4 w-[56px] rotate-[-12deg] opacity-85"
+          />
+          <p className="font-brush text-[1.15rem] text-fg">新建标签</p>
           <div>
             <label htmlFor="new-tag-name" className="label">
-              名称 <span className="text-pink">*</span>
+              名称 <span className="text-accent">*</span>
             </label>
             <input
               id="new-tag-name"
@@ -58,38 +59,36 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
             </label>
             <input id="new-tag-slug" name="slug" placeholder="react" className="field !text-xs" />
           </div>
-          <button type="submit" className="btn-primary w-full text-xs">
+          <button type="submit" className="btn-primary w-full">
             创建标签
           </button>
-          <p className="font-mono text-[10px] leading-relaxed text-muted/80">
-            标签可灵活使用，一篇文章可以同时拥有多个标签。
+          <p className="text-[12px] leading-[1.9] text-muted">
+            标签可灵活使用，一篇文章可以同时贴上好几张。
           </p>
         </form>
 
-        <div className="panel overflow-hidden">
+        <div className="card overflow-hidden">
           {tags.length === 0 ? (
             <div className="px-5 py-16 text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-cyan">EMPTY INDEX</p>
-              <p className="mt-3 text-sm text-muted">还没有标签。</p>
+              <p className="hand text-[20px] text-accent">还没有标签</p>
+              <p className="mt-2 text-sm text-muted">左边新建第一张贴纸。</p>
             </div>
           ) : (
             <ul className="divide-y divide-line/10">
               {tags.map((tag) => (
                 <li key={tag.id} className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-fg">
-                      <span className="font-mono text-cyan/60">#</span>
+                    <p className="truncate font-brush text-[17px] text-fg">
+                      <span className="text-accent">#</span>
                       {tag.name}
                     </p>
-                    <p className="mt-0.5 font-mono text-[10px] text-muted">
+                    <p className="mt-0.5 text-[12px] text-muted">
                       /{tag.slug} · {tag._count.posts} 篇文章
                     </p>
                   </div>
 
                   <details className="w-full sm:w-auto">
-                    <summary className="cursor-pointer list-none border border-line/30 bg-panel px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-fg transition-colors hover:border-cyan hover:text-cyan">
-                      编辑
-                    </summary>
+                    <summary className="pill cursor-pointer list-none">编辑</summary>
                     <form action={updateTagAction} className="mt-3 flex flex-wrap items-end gap-2">
                       <input type="hidden" name="id" value={tag.id} />
                       <input
@@ -97,15 +96,15 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
                         defaultValue={tag.name}
                         required
                         aria-label="标签名称"
-                        className="field !w-32 !py-1.5 !text-xs"
+                        className="field !w-32 !py-1.5 !text-[13px]"
                       />
                       <input
                         name="slug"
                         defaultValue={tag.slug}
                         aria-label="标签 slug"
-                        className="field !w-32 !py-1.5 !text-xs"
+                        className="field !w-32 !py-1.5 !text-[13px]"
                       />
-                      <button type="submit" className="btn-primary !px-3 !py-1.5 text-[10px]">
+                      <button type="submit" className="btn-primary">
                         保存
                       </button>
                     </form>
@@ -116,10 +115,7 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
                     fields={{ id: tag.id }}
                     confirmText={`确定删除标签「${tag.name}」吗？文章本身不会被删除。`}
                   >
-                    <button
-                      type="submit"
-                      className="border border-cyan/50 bg-panel px-2.5 py-1 font-mono text-[9px] text-cyan transition-colors hover:bg-cyan hover:text-bg-soft"
-                    >
+                    <button type="submit" className="btn-danger !px-3 !py-1.5 text-[12.5px]">
                       删除
                     </button>
                   </ConfirmSubmit>

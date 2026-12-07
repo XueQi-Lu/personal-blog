@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
+import { ArrowLeftDoodle, ArrowRightDoodle } from "./Doodles";
 
 export function Pagination({
   page,
@@ -23,52 +24,60 @@ export function Pagination({
   }
 
   return (
-    <nav className="mt-12 flex flex-wrap items-center justify-center gap-2" aria-label="分页">
+    <nav
+      className="mt-12 flex flex-wrap items-center justify-center gap-2"
+      aria-label="分页"
+    >
       <Link
         href={makeHref(Math.max(1, page - 1))}
         aria-disabled={page === 1}
         className={cn(
-          "border border-line/40 bg-panel px-3 py-2 font-mono text-[11px] tracking-[0.06em] text-fg transition-colors",
+          "pill border border-line/30 bg-panel px-3.5 py-2 text-[13px] text-fg transition-colors",
           page === 1
             ? "pointer-events-none opacity-40"
-            : "hover:border-cyan hover:text-cyan",
+            : "hover:border-line hover:bg-line/5",
         )}
       >
-        ← PREV
+        <ArrowLeftDoodle className="h-3.5 w-6 text-accent" />
+        上一页
       </Link>
 
-      {pages.map((p, i) =>
-        p === "…" ? (
-          <span key={`gap-${i}`} className="px-1 font-mono text-xs text-muted/50">
-            …
-          </span>
-        ) : (
-          <Link
-            key={p}
-            href={makeHref(p)}
-            className={cn(
-              "min-w-9 border px-3 py-2 text-center font-mono text-[11px] transition-colors",
-              p === page
-                ? "border-cyan bg-cyan text-bg-soft"
-                : "border-line/30 bg-panel text-muted hover:border-cyan/60 hover:text-cyan",
-            )}
-          >
-            {String(p).padStart(2, "0")}
-          </Link>
-        ),
-      )}
+      <span className="flex flex-wrap items-center justify-center gap-1.5">
+        {pages.map((p, i) =>
+          p === "…" ? (
+            <span key={`gap-${i}`} className="px-1 font-hand text-sm text-muted/70">
+              …
+            </span>
+          ) : (
+            <Link
+              key={p}
+              href={makeHref(p)}
+              aria-current={p === page ? "page" : undefined}
+              className={cn(
+                "h-9 min-w-9 rounded-full border px-2.5 text-center text-[13px] transition-colors",
+                p === page
+                  ? "border-transparent bg-accent text-[rgb(var(--c-bg-soft))] stamp"
+                  : "border-line/25 bg-panel text-muted hover:border-line/60 hover:text-fg",
+              )}
+            >
+              {p}
+            </Link>
+          ),
+        )}
+      </span>
 
       <Link
         href={makeHref(Math.min(totalPages, page + 1))}
         aria-disabled={page === totalPages}
         className={cn(
-          "border border-line/40 bg-panel px-3 py-2 font-mono text-[11px] tracking-[0.06em] text-fg transition-colors",
+          "pill border border-line/30 bg-panel px-3.5 py-2 text-[13px] text-fg transition-colors",
           page === totalPages
             ? "pointer-events-none opacity-40"
-            : "hover:border-cyan hover:text-cyan",
+            : "hover:border-line hover:bg-line/5",
         )}
       >
-        NEXT →
+        下一页
+        <ArrowRightDoodle className="h-3.5 w-6 text-accent" />
       </Link>
     </nav>
   );

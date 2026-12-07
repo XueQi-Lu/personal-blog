@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Pagination } from "@/components/site/Pagination";
 import { PostCard } from "@/components/site/PostCard";
+import { Star } from "@/components/site/Doodles";
 import { listPublishedPosts } from "@/lib/posts";
 import { prisma } from "@/lib/prisma";
 import { parsePage } from "@/lib/utils";
@@ -46,44 +47,54 @@ export default async function CategoryDetailPage({
 
   return (
     <div className="pt-6">
-      <header className="blueprint relative mb-10 overflow-hidden border border-line/50 bg-panel p-6 shadow-print sm:p-8">
-        <div className="tech-grid-fine absolute inset-0 opacity-70" aria-hidden />
+      <header className="card relative mb-9 p-6 sm:p-8">
         <span
           aria-hidden
-          className="pointer-events-none absolute -bottom-5 right-3 font-display text-[3.4rem] leading-none text-line/[0.06] sm:text-[5rem]"
+          className="tape absolute -left-3 -top-2.5 h-6 w-[80px] rotate-[-13deg]"
+        />
+        <span
+          aria-hidden
+          className="tape tape-blue absolute -right-3 -top-2 h-5 w-[62px] rotate-[10deg] opacity-85"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-2 right-4 font-brush text-[3.2rem] leading-none text-line/[0.07] sm:text-[4.4rem]"
         >
-          CATEGORY
+          分类
         </span>
         <div className="relative">
           <Link
             href="/categories"
-            className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted hover:text-cyan"
+            className="hand text-[17px] text-muted transition-colors hover:text-accent"
           >
-            ← ALL TOPICS
+            ← 全部分类
           </Link>
-          <h1 className="mt-3 font-display text-3xl text-fg sm:text-4xl">{category.name}</h1>
+          <h1 className="mt-2.5 font-brush text-[2.2rem] leading-tight text-fg sm:text-[2.8rem]">
+            {category.name}
+            <Star className="ml-2 inline h-4 w-4 -translate-y-1 text-accent" />
+          </h1>
           {category.description && (
-            <p className="mt-3 max-w-2xl font-mono text-[11px] leading-relaxed text-muted">
+            <p className="mt-3 max-w-2xl text-[14px] leading-[1.95] text-muted">
               {category.description}
             </p>
           )}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <span className="stamp">{String(total).padStart(2, "0")} ARTICLES</span>
-            <span className="stamp !border-line/35 !text-muted">SLUG / {category.slug}</span>
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <span className="stamp rotate-[-1.5deg] text-[14px]">共 {String(total).padStart(2, "0")} 篇</span>
+            <span className="stamp-outline px-2.5 py-1 text-[13px]">{category.slug}</span>
           </div>
         </div>
       </header>
 
       {posts.length === 0 ? (
-        <div className="panel py-20 text-center">
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan">NO SIGNAL</p>
-          <p className="mt-3 font-display text-lg text-muted">这个分类下还没有文章</p>
-          <Link href="/posts" className="btn-ghost mt-6">
+        <div className="card px-6 py-20 text-center">
+          <p className="hand text-[20px] text-accent">这里还空着</p>
+          <p className="mt-2 text-sm text-muted">这个分类下还没有文章。</p>
+          <Link href="/posts" className="btn-ghost mt-6 inline-flex">
             去看全部文章
           </Link>
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}

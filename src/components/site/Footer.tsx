@@ -1,5 +1,12 @@
 import Link from "next/link";
 
+import {
+  Airplane,
+  BookmarkDoodle,
+  Heart,
+  Star,
+  WaveRule,
+} from "@/components/site/Doodles";
 import type { SiteInfo } from "@/lib/site";
 
 const NAV: [string, string][] = [
@@ -15,43 +22,30 @@ export function Footer({ site }: { site: SiteInfo }) {
   const month = String(new Date().getMonth() + 1).padStart(2, "0");
 
   return (
-    <footer className="relative mt-20 border-t border-line/40 bg-bg-soft/80 pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="relative grid h-9 w-9 place-items-center border border-line/60 bg-fg font-display text-sm text-bg">
-                雪
-                <span className="absolute -right-1 -top-1 h-1.5 w-1.5 bg-cyan" aria-hidden />
-              </span>
-              <div>
-                <p className="font-display text-lg leading-none text-fg">{site.siteName}</p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.28em] text-muted">
-                  {site.siteNameEn} {"// COLOPHON"}
-                </p>
-              </div>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{site.tagline}</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="stamp">
-                <span className="signal-pulse h-1.5 w-1.5 bg-cyan" aria-hidden />
-                SYS / ONLINE
-              </span>
-              <span className="stamp !border-line/35 !text-muted">REV C</span>
-            </div>
-          </div>
+    <footer className="relative mt-20 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <WaveRule className="mx-auto h-3 w-full max-w-6xl px-4 text-azure/45 sm:px-6" />
 
-          <div>
-            <p className="eyebrow mb-4 text-fg">MANIFEST / 目次</p>
-            <ul className="space-y-2">
-              {NAV.map(([label, href], i) => (
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <p className="flex items-center justify-center gap-3 text-center">
+          <Star className="h-3.5 w-3.5 shrink-0 text-accent" />
+          <span className="font-brush text-[22px] leading-none text-fg sm:text-[26px]">
+            「{site.tagline}」
+          </span>
+          <Star className="h-3.5 w-3.5 shrink-0 text-azure" />
+        </p>
+
+        <div className="mt-9 grid gap-8 sm:grid-cols-3">
+          <div className="card-flat relative p-5">
+            <span aria-hidden className="tape tape-blue absolute -left-4 -top-2 h-5 w-16 rotate-[-8deg]" />
+            <p className="eyebrow text-fg">目次</p>
+            <ul className="mt-3 space-y-1.5">
+              {NAV.map(([label, href]) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="group inline-flex items-center gap-2 font-mono text-xs text-fg/80 transition-colors hover:text-cyan"
+                    className="group inline-flex items-center gap-2 text-[14px] text-fg/80 transition-colors hover:text-accent"
                   >
-                    <span className="text-[8px] text-muted/60">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="h-px w-3 bg-line/30 transition-all group-hover:w-5 group-hover:bg-cyan" />
+                    <span className="h-px w-4 bg-line/25 transition-all group-hover:w-6 group-hover:bg-accent" />
                     {label}
                   </Link>
                 </li>
@@ -59,19 +53,19 @@ export function Footer({ site }: { site: SiteInfo }) {
             </ul>
           </div>
 
-          <div>
-            <p className="eyebrow mb-4 text-fg">EXTERNAL / 链</p>
-            <ul className="space-y-2">
+          <div className="card-flat relative p-5">
+            <span aria-hidden className="tape absolute -right-3 -top-2 h-5 w-16 rotate-[7deg]" />
+            <p className="eyebrow text-fg">去处</p>
+            <ul className="mt-3 space-y-1.5 text-[14px]">
               {site.githubUrl && (
                 <li>
                   <a
                     href={site.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex items-center gap-2 font-mono text-xs text-fg/80 transition-colors hover:text-cyan"
+                    className="inline-flex items-center gap-2 text-fg/80 transition-colors hover:text-accent"
                   >
-                    <span className="h-1.5 w-1.5 bg-line/40 transition-colors group-hover:bg-cyan" aria-hidden />
-                    GitHub <span aria-hidden>↗</span>
+                    <Heart className="h-3 w-3 text-accent/70" /> GitHub <span aria-hidden>↗</span>
                   </a>
                 </li>
               )}
@@ -81,10 +75,9 @@ export function Footer({ site }: { site: SiteInfo }) {
                     href={site.twitterUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex items-center gap-2 font-mono text-xs text-fg/80 transition-colors hover:text-cyan"
+                    className="inline-flex items-center gap-2 text-fg/80 transition-colors hover:text-accent"
                   >
-                    <span className="h-1.5 w-1.5 bg-line/40 transition-colors group-hover:bg-cyan" aria-hidden />
-                    Twitter / X <span aria-hidden>↗</span>
+                    <Heart className="h-3 w-3 text-accent/70" /> Twitter / X <span aria-hidden>↗</span>
                   </a>
                 </li>
               )}
@@ -92,32 +85,42 @@ export function Footer({ site }: { site: SiteInfo }) {
                 <li>
                   <a
                     href={`mailto:${site.email}`}
-                    className="group inline-flex items-center gap-2 font-mono text-xs text-fg/80 transition-colors hover:text-cyan"
+                    className="inline-flex items-center gap-2 text-fg/80 transition-colors hover:text-accent"
                   >
-                    <span className="h-1.5 w-1.5 bg-line/40 transition-colors group-hover:bg-cyan" aria-hidden />
-                    Email
+                    <Heart className="h-3 w-3 text-accent/70" /> 写信给我
                   </a>
                 </li>
               )}
               <li>
                 <Link
                   href="/admin"
-                  className="group inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-cyan"
+                  className="inline-flex items-center gap-2 text-muted transition-colors hover:text-accent"
                 >
-                  <span className="h-1.5 w-1.5 bg-line/40 transition-colors group-hover:bg-cyan" aria-hidden />
-                  管理后台 <span aria-hidden>↗</span>
+                  <BookmarkDoodle className="h-3 w-3" /> 管理后台 <span aria-hidden>↗</span>
                 </Link>
               </li>
             </ul>
           </div>
+
+          <div className="note relative p-5">
+            <p className="eyebrow text-fg">今日小结</p>
+            <p className="mt-3 text-[14px] leading-relaxed text-fg/80">
+              {site.description}
+            </p>
+            <p className="hand mt-4 flex items-center gap-2 text-[17px] text-accent">
+              <Airplane className="h-4 w-4" /> make it happen.
+            </p>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-line/20 pt-4 font-mono text-[9px] uppercase tracking-[0.18em] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {site.siteName}. TRANSMISSION END.</p>
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <span>LAT 34.05</span>
-            <span>LON 118.24</span>
-            <span className="text-cyan">SEQ {year}.{month}</span>
+        <div className="mt-9 flex flex-col gap-2 border-t border-dashed border-line/20 pt-4 text-[12px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {site.siteName} · 慢慢来，会很快。
+          </p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
+            <span>lat 34.05</span>
+            <span>lon 118.24</span>
+            <span className="text-accent">no.{year}.{month}</span>
           </p>
         </div>
       </div>

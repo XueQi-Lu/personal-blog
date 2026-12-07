@@ -46,24 +46,30 @@ export function ImageUploader({
     <div>
       <span className="label">{label}</span>
 
-      <div className="flex gap-3">
-        <div className="film-frame relative h-20 w-28 shrink-0 overflow-hidden border border-line/50 bg-bg-soft">
-          {url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={url} alt="封面预览" className="h-full w-full object-cover" />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-[11px] text-muted/80">
-              无封面
+      <div className="flex items-start gap-3">
+        <div className="photo relative w-24 shrink-0 -rotate-2">
+          <div className="relative overflow-hidden rounded-[3px] border-[4px] border-white bg-line/[0.06] shadow-inner dark:border-panel">
+            <div className="aspect-[4/3] w-full">
+              {url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={url} alt="封面预览" className="photo-img h-full w-full object-cover" />
+              ) : (
+                <div className="paper-grid-fine flex h-full w-full items-center justify-center text-[11px] text-muted">
+                  还没有照片
+                </div>
+              )}
             </div>
-          )}
-          {uploading && (
-            <div className="absolute inset-0 grid place-items-center bg-bg/80 text-[11px] text-cyan">
-              上传中…
-            </div>
-          )}
+            {uploading && (
+              <div className="absolute inset-0 grid place-items-center bg-bg/85 text-[11px] text-accent">
+                贴照片中…
+              </div>
+            )}
+          </div>
+          <span className="tape -left-3 -top-2 h-4 w-9 -rotate-[38deg]" aria-hidden="true" />
+          <span className="tape tape-blue -bottom-2 -right-3 h-4 w-9 rotate-[38deg]" aria-hidden="true" />
         </div>
 
-        <div className="min-w-0 flex-1 space-y-2">
+        <div className="min-w-0 flex-1 space-y-2.5">
           <input
             type="text"
             name={name}
@@ -83,28 +89,31 @@ export function ImageUploader({
             />
             <label
               htmlFor={`upload-${name}`}
-              className="inline-flex cursor-pointer items-center border border-line/50 bg-panel px-2.5 py-1.5 font-mono text-[11px] text-fg transition-colors hover:border-cyan hover:text-cyan peer-focus-visible:ring-2 peer-focus-visible:ring-cyan/60 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg"
+              className="btn btn-ghost cursor-pointer !px-3 !py-1.5 text-xs peer-focus-visible:ring-2 peer-focus-visible:ring-accent/50"
             >
-              {uploading ? "上传中…" : "上传图片（PNG / JPG / WebP / GIF，≤ 4MB）"}
+              {uploading ? "贴照片中…" : "选一张照片"}
             </label>
             {url && (
               <button
                 type="button"
                 onClick={() => setUrl("")}
-                className="border border-line/40 bg-panel px-2.5 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-cyan hover:text-cyan"
+                className="pill py-1 text-[11px]"
               >
-                移除
+                取下
               </button>
             )}
-            {hint && <span className="text-[11px] text-muted/80">{hint}</span>}
+            {hint && <span className="hand text-sm text-muted">{hint}</span>}
           </div>
+          <p className="text-[11px] leading-relaxed text-muted/85">
+            PNG / JPG / WebP / GIF，≤ 4MB；也可以直接粘贴外链。
+          </p>
         </div>
       </div>
 
       {error && (
-        <p role="alert" className="mt-2 border border-cyan bg-cyan/10 px-3 py-2 font-mono text-[11px] leading-relaxed text-cyan">
-          {error}
-          <span className="mt-1 block text-cyan/85">未配置 Vercel Blob 时，请直接把图片外链粘贴到上面的输入框。</span>
+        <p role="alert" className="note mt-3 text-sm">
+          <span className="block text-accent">{error}</span>
+          <span className="mt-1 block text-muted">未配置 Vercel Blob 时，请直接把图片外链粘贴到上面的输入框。</span>
         </p>
       )}
     </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Pagination } from "@/components/site/Pagination";
 import { PostCard } from "@/components/site/PostCard";
+import { SearchDoodle, Sparkle, Star } from "@/components/site/Doodles";
 import { getCategoriesWithCounts, listPublishedPosts } from "@/lib/posts";
 import { cn, parsePage } from "@/lib/utils";
 
@@ -44,65 +45,64 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
 
   return (
     <div>
-      <header className="relative mb-8 border-b border-line/30 pb-5 pt-6">
-        <p className="eyebrow text-cyan">INDEX / ARCHIVE</p>
-        <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-display text-3xl text-fg sm:text-4xl">文章</h1>
-          <p className="stamp">TOTAL {String(total).padStart(2, "0")}</p>
-        </div>
-        <p className="mt-3 max-w-2xl font-mono text-[11px] leading-relaxed text-muted">
-          关于代码、设计与二次元的零散记录。用分类和标签筛选，或者直接搜索标题。
+      <header className="relative mb-8 pt-6">
+        <p className="eyebrow text-muted">
+          <Star className="h-3.5 w-3.5 text-accent" />
+          index · 全部观察笔记
         </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[9px] uppercase tracking-[0.18em] text-muted/55">
-          <span>
-            PAGE {String(page).padStart(2, "0")} / {String(Math.max(1, totalPages)).padStart(2, "0")}
+        <div className="mt-2.5 flex flex-wrap items-end justify-between gap-4">
+          <h1 className="font-brush text-[2.4rem] leading-none text-fg sm:text-[2.9rem]">
+            文章
+            <Sparkle className="ml-2 inline h-5 w-5 -translate-y-2 text-accent/80" />
+          </h1>
+          <span className="stamp -rotate-[1.5deg] text-[14px]">
+            共 {String(total).padStart(2, "0")} 篇
           </span>
-          <span>CATEGORY {category ? category.toUpperCase() : "ALL"}</span>
-          {tag && <span>TAG #{tag}</span>}
         </div>
+        <p className="mt-3.5 max-w-2xl text-[14px] leading-[1.95] text-muted">
+          关于代码、设计与日常生活的零散记录。可以按分类筛选，也可以直接搜索标题和内容。
+        </p>
+        <p className="hand mt-2 text-[17px] text-muted/80">
+          第 {page} / {Math.max(1, totalPages)} 页
+          {category ? ` · 分类：${category}` : ""}
+          {tag ? ` · 标签：#${tag}` : ""}
+        </p>
       </header>
 
-      <div className="mb-8 space-y-4">
+      <div className="mb-9 space-y-4">
         <form action="/posts" method="get" className="flex flex-col gap-2 sm:flex-row" role="search">
           {category && <input type="hidden" name="category" value={category} />}
           {tag && <input type="hidden" name="tag" value={tag} />}
           <div className="relative flex-1">
             <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted/70">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
+              <SearchDoodle className="h-4 w-4" />
             </span>
             <input
               type="search"
               name="q"
               defaultValue={q}
               placeholder="搜索文章标题 / 内容…"
-              className="field pl-10"
+              className="field !pl-10"
               aria-label="搜索文章"
             />
           </div>
-          <button type="submit" className="btn-ghost shrink-0">
+          <button type="submit" className="btn-primary shrink-0">
             搜索
           </button>
           {(q || category || tag) && (
-            <Link href="/posts" className="btn-ghost shrink-0 !text-muted">
+            <Link href="/posts" className="btn-ghost shrink-0">
               重置
             </Link>
           )}
         </form>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 font-mono text-[9px] uppercase tracking-[0.2em] text-muted/55">
-            FILTER
-          </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="hand mr-1 text-[16px] text-muted/70">筛选：</span>
           <Link
             href={q ? `/posts?q=${encodeURIComponent(q)}` : "/posts"}
             className={cn(
-              "border px-2.5 py-1 font-mono text-[10px] tracking-[0.05em] transition-colors",
-              !category
-                ? "border-cyan bg-cyan text-bg-soft"
-                : "border-line/30 bg-panel text-muted hover:border-cyan/60 hover:text-cyan",
+              "pill",
+              !category && "!border-transparent !bg-accent !text-[rgb(var(--c-bg-soft))]",
             )}
           >
             全部
@@ -119,40 +119,35 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
                 key={cat.id}
                 href={qs ? `/posts?${qs}` : "/posts"}
                 className={cn(
-                  "border px-2.5 py-1 font-mono text-[10px] tracking-[0.05em] transition-colors",
-                  active
-                    ? "border-cyan bg-cyan text-bg-soft"
-                    : "border-line/30 bg-panel text-muted hover:border-cyan/60 hover:text-cyan",
+                  "pill",
+                  active && "!border-transparent !bg-accent !text-[rgb(var(--c-bg-soft))]",
                 )}
               >
                 {cat.name}
-                <span className="ml-1.5 font-mono text-[9px] opacity-70">{cat._count.posts}</span>
+                <span className="hand ml-1 text-[15px] opacity-70">{cat._count.posts}</span>
               </Link>
             );
           })}
         </div>
 
         {tag && (
-          <p className="font-mono text-[10px] text-muted">
+          <p className="text-[13px] text-muted">
             正在筛选标签：
-            <span className="ml-1 text-pink">#{tag}</span>
+            <span className="ml-1 font-brush text-[15px] text-accent">#{tag}</span>
           </p>
         )}
       </div>
 
       {posts.length === 0 ? (
-        <div className="panel py-20 text-center">
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan">NO SIGNAL</p>
-          <p className="mt-3 font-display text-lg text-muted">没有匹配的文章</p>
-          <p className="mt-2 font-mono text-[11px] text-muted/85">
-            试试换个关键词，或者清空筛选条件。
-          </p>
-          <Link href="/posts" className="btn-ghost mt-6">
+        <div className="card px-6 py-20 text-center">
+          <p className="hand text-[20px] text-accent">这一页什么都没有</p>
+          <p className="mt-2 text-sm text-muted">试试换个关键词，或者清空筛选条件。</p>
+          <Link href="/posts" className="btn-ghost mt-6 inline-flex">
             查看全部文章
           </Link>
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}

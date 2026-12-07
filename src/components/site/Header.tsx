@@ -2,11 +2,13 @@ import Link from "next/link";
 
 import { MobileNav } from "@/components/site/MobileNav";
 import { SiteNav } from "@/components/site/SiteNav";
+import { StickerBadge } from "@/components/site/StickerBadge";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { Sparkle, Star } from "@/components/site/Doodles";
 import type { SiteInfo } from "@/lib/site";
 
 export function Header({ site }: { site: SiteInfo }) {
-  const stamp = new Intl.DateTimeFormat("zh-CN", {
+  const date = new Intl.DateTimeFormat("zh-CN", {
     timeZone: "Asia/Shanghai",
     year: "numeric",
     month: "2-digit",
@@ -17,34 +19,35 @@ export function Header({ site }: { site: SiteInfo }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line/50 bg-bg/90 backdrop-blur-md">
-        <div className="hidden border-b border-line/15 md:block">
-          <div className="mx-auto flex h-7 max-w-6xl items-center justify-between px-6 font-mono text-[9px] uppercase tracking-[0.28em] text-muted">
+      <header className="sticky top-0 z-40 bg-bg/88 backdrop-blur-md">
+        <div className="hidden border-b border-line/[0.08] md:block">
+          <div className="mx-auto flex h-8 max-w-6xl items-center justify-between gap-4 px-6 text-[12px] text-muted">
             <span className="flex items-center gap-2">
-              <span className="signal-pulse h-1.5 w-1.5 bg-cyan" aria-hidden />
-              SYS ONLINE
+              <Star className="h-3 w-3 text-accent" />
+              <span className="hand tracking-wide">日常观察 · daily notes</span>
             </span>
-            <span className="tracking-[0.34em] text-line/60">MISSION LOG // REV C</span>
-            <span className="flex items-center gap-4">
-              <span>33.9°N 118.2°W</span>
-              <span>{stamp}</span>
+            <span className="hand hidden min-w-0 truncate text-azure lg:block">
+              {site.tagline}
+            </span>
+            <span className="flex items-center gap-3 font-mono text-[11px]">
+              <span>{date}</span>
+              <span className="text-azure">no.07</span>
             </span>
           </div>
         </div>
 
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link href="/" className="group flex min-w-0 items-center gap-3">
-            <span className="relative grid h-10 w-10 shrink-0 place-items-center border border-line/70 bg-fg text-bg transition-transform group-hover:-translate-y-0.5">
-              <span className="font-display text-[15px] leading-none">雪</span>
-              <span className="absolute -right-1 -top-1 h-2 w-2 bg-cyan" aria-hidden />
-              <span className="absolute -bottom-1 -left-1 h-2 w-2 border border-cyan/70" aria-hidden />
+            <span className="relative shrink-0">
+              <StickerBadge className="h-11 w-11 drop-shadow-[0_6px_10px_rgba(60,62,74,0.28)] transition-transform group-hover:-rotate-6" />
+              <span className="absolute -right-1.5 -top-1.5 h-2 w-2 rounded-full bg-accent" aria-hidden />
             </span>
-            <span className="min-w-0 leading-tight">
-              <span className="block truncate font-display text-[15px] leading-none text-fg">
+            <span className="min-w-0 leading-none">
+              <span className="block truncate font-brush text-[26px] leading-none text-fg">
                 {site.siteName}
               </span>
-              <span className="mt-1 block truncate font-mono text-[8.5px] uppercase tracking-[0.26em] text-muted">
-                {site.siteNameEn} {"// PERSONAL LOG"}
+              <span className="mt-1.5 block truncate font-hand text-[15px] leading-none tracking-wide text-muted">
+                {site.siteNameEn} · notebook
               </span>
             </span>
           </Link>
@@ -52,14 +55,29 @@ export function Header({ site }: { site: SiteInfo }) {
           <SiteNav className="hidden md:flex" />
 
           <div className="flex items-center gap-2">
+            <Sparkle className="mr-1 hidden h-4 w-4 text-accent/70 lg:block" aria-hidden />
             <ThemeToggle />
             <Link
               href="/admin"
-              className="hidden items-center gap-1.5 border border-line/50 bg-panel px-2.5 py-2 font-mono text-[9px] tracking-[0.18em] text-fg transition-colors hover:border-cyan hover:text-cyan sm:inline-flex"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line/20 bg-panel px-3 py-1.5 text-[12px] text-fg transition-colors hover:border-accent hover:text-accent"
             >
-              ADMIN <span aria-hidden>↗</span>
+              后台 <span aria-hidden>↗</span>
             </Link>
           </div>
+        </div>
+
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <svg
+            viewBox="0 0 1200 6"
+            preserveAspectRatio="none"
+            className="h-1.5 w-full text-line/45"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden
+          >
+            <path d="M0 3.4c120-2.2 240 2.6 360 1.2s240-3.4 360-1.6 240 3.2 360 1.2" />
+          </svg>
         </div>
       </header>
       <MobileNav />

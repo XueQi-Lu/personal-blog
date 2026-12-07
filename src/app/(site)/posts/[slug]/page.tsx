@@ -3,8 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Markdown } from "@/components/markdown/Markdown";
+import {
+  ArrowLeftDoodle,
+  ArrowRightDoodle,
+  BookmarkDoodle,
+  Heart,
+  PinDoodle,
+  Sparkle,
+  SpeechBubble,
+  Star,
+} from "@/components/site/Doodles";
 import { SmartImage } from "@/components/site/SmartImage";
-import { getAdjacentPosts, getPostBySlug } from "@/lib/posts";
+import { getAdjacentPosts, getLatestPosts, getPostBySlug } from "@/lib/posts";
+import { getSite } from "@/lib/site";
 import { excerptFrom, formatDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -46,123 +57,258 @@ export default async function PostDetailPage({ params }: { params: Params }) {
   const post = await getPostBySlug(decodeURIComponent(slug));
   if (!post) notFound();
 
-  const { prev, next } = await getAdjacentPosts(post);
-  const logId = post.id.slice(-4).toUpperCase();
+  const [{ prev, next }, site, latest] = await Promise.all([
+    getAdjacentPosts(post),
+    getSite(),
+    getLatestPosts(6),
+  ]);
+  const popular = latest.filter((p) => p.id !== post.id).slice(0, 4);
+  const no = String(post.id.replace(/[^0-9]/g, "").slice(-2) || "01");
 
   return (
-    <article className="relative mx-auto max-w-3xl pt-4">
-      <nav className="mb-8 flex flex-wrap items-center gap-2 border-b border-line/20 pb-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-        <Link href="/" className="transition-colors hover:text-cyan">
-          HOME
-        </Link>
-        <span className="text-muted/40">/</span>
-        <Link href="/posts" className="transition-colors hover:text-cyan">
-          LOG
-        </Link>
-        <span className="text-muted/40">/</span>
-        <span className="truncate text-fg/60">{post.title}</span>
-      </nav>
-
-      <header>
-        <div className="flex flex-wrap items-center gap-2">
-          {post.category && (
-            <Link
-              href={`/categories/${post.category.slug}`}
-              className="border border-cyan/55 bg-cyan/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-cyan transition-colors hover:bg-cyan hover:text-bg-soft"
-            >
-              {post.category.name}
+    <div className="pt-4">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-10">
+        {/* ------------------------------------------------------------ */}
+        {/* 正文                                                          */}
+        {/* ------------------------------------------------------------ */}
+        <article className="relative min-w-0">
+          <nav className="mb-7 flex flex-wrap items-center gap-2 text-[13px] text-muted">
+            <Link href="/" className="transition-colors hover:text-accent">
+              首页
             </Link>
-          )}
-          <span className="border border-line/30 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
-            LOG / {logId}
-          </span>
-          <span className="stamp">TRANSMISSION</span>
-        </div>
+            <span className="text-muted/40">/</span>
+            <Link href="/posts" className="transition-colors hover:text-accent">
+              文章
+            </Link>
+            <span className="text-muted/40">/</span>
+            <span className="truncate text-fg/70">{post.title}</span>
+          </nav>
 
-        <h1 className="mt-5 font-display text-[2rem] leading-[1.16] tracking-[-0.005em] text-fg sm:text-[2.8rem]">
-          {post.title}
-        </h1>
-
-        <div className="mt-6 grid grid-cols-2 gap-px border-y border-line/20 bg-line/15 sm:grid-cols-4">
-          {[
-            ["DATE", formatDate(post.publishedAt)],
-            ["READ", `${post.readingTime} MIN`],
-            ["SEQ", logId],
-            ["STATUS", "PUBLISHED"],
-          ].map(([key, value]) => (
-            <div key={key} className="bg-bg px-3 py-2">
-              <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-muted/60">{key}</p>
-              <p className="mt-1 truncate font-mono text-[11px] text-fg/90">{value}</p>
+          {post.coverImage && (
+            <div className="photo relative mb-8 -rotate-[0.5deg] p-2">
+              <span
+                aria-hidden
+                className="tape absolute -left-4 -top-2.5 h-5 w-[72px] rotate-[-12deg]"
+              />
+              <span
+                aria-hidden
+                className="tape tape-blue absolute -right-3 -bottom-2.5 h-5 w-[64px] rotate-[8deg]"
+              />
+              <div className="relative aspect-[16/9] max-h-[420px] overflow-hidden rounded-[3px]">
+                <SmartImage
+                  src={post.coverImage}
+                  alt={post.title}
+                  priority
+                  sizes="(min-width: 1024px) 760px, 100vw"
+                  className="photo-img h-full w-full object-cover"
+                />
+              </div>
+              <span className="stamp-outline absolute -bottom-3 -right-3 hidden rotate-[6deg] px-2 py-0.5 text-[13px] sm:block">
+                NO.{no}
+              </span>
             </div>
-          ))}
-        </div>
-      </header>
+          )}
 
-      {post.coverImage && (
-        <div className="film-frame relative mt-8 aspect-[16/9] max-h-[440px] overflow-hidden border border-line/40 shadow-print">
-          <SmartImage
-            src={post.coverImage}
-            alt={post.title}
-            priority
-            sizes="(min-width: 768px) 768px, 100vw"
-            className="h-full w-full object-cover"
-          />
-        </div>
-      )}
+          <header className="relative">
+            <div className="flex flex-wrap items-center gap-2.5">
+              {post.category && (
+                <Link
+                  href={`/categories/${post.category.slug}`}
+                  className="pill"
+                >
+                  {post.category.name}
+                </Link>
+              )}
+              <span className="hand text-[17px] text-muted">第 {no} 篇</span>
+            </div>
 
-      <div className="relative mt-10">
-        <span
-          className="pointer-events-none absolute -left-8 top-2 hidden font-mono text-[8px] tracking-[0.3em] text-cyan/40 [writing-mode:vertical-rl] xl:block"
-          aria-hidden
-        >
-          TRANSMISSION / LOG
-        </span>
-        <Markdown content={post.content} />
-      </div>
+            <h1 className="mt-4 font-brush text-[2.1rem] leading-[1.2] text-fg sm:text-[2.9rem]">
+              {post.title}
+            </h1>
 
-      {post.tags.length > 0 && (
-        <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-line/25 pt-6">
-          <span className="mr-1 border border-line/50 bg-fg px-2 py-0.5 font-mono text-[9px] tracking-[0.16em] text-bg">
-            TAGS
-          </span>
-          {post.tags.map(({ tag }) => (
-            <Link key={tag.id} href={`/tags/${tag.slug}`} className="chip">
-              #{tag.name}
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-dashed border-line/25 py-3 text-[13px] text-muted">
+              <span className="flex items-center gap-2">
+                <span className="relative block h-7 w-7 overflow-hidden rounded-full border-2 border-white shadow-sm dark:border-panel">
+                  <SmartImage
+                    src={site.avatarUrl || "/avatar.webp"}
+                    alt={site.siteName}
+                    sizes="28px"
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+                <span className="font-brush text-[15px] text-fg">{site.siteName}</span>
+              </span>
+              <time dateTime={post.publishedAt?.toISOString()} className="flex items-center gap-1.5">
+                <PinDoodle className="h-3.5 w-3.5 text-azure" />
+                {formatDate(post.publishedAt)}
+              </time>
+              <span>阅读约 {post.readingTime} 分钟</span>
+            </div>
+
+            {post.excerpt && (
+              <p className="mt-5 text-[14px] leading-[1.95] text-muted">{post.excerpt}</p>
+            )}
+          </header>
+
+          <div className="mt-8">
+            <Markdown content={post.content} />
+          </div>
+
+          {post.tags.length > 0 && (
+            <div className="mt-11 flex flex-wrap items-center gap-2">
+              <span className="hand mr-1 text-[17px] text-muted">贴在这里：</span>
+              {post.tags.map(({ tag }) => (
+                <Link key={tag.id} href={`/tags/${tag.slug}`} className="pill">
+                  #{tag.name}
+                </Link>
+              ))}
+            </div>
+          )}
+
+          <nav className="mt-10 grid gap-4 sm:grid-cols-2">
+            {prev ? (
+              <Link
+                href={`/posts/${prev.slug}`}
+                className="card group flex items-start gap-3 p-4 transition-all hover:-translate-y-0.5 hover:shadow-lift"
+              >
+                <ArrowLeftDoodle className="mt-1 h-4 w-6 shrink-0 text-accent" />
+                <span className="min-w-0">
+                  <span className="hand block text-[16px] text-muted">上一篇</span>
+                  <span className="mt-0.5 line-clamp-2 block text-[14px] leading-snug text-fg/90 group-hover:text-accent">
+                    {prev.title}
+                  </span>
+                </span>
+              </Link>
+            ) : (
+              <div className="hidden sm:block" />
+            )}
+            {next ? (
+              <Link
+                href={`/posts/${next.slug}`}
+                className="card group flex items-start justify-end gap-3 p-4 text-right transition-all hover:-translate-y-0.5 hover:shadow-lift"
+              >
+                <span className="min-w-0">
+                  <span className="hand block text-[16px] text-muted">下一篇</span>
+                  <span className="mt-0.5 line-clamp-2 block text-[14px] leading-snug text-fg/90 group-hover:text-accent">
+                    {next.title}
+                  </span>
+                </span>
+                <ArrowRightDoodle className="mt-1 h-4 w-6 shrink-0 text-accent" />
+              </Link>
+            ) : (
+              <div className="hidden sm:block" />
+            )}
+          </nav>
+
+          <div className="mt-10 text-center">
+            <Link href="/posts" className="btn-ghost">
+              ← 返回文章列表
             </Link>
-          ))}
-        </div>
-      )}
+          </div>
+        </article>
 
-      <nav className="mt-12 grid gap-4 sm:grid-cols-2">
-        {prev ? (
-          <Link
-            href={`/posts/${prev.slug}`}
-            className="group border border-line/40 bg-panel p-4 shadow-print-sm transition-all hover:-translate-y-0.5 hover:border-cyan/70 hover:shadow-print"
-          >
-            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan">← PREV / 上一篇</p>
-            <p className="mt-1.5 line-clamp-1 text-sm text-fg/85 group-hover:text-cyan">{prev.title}</p>
-          </Link>
-        ) : (
-          <div />
-        )}
-        {next ? (
-          <Link
-            href={`/posts/${next.slug}`}
-            className="group border border-line/40 bg-panel p-4 text-right shadow-print-sm transition-all hover:-translate-y-0.5 hover:border-cyan/70 hover:shadow-print"
-          >
-            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan">NEXT / 下一篇 →</p>
-            <p className="mt-1.5 line-clamp-1 text-sm text-fg/85 group-hover:text-cyan">{next.title}</p>
-          </Link>
-        ) : (
-          <div />
-        )}
-      </nav>
+        {/* ------------------------------------------------------------ */}
+        {/* 侧栏                                                        */}
+        {/* ------------------------------------------------------------ */}
+        <aside className="min-w-0 space-y-6 lg:sticky lg:top-6 lg:self-start">
+          <div className="card relative p-5">
+            <span
+              aria-hidden
+              className="tape tape-cream absolute -left-4 -top-2.5 h-5 w-[64px] rotate-[-13deg]"
+            />
+            <div className="flex items-center gap-3">
+              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-[3px] border-white shadow-sm dark:border-panel">
+                <SmartImage
+                  src={site.avatarUrl || "/avatar.webp"}
+                  alt={site.siteName}
+                  sizes="56px"
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <div className="min-w-0">
+                <p className="font-brush text-[1.25rem] leading-tight text-fg">{site.siteName}</p>
+                <p className="mt-0.5 truncate text-[12.5px] text-muted">
+                  生活记录者 · 喜欢代码、摄影与猫
+                </p>
+              </div>
+            </div>
+            <p className="mt-3.5 text-[13px] leading-[1.95] text-muted">
+              在这里记录日常里的小美好，希望在平凡的日子里，一起找到闪闪发光的温柔。
+            </p>
+            <div className="mt-4 flex items-center gap-2">
+              {site.email && (
+                <a href={`mailto:${site.email}`} className="btn-primary !py-2 text-[13px]">
+                  <Heart className="h-3.5 w-3.5" />
+                  关注我
+                </a>
+              )}
+              <Link href="/about" className="btn-ghost !py-2 text-[13px]">
+                关于我
+              </Link>
+            </div>
+            <SpeechBubble className="pointer-events-none absolute -right-2 -top-3 h-9 w-11 rotate-[8deg] text-accent/25" />
+          </div>
 
-      <div className="mt-10 text-center">
-        <Link href="/posts" className="btn-ghost">
-          ← 返回文章列表
-        </Link>
+          {popular.length > 0 && (
+            <div className="card p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="flex items-center gap-1.5 font-brush text-[1.2rem] text-fg">
+                  热门文章
+                  <Star className="h-3.5 w-3.5 text-accent" />
+                </h2>
+                <Sparkle className="h-4 w-4 text-azure" />
+              </div>
+              <ul className="mt-3.5 space-y-3.5">
+                {popular.map((p) => (
+                  <li key={p.id}>
+                    <Link href={`/posts/${p.slug}`} className="group flex items-center gap-3">
+                      <span className="relative block h-12 w-16 shrink-0 overflow-hidden rounded-[3px] border-[3px] border-white bg-line/[0.06] shadow-sm dark:border-panel">
+                        {p.coverImage ? (
+                          <SmartImage
+                            src={p.coverImage}
+                            alt={p.title}
+                            sizes="64px"
+                            className="photo-img h-full w-full object-cover"
+                          />
+                        ) : (
+                          <span className="paper-grid-fine grid h-full w-full place-items-center">
+                            <BookmarkDoodle className="h-3.5 w-3.5 text-azure" />
+                          </span>
+                        )}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="line-clamp-2 block text-[13px] leading-snug text-fg/90 transition-colors group-hover:text-accent">
+                          {p.title}
+                        </span>
+                        <span className="mt-1 block font-mono text-[11px] text-muted">
+                          {formatDate(p.publishedAt)}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/posts"
+                className="mt-4 inline-flex items-center gap-1.5 font-brush text-[14.5px] text-accent hover:underline"
+              >
+                查看更多 <span aria-hidden>→</span>
+              </Link>
+            </div>
+          )}
+
+          <div className="note relative -rotate-[0.8deg] p-5">
+            <p className="font-brush text-[1.1rem] text-fg">慢慢来，会很快。</p>
+            <p className="mt-2 text-[12.5px] leading-[1.9] text-fg/70">
+              如果这篇文章帮到了你，欢迎常回来看看。
+            </p>
+            <span
+              aria-hidden
+              className="tape absolute -right-3 -top-2 h-4 w-[54px] rotate-[12deg] opacity-80"
+            />
+          </div>
+        </aside>
       </div>
-    </article>
+    </div>
   );
 }

@@ -26,31 +26,28 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
 
   return (
     <div className="space-y-6">
-      <header className="border-b border-line/30 pb-4">
-        <p className="eyebrow text-cyan">CONFIG / SITE</p>
-        <h1 className="mt-1 font-display text-2xl text-fg">站点设置</h1>
-        <p className="mt-1 font-mono text-[10px] text-muted">
-          这些信息会出现在首页 Hero、页脚与关于页。
+      <header>
+        <h1 className="font-brush text-[2rem] leading-none text-fg sm:text-[2.3rem]">站点设置</h1>
+        <p className="hand mt-2 text-[17px] text-muted">
+          setup · 这些信息会出现在首页、页脚与关于页
         </p>
       </header>
 
       {sp.error && (
-        <div className="border border-cyan/60 bg-cyan/10 px-4 py-3 font-mono text-[11px] text-cyan">
+        <div className="note !border-accent/30 !bg-accent/10 px-4 py-3 text-[13px] text-accent">
           {sp.error}
         </div>
       )}
       {sp.ok && (
-        <div className="border border-line/40 bg-panel px-4 py-3 font-mono text-[11px] text-fg">
-          设置已保存。
-        </div>
+        <div className="note -rotate-[0.4deg] px-4 py-3 text-[13px] text-fg">设置已保存。</div>
       )}
 
-      <form action={updateSiteSettingsAction} className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        <div className="panel space-y-4 p-5">
+      <form action={updateSiteSettingsAction} className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div className="card space-y-4 p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="siteName" className="label">
-                站名 <span className="text-pink">*</span>
+                站名 <span className="text-accent">*</span>
               </label>
               <input id="siteName" name="siteName" defaultValue={site.siteName} required className="field" />
             </div>
@@ -100,15 +97,15 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
         </div>
 
         <aside className="space-y-5">
-          <div className="panel space-y-4 p-5">
+          <div className="card space-y-4 p-5">
             <ImageUploader name="avatarUrl" defaultValue={site.avatarUrl} label="头像 / Avatar" hint="首页与关于页" />
             <ImageUploader name="heroImage" defaultValue={site.heroImage} label="Hero 插画（可选）" hint="留空则不显示" />
           </div>
-          <div className="panel p-5">
-            <button type="submit" className="btn-primary w-full text-xs">
+          <div className="card p-5">
+            <button type="submit" className="btn-primary w-full">
               保存设置
             </button>
-            <p className="mt-3 font-mono text-[10px] leading-relaxed text-muted/80">
+            <p className="mt-3 text-[12px] leading-[1.9] text-muted">
               修改会立即影响前台页面。图片上传需要配置 BLOB_READ_WRITE_TOKEN，否则请填写图片外链。
             </p>
           </div>

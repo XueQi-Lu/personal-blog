@@ -6,18 +6,18 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/", label: "首页", code: "01" },
-  { href: "/posts", label: "文章", code: "02" },
-  { href: "/categories", label: "分类", code: "03" },
-  { href: "/tags", label: "标签", code: "04" },
-  { href: "/about", label: "关于", code: "05" },
+  { href: "/", label: "首页" },
+  { href: "/posts", label: "文章" },
+  { href: "/categories", label: "分类" },
+  { href: "/tags", label: "标签" },
+  { href: "/about", label: "关于" },
 ];
 
 export function SiteNav({ className }: { className?: string }) {
   const pathname = usePathname();
 
   return (
-    <nav className={cn("flex items-center", className)}>
+    <nav className={cn("flex items-center gap-1", className)}>
       {LINKS.map((link) => {
         const active =
           link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -26,15 +26,30 @@ export function SiteNav({ className }: { className?: string }) {
             key={link.href}
             href={link.href}
             className={cn(
-              "relative px-3 py-1.5 font-mono text-[11px] tracking-[0.06em] transition-colors",
-              active ? "text-cyan" : "text-muted hover:text-fg",
+              "group relative px-3 py-1.5 text-[15px] tracking-wide transition-colors",
+              active ? "text-fg" : "text-muted hover:text-fg",
             )}
           >
-            <span className="mr-1.5 text-[8px] text-muted/55">{link.code}</span>
             {link.label}
-            {active && (
-              <span className="absolute inset-x-2 bottom-0 h-px bg-cyan" aria-hidden />
-            )}
+            <span
+              className={cn(
+                "pointer-events-none absolute -bottom-0.5 left-2 right-2 h-[7px] transition-opacity",
+                active ? "opacity-100" : "opacity-0 group-hover:opacity-60",
+              )}
+              aria-hidden
+            >
+              <svg
+                viewBox="0 0 60 8"
+                preserveAspectRatio="none"
+                className="h-full w-full text-accent"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="M2 5.4C12 2.2 22 6.6 32 3.6s18 2.2 26-.4" />
+              </svg>
+            </span>
           </Link>
         );
       })}
