@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Sparkle, Star } from "@/components/site/Doodles";
+import { CompassRose, Sparkle, Star } from "@/components/site/Doodles";
 import { getTagsWithCounts } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +9,6 @@ export const metadata = { title: "标签", alternates: { canonical: "/tags" } };
 
 export default async function TagsPage() {
   const tags = await getTagsWithCounts();
-  const max = Math.max(1, ...tags.map((t) => t._count.posts));
 
   return (
     <div className="pt-6">
@@ -40,38 +39,64 @@ export default async function TagsPage() {
       ) : (
         <div className="card relative overflow-hidden p-7 sm:p-9">
           <div className="paper-grid-fine absolute inset-0 opacity-70" aria-hidden />
-          <div className="relative flex flex-wrap items-center gap-x-4 gap-y-4">
+          <div className="relative flex flex-wrap items-center gap-x-4 gap-y-5">
             {tags
               .slice()
               .sort((a, b) => b._count.posts - a._count.posts)
               .map((tag, i) => {
-                const weight = tag._count.posts / max;
+                const n = tag._count.posts;
+                const max = Math.max(...tags.map((t) => t._count.posts));
+                // 贴纸墙：字号随篇数相对缩放，最大的贴纸 2.7rem，最小的 1.05rem
+                const rem = 1.05 + (n / max) * 1.65;
                 const size =
-                  weight > 0.75
-                    ? "text-[1.65rem]"
-                    : weight > 0.45
-                      ? "text-[1.4rem]"
-                      : weight > 0.2
-                        ? "text-[1.2rem]"
-                        : "text-[1.05rem]";
-                const tilt = i % 4 === 0 ? "-rotate-[1.6deg]" : i % 4 === 2 ? "rotate-[1.6deg]" : "";
+                  rem > 2.2
+                    ? "px-4 py-2"
+                    : rem > 1.5
+                      ? "px-3.5 py-1.5"
+                      : "px-3 py-1";
+                const tilt =
+                  i % 5 === 0
+                    ? "-rotate-[2deg]"
+                    : i % 5 === 2
+                      ? "rotate-[1.8deg]"
+                      : i % 5 === 3
+                        ? "-rotate-[1deg]"
+                        : "";
                 return (
                   <Link
                     key={tag.id}
                     href={`/tags/${tag.slug}`}
-                    className={`group inline-flex items-baseline gap-1.5 rounded-[10px 4px 12px 5px] border border-line/15 bg-bg-soft px-3 py-1.5 font-brush ${size} ${tilt} text-fg/85 shadow-paper-sm transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent hover:shadow-lift`}
+                    style={{ fontSize: `${rem.toFixed(2)}rem` }}
+                    className={`group inline-flex items-baseline gap-1.5 rounded-[10px 4px 12px 5px] border border-line/15 bg-bg-soft font-brush ${size} ${tilt} text-fg/85 shadow-paper-sm transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent hover:shadow-lift`}
                   >
                     <span className="text-accent">#</span>
                     {tag.name}
-                    <span className="hand text-[15px] text-muted/80 group-hover:text-accent">
+                    <span className="hand text-[0.55em] text-muted/80 group-hover:text-accent">
                       {tag._count.posts}
                     </span>
                   </Link>
                 );
               })}
           </div>
+
+          <div className="relative mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-dashed border-line/25 pt-4 text-[12px] text-muted">
+            <span className="eyebrow">贴纸越大，文章越多</span>
+            <span className="ml-auto flex items-baseline gap-1.5 font-brush">
+              <span className="text-[1.05rem] text-fg/45">1 篇</span>
+              <span className="text-line/40">→</span>
+              <span className="text-[1.55rem] text-fg/55">2 篇</span>
+              <span className="text-line/40">→</span>
+              <span className="text-[2.1rem] text-fg/70">4 篇</span>
+            </span>
+          </div>
         </div>
       )}
+
+      <div className="mt-10 flex items-center justify-center gap-3 text-muted">
+        <CompassRose className="h-5 w-5 text-azure" />
+        <span className="hand text-[17px]">想到什么，就翻什么</span>
+        <Sparkle className="h-4 w-4 text-accent/70" />
+      </div>
     </div>
   );
 }

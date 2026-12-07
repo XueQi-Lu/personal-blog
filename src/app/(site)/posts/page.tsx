@@ -2,7 +2,13 @@ import Link from "next/link";
 
 import { Pagination } from "@/components/site/Pagination";
 import { PostCard } from "@/components/site/PostCard";
-import { SearchDoodle, Sparkle, Star } from "@/components/site/Doodles";
+import {
+  CatSilhouette,
+  SearchDoodle,
+  Sparkle,
+  SpeechBubble,
+  Star,
+} from "@/components/site/Doodles";
 import { getCategoriesWithCounts, listPublishedPosts } from "@/lib/posts";
 import { cn, parsePage } from "@/lib/utils";
 
@@ -139,15 +145,29 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
       </div>
 
       {posts.length === 0 ? (
-        <div className="card px-6 py-20 text-center">
-          <p className="hand text-[20px] text-accent">这一页什么都没有</p>
-          <p className="mt-2 text-sm text-muted">试试换个关键词，或者清空筛选条件。</p>
+        <div className="card relative px-6 py-16 text-center">
+          <span
+            aria-hidden
+            className="tape absolute -left-3 -top-2.5 h-5 w-[72px] rotate-[-12deg]"
+          />
+          <span
+            aria-hidden
+            className="tape tape-blue absolute -right-3 -bottom-2.5 h-5 w-[72px] rotate-[-8deg]"
+          />
+          <div className="relative mx-auto inline-block">
+            <CatSilhouette className="mx-auto h-14 w-14 text-line/45" />
+            <SpeechBubble className="absolute -right-9 -top-3 h-8 w-10 rotate-[8deg] text-accent/45" />
+          </div>
+          <p className="mt-4 hand text-[22px] text-accent">这一页是空白的</p>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-[1.9] text-muted">
+            没有翻到符合条件的记录。试试换个关键词，或者把筛选条件清空再看看。
+          </p>
           <Link href="/posts" className="btn-ghost mt-6 inline-flex">
             查看全部文章
           </Link>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-7 sm:grid-cols-2">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}

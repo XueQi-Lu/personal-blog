@@ -210,7 +210,7 @@ export default async function PostDetailPage({ params }: { params: Params }) {
         {/* ------------------------------------------------------------ */}
         {/* 侧栏                                                        */}
         {/* ------------------------------------------------------------ */}
-        <aside className="min-w-0 space-y-6 lg:sticky lg:top-6 lg:self-start">
+        <aside className="min-w-0 space-y-6 lg:sticky lg:top-[122px] lg:self-start">
           <div className="card relative p-5">
             <span
               aria-hidden

@@ -2,7 +2,9 @@ import Link from "next/link";
 import { Prisma, PostStatus } from "@prisma/client";
 
 import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
+import { NoteDoodle } from "@/components/site/Doodles";
 import { Pagination } from "@/components/site/Pagination";
+import { SmartImage } from "@/components/site/SmartImage";
 import { deletePostAction, togglePostStatusAction } from "@/lib/actions/posts";
 import { prisma } from "@/lib/prisma";
 import { clampPage, cn, formatDateTime, parsePage } from "@/lib/utils";
@@ -159,6 +161,20 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
                   className="px-4 py-4 transition-colors hover:bg-bg-soft sm:px-5"
                 >
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <span className="relative block h-12 w-[72px] shrink-0 -rotate-1 overflow-hidden rounded-[3px] border-[3px] border-white bg-line/[0.06] shadow-sm dark:border-panel">
+                      {post.coverImage ? (
+                        <SmartImage
+                          src={post.coverImage}
+                          alt=""
+                          sizes="72px"
+                          className="photo-img h-full w-full object-cover"
+                        />
+                      ) : (
+                        <span className="paper-grid-fine grid h-full w-full place-items-center">
+                          <NoteDoodle className="h-3.5 w-3.5 text-azure" />
+                        </span>
+                      )}
+                    </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span

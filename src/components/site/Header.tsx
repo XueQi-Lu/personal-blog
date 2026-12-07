@@ -19,7 +19,7 @@ export function Header({ site }: { site: SiteInfo }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-bg/88 backdrop-blur-md">
+      <header className="sticky top-0 z-40 bg-bg/95 backdrop-blur-md">
         <div className="hidden border-b border-line/[0.08] md:block">
           <div className="mx-auto flex h-8 max-w-6xl items-center justify-between gap-4 px-6 text-[12px] text-muted">
             <span className="flex items-center gap-2">

@@ -1,4 +1,4 @@
-export function Background() {
+export function Background({ edgeText = true }: { edgeText?: boolean }) {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* graph paper */}
@@ -64,15 +64,19 @@ export function Background() {
       <div className="absolute bottom-24 right-7 hidden h-10 w-px bg-azure/40 lg:block" />
       <div className="absolute bottom-24 right-7 hidden h-px w-10 bg-azure/40 lg:block" />
 
-      <span className="absolute left-4 top-1/2 hidden -translate-y-1/2 -rotate-90 font-hand text-[15px] tracking-wide text-azure/70 lg:block">
-        lat 34.05 / lon 118.24
-      </span>
-      <span className="absolute bottom-28 right-4 hidden font-hand text-[15px] tracking-wide text-azure/70 lg:block">
-        no. 07 · rev c
-      </span>
-      <span className="absolute right-6 top-32 hidden font-hand text-[15px] text-azure/60 sm:block">
-        2026.12
-      </span>
+      {edgeText && (
+        <>
+          <span className="absolute left-4 top-1/2 hidden -translate-y-1/2 -rotate-90 font-hand text-[15px] tracking-wide text-azure/70 lg:block">
+            lat 34.05 / lon 118.24
+          </span>
+          <span className="absolute bottom-28 right-4 hidden font-hand text-[15px] tracking-wide text-azure/70 lg:block">
+            no. 07 · rev c
+          </span>
+          <span className="absolute right-6 top-32 hidden font-hand text-[15px] text-azure/60 sm:block">
+            2026.12
+          </span>
+        </>
+      )}
 
       <div className="grain absolute inset-0" />
     </div>

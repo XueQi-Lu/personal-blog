@@ -2,7 +2,7 @@
 
 一个「手账拼贴 · 生活观察笔记」风格的个人博客，基于 **Next.js App Router + TypeScript + Tailwind CSS + Prisma / PostgreSQL** 构建，自带单管理员后台。
 
-- 米白格线纸面 + 墨蓝毛笔标题 + 朱红印章，胶带、贴纸、撕纸边、回形针等装饰全部用 CSS / 内联 SVG 绘制，不依赖外部素材。
+- 米白格线纸面 + 墨蓝毛笔标题 + 朱红印章，胶带、贴纸、撕纸边、回形针等装饰全部用 CSS / 内联 SVG 绘制；照片使用免费可商用的 Unsplash License 素材（见 `docs/CREDITS.md`）。
 - 字体：Ma Shan Zheng（毛笔标题）、Noto Serif SC（正文）、Caveat（手写英文批注），通过 Google Fonts `<link>` 加载。
 - 支持亮 / 暗主题切换（默认亮色「纸面」，暗色为「夜间书桌」），尊重 `prefers-reduced-motion`。
 - 移动端底部导航、懒加载图片、响应式布局（390px 无横向溢出）。
@@ -24,6 +24,8 @@
 | ![后台概览](docs/preview/05-admin-dashboard.webp) | ![编辑器](docs/preview/06-admin-editor.webp) |
 
 > 截图存放在 `docs/preview/`（WebP，仅供文档展示，不参与站点构建）。
+>
+> 封面照片来自 Unsplash（Unsplash License，可免费商用、无需署名），来源与处理方式见 [docs/CREDITS.md](docs/CREDITS.md)。
 
 ## 技术栈
 

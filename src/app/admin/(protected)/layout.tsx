@@ -23,7 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="relative min-h-screen">
-      <Background />
+      <Background edgeText={false} />
 
       {/* 深蓝侧栏 ---------------------------------------------------- */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col bg-nav text-[#f2eee2] lg:flex">
