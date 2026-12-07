@@ -27,7 +27,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
   return (
     <div className="space-y-6">
       <header>
-        <p className="font-jp text-[10px] tracking-[0.4em] text-cyan/60">サイト設定</p>
+        <p className="font-jp text-[11px] tracking-[0.4em] text-cyan/60">サイト設定</p>
         <h1 className="mt-1 font-jp text-2xl font-bold text-fg">站点设置</h1>
         <p className="mt-1 text-xs text-muted">这些信息会出现在首页 Hero、页脚与关于页。</p>
       </header>
@@ -106,7 +106,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
             <button type="submit" className="btn-primary w-full text-xs">
               保存设置
             </button>
-            <p className="mt-3 text-[10px] leading-relaxed text-muted/60">
+            <p className="mt-3 text-[11px] leading-relaxed text-muted/80">
               修改会立即影响前台页面。图片上传需要配置 BLOB_READ_WRITE_TOKEN，否则请填写图片外链。
             </p>
           </div>

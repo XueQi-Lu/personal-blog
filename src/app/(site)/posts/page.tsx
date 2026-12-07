@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Pagination } from "@/components/site/Pagination";
 import { PostCard } from "@/components/site/PostCard";
 import { getCategoriesWithCounts, listPublishedPosts } from "@/lib/posts";
-import { cn } from "@/lib/utils";
+import { cn, parsePage } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +17,7 @@ type SearchParams = Promise<{
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const title = sp.q ? `搜索「${sp.q}」` : "文章";
-  return { title };
+  return { title, alternates: { canonical: "/posts" } };
 }
 
 export default async function PostsPage({ searchParams }: { searchParams: SearchParams }) {
@@ -25,10 +25,10 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
   const q = sp.q?.trim() || "";
   const category = sp.category || "";
   const tag = sp.tag || "";
-  const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
+  const requestedPage = parsePage(sp.page);
 
-  const [{ posts, total, totalPages }, categories] = await Promise.all([
-    listPublishedPosts({ page, q, category, tag }),
+  const [{ posts, total, totalPages, page }, categories] = await Promise.all([
+    listPublishedPosts({ page: requestedPage, q, category, tag }),
     getCategoriesWithCounts(),
   ]);
 
@@ -62,7 +62,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
           {category && <input type="hidden" name="category" value={category} />}
           {tag && <input type="hidden" name="tag" value={tag} />}
           <div className="relative flex-1">
-            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted/60">
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted/80">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
@@ -118,7 +118,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
                 )}
               >
                 {cat.name}
-                <span className="ml-1.5 text-[10px] opacity-60">{cat._count.posts}</span>
+                <span className="ml-1.5 text-[11px] opacity-60">{cat._count.posts}</span>
               </Link>
             );
           })}
@@ -135,7 +135,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
       {posts.length === 0 ? (
         <div className="panel py-20 text-center">
           <p className="font-jp text-lg text-muted">該当する記事がありません</p>
-          <p className="mt-2 text-sm text-muted/70">试试换个关键词，或者清空筛选条件。</p>
+          <p className="mt-2 text-sm text-muted/85">试试换个关键词，或者清空筛选条件。</p>
           <Link href="/posts" className="btn-ghost mt-6">
             查看全部文章
           </Link>

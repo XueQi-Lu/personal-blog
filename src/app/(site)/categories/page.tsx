@@ -4,7 +4,7 @@ import { getCategoriesWithCounts } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "分类" };
+export const metadata = { title: "分类", alternates: { canonical: "/categories" } };
 
 export default async function CategoriesPage() {
   const categories = await getCategoriesWithCounts();
@@ -39,7 +39,7 @@ export default async function CategoriesPage() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="absolute -left-8 -top-8 h-24 w-24 rounded-full bg-violet/10 blur-2xl" />
-              <p className="font-display text-[10px] tracking-[0.3em] text-cyan/60">
+              <p className="font-display text-[11px] tracking-[0.3em] text-cyan/60">
                 {String(cat._count.posts).padStart(2, "0")} POSTS
               </p>
               <h2 className="mt-2 font-jp text-xl font-bold text-fg group-hover:text-cyan">

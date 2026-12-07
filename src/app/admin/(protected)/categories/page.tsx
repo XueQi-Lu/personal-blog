@@ -22,7 +22,7 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
   return (
     <div className="space-y-6">
       <header>
-        <p className="font-jp text-[10px] tracking-[0.4em] text-cyan/60">カテゴリ管理</p>
+        <p className="font-jp text-[11px] tracking-[0.4em] text-cyan/60">カテゴリ管理</p>
         <h1 className="mt-1 font-jp text-2xl font-bold text-fg">分类管理</h1>
         <p className="mt-1 text-xs text-muted">共 {categories.length} 个分类</p>
       </header>
@@ -75,11 +75,11 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-fg">{cat.name}</p>
-                        <p className="mt-0.5 text-[10px] text-muted">
+                        <p className="mt-0.5 text-[11px] text-muted">
                           /{cat.slug} · {cat._count.posts} 篇文章
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-lg border border-line/30 px-2.5 py-1 text-[10px] text-muted transition-colors group-open:border-cyan/40 group-open:text-cyan">
+                      <span className="shrink-0 rounded-lg border border-line/30 px-2.5 py-1 text-[11px] text-muted transition-colors group-open:border-cyan/40 group-open:text-cyan">
                         编辑 / 删除
                       </span>
                     </summary>

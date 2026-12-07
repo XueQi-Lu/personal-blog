@@ -4,7 +4,7 @@ import { getTagsWithCounts } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "标签" };
+export const metadata = { title: "标签", alternates: { canonical: "/tags" } };
 
 export default async function TagsPage() {
   const tags = await getTagsWithCounts();
@@ -51,7 +51,7 @@ export default async function TagsPage() {
                   >
                     <span className="text-violet/40">#</span>
                     {tag.name}
-                    <span className="font-sans text-[10px] text-muted/60">{tag._count.posts}</span>
+                    <span className="font-sans text-[11px] text-muted/80">{tag._count.posts}</span>
                   </Link>
                 );
               })}

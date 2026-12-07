@@ -1,6 +1,7 @@
 import { Prisma, PostStatus } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { clampPage } from "@/lib/utils";
 
 export const PAGE_SIZE = 6;
 
@@ -29,8 +30,8 @@ export function visibleWhere(): Prisma.PostWhereInput {
 }
 
 export async function listPublishedPosts(query: PostQuery = {}) {
-  const page = Math.max(1, query.page ?? 1);
-  const pageSize = query.pageSize ?? PAGE_SIZE;
+  const requestedPage = Math.max(1, query.page ?? 1);
+  const pageSize = Math.max(1, query.pageSize ?? PAGE_SIZE);
 
   const and: Prisma.PostWhereInput[] = [visibleWhere()];
   if (query.q?.trim()) {
@@ -48,24 +49,19 @@ export async function listPublishedPosts(query: PostQuery = {}) {
 
   const where: Prisma.PostWhereInput = { AND: and };
 
-  const [total, posts] = await Promise.all([
-    prisma.post.count({ where }),
-    prisma.post.findMany({
-      where,
-      include: postInclude,
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-    }),
-  ]);
+  const total = await prisma.post.count({ where });
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const page = clampPage(requestedPage, totalPages);
 
-  return {
-    posts,
-    total,
-    page,
-    pageSize,
-    totalPages: Math.max(1, Math.ceil(total / pageSize)),
-  };
+  const posts = await prisma.post.findMany({
+    where,
+    include: postInclude,
+    orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+    skip: (page - 1) * pageSize,
+    take: pageSize,
+  });
+
+  return { posts, total, page, pageSize, totalPages };
 }
 
 export async function getLatestPosts(take = 6) {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Markdown } from "@/components/markdown/Markdown";
+import { SmartImage } from "@/components/site/SmartImage";
 import { getAdjacentPosts, getPostBySlug } from "@/lib/posts";
 import { excerptFrom, formatDate } from "@/lib/utils";
 
@@ -10,18 +11,32 @@ export const dynamic = "force-dynamic";
 
 type Params = Promise<{ slug: string }>;
 
+/** Open Graph previews must be a raster format crawlers reliably support. */
+function ogImageFor(coverImage: string | null) {
+  if (coverImage && /\.(png|jpe?g)$/i.test(coverImage)) return coverImage;
+  return "/og-default.jpg";
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(decodeURIComponent(slug));
   if (!post) return { title: "文章未找到" };
+  const description = post.excerpt ?? excerptFrom(post.content);
   return {
     title: post.title,
-    description: post.excerpt ?? excerptFrom(post.content),
+    description,
+    alternates: { canonical: `/posts/${post.slug}` },
     openGraph: {
       title: post.title,
-      description: post.excerpt ?? excerptFrom(post.content),
-      images: post.coverImage ? [post.coverImage] : undefined,
+      description,
+      images: [ogImageFor(post.coverImage)],
       type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description,
+      images: [ogImageFor(post.coverImage)],
     },
   };
 }
@@ -57,7 +72,7 @@ export default async function PostDetailPage({ params }: { params: Params }) {
               {post.category.name}
             </Link>
           )}
-          <span className="font-display tracking-[0.25em] text-muted/70">ARTICLE</span>
+          <span className="font-display tracking-[0.25em] text-muted/85">ARTICLE</span>
         </div>
 
         <h1 className="mt-4 font-jp text-3xl font-bold leading-tight text-fg sm:text-[2.5rem] sm:leading-[1.2]">
@@ -84,20 +99,20 @@ export default async function PostDetailPage({ params }: { params: Params }) {
       </header>
 
       {post.coverImage && (
-        <div className="relative mt-8 overflow-hidden rounded-2xl border border-line/25">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+        <div className="relative mt-8 aspect-[16/9] max-h-[440px] overflow-hidden rounded-2xl border border-line/25">
+          <SmartImage
             src={post.coverImage}
             alt={post.title}
-            className="max-h-[440px] w-full object-cover"
-            fetchPriority="high"
+            priority
+            sizes="(min-width: 768px) 768px, 100vw"
+            className="h-full w-full object-cover"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/40 via-transparent to-transparent" />
         </div>
       )}
 
       <div className="relative mt-10">
-        <span className="pointer-events-none absolute -left-10 top-2 hidden font-jp text-[10px] tracking-[0.4em] text-cyan/20 xl:block vertical-jp">
+        <span className="pointer-events-none absolute -left-10 top-2 hidden font-jp text-[11px] tracking-[0.4em] text-cyan/20 xl:block vertical-jp">
           本文
         </span>
         <Markdown content={post.content} />
@@ -120,7 +135,7 @@ export default async function PostDetailPage({ params }: { params: Params }) {
             href={`/posts/${prev.slug}`}
             className="group rounded-xl border border-line/25 bg-panel/40 p-4 transition-colors hover:border-cyan/40"
           >
-            <p className="text-[10px] tracking-[0.25em] text-muted">← 上一篇</p>
+            <p className="text-[11px] tracking-[0.25em] text-muted">← 上一篇</p>
             <p className="mt-1.5 line-clamp-1 text-sm text-fg/85 group-hover:text-cyan">{prev.title}</p>
           </Link>
         ) : (
@@ -131,7 +146,7 @@ export default async function PostDetailPage({ params }: { params: Params }) {
             href={`/posts/${next.slug}`}
             className="group rounded-xl border border-line/25 bg-panel/40 p-4 text-right transition-colors hover:border-pink/40"
           >
-            <p className="text-[10px] tracking-[0.25em] text-muted">下一篇 →</p>
+            <p className="text-[11px] tracking-[0.25em] text-muted">下一篇 →</p>
             <p className="mt-1.5 line-clamp-1 text-sm text-fg/85 group-hover:text-pink">{next.title}</p>
           </Link>
         ) : (

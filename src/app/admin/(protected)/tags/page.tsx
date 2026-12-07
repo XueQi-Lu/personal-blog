@@ -18,7 +18,7 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
   return (
     <div className="space-y-6">
       <header>
-        <p className="font-jp text-[10px] tracking-[0.4em] text-violet/60">タグ管理</p>
+        <p className="font-jp text-[11px] tracking-[0.4em] text-violet/60">タグ管理</p>
         <h1 className="mt-1 font-jp text-2xl font-bold text-fg">标签管理</h1>
         <p className="mt-1 text-xs text-muted">共 {tags.length} 个标签</p>
       </header>
@@ -59,7 +59,7 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
           <button type="submit" className="btn-primary w-full text-xs">
             创建标签
           </button>
-          <p className="text-[10px] leading-relaxed text-muted/60">
+          <p className="text-[11px] leading-relaxed text-muted/80">
             标签可灵活使用，一篇文章可以同时拥有多个标签。
           </p>
         </form>
@@ -76,13 +76,13 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
                       <span className="text-violet/50">#</span>
                       {tag.name}
                     </p>
-                    <p className="mt-0.5 text-[10px] text-muted">
+                    <p className="mt-0.5 text-[11px] text-muted">
                       /{tag.slug} · {tag._count.posts} 篇文章
                     </p>
                   </div>
 
                   <details className="w-full sm:w-auto">
-                    <summary className="cursor-pointer list-none rounded-lg border border-line/30 px-2.5 py-1 text-[10px] text-muted transition-colors hover:border-cyan/40 hover:text-cyan">
+                    <summary className="cursor-pointer list-none rounded-lg border border-line/30 px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-cyan/40 hover:text-cyan">
                       编辑
                     </summary>
                     <form action={updateTagAction} className="mt-3 flex flex-wrap items-end gap-2">
@@ -113,7 +113,7 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
                   >
                     <button
                       type="submit"
-                      className="rounded-lg border border-pink/30 px-2.5 py-1 text-[10px] text-pink/80 transition-colors hover:bg-pink/10"
+                      className="rounded-lg border border-pink/30 px-2.5 py-1 text-[11px] text-pink/80 transition-colors hover:bg-pink/10"
                     >
                       删除
                     </button>

@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 
 import { requireSessionForAction } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { estimateReadingTime, excerptFrom, slugify } from "@/lib/utils";
+import { estimateReadingTime, excerptFrom, parseShanghaiDatetimeLocal, slugify } from "@/lib/utils";
 
 export type PostFormState = { error?: string } | null;
 
@@ -58,8 +58,8 @@ export async function savePostAction(
 
   let publishedAt: Date | null = null;
   if (publishedAtInput) {
-    const parsed = new Date(publishedAtInput);
-    if (Number.isNaN(parsed.getTime())) return { error: "发布时间格式不正确。" };
+    const parsed = parseShanghaiDatetimeLocal(publishedAtInput);
+    if (!parsed) return { error: "发布时间格式不正确（请按北京时间填写）。" };
     publishedAt = parsed;
   } else if (statusValue === PostStatus.PUBLISHED) {
     publishedAt = new Date();

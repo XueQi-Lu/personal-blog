@@ -49,7 +49,7 @@ export function MobileNav() {
               <Link
                 href={item.href}
                 className={cn(
-                  "flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-lg py-2 text-[10px] transition-colors",
+                  "flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-lg py-2 text-[11px] transition-colors",
                   active ? "text-cyan" : "text-muted",
                 )}
               >

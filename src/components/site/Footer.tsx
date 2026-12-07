@@ -4,7 +4,7 @@ import type { SiteInfo } from "@/lib/site";
 
 export function Footer({ site }: { site: SiteInfo }) {
   return (
-    <footer className="mt-24 border-t border-line/20 bg-bg-soft/40">
+    <footer className="mt-24 border-t border-line/20 bg-bg-soft/40 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-jp text-lg font-bold text-fg">
@@ -85,7 +85,7 @@ export function Footer({ site }: { site: SiteInfo }) {
       </div>
 
       <div className="border-t border-line/15">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-[11px] text-muted/70 sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-[11px] text-muted/85 sm:flex-row sm:px-6">
           <p>© {new Date().getFullYear()} {site.siteName}. Built with Next.js.</p>
           <p className="font-jp tracking-[0.3em]">静かに、しかし確かに</p>
         </div>

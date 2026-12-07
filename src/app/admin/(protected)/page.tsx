@@ -30,7 +30,7 @@ export default async function AdminDashboardPage() {
     <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-[10px] tracking-[0.4em] text-cyan/60">ダッシュボード</p>
+          <p className="font-jp text-[11px] tracking-[0.4em] text-cyan/60">ダッシュボード</p>
           <h1 className="mt-1 font-jp text-2xl font-bold text-fg">概览</h1>
           <p className="mt-1 text-xs text-muted">
             {site?.siteName || "雪の間"} · 今天是{" "}
@@ -49,7 +49,7 @@ export default async function AdminDashboardPage() {
         {cards.map((card) => (
           <div key={card.label} className="panel relative overflow-hidden p-5">
             <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-cyan/10 blur-2xl" />
-            <p className="text-[10px] tracking-[0.3em] text-muted">{card.jp}</p>
+            <p className="text-[11px] tracking-[0.3em] text-muted">{card.jp}</p>
             <p className={`mt-2 font-display text-3xl ${card.accent}`}>
               {String(card.value).padStart(2, "0")}
             </p>
@@ -83,15 +83,15 @@ export default async function AdminDashboardPage() {
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-fg/90">{post.title}</p>
-                    <p className="mt-0.5 truncate text-[10px] text-muted">
+                    <p className="mt-0.5 truncate text-[11px] text-muted">
                       {post.category?.name ?? "未分类"} · 更新于 {formatDateTime(post.updatedAt)}
                     </p>
                   </div>
                   <span
                     className={
                       post.status === PostStatus.PUBLISHED
-                        ? "shrink-0 rounded-full border border-cyan/40 bg-cyan/5 px-2 py-0.5 text-[10px] text-cyan"
-                        : "shrink-0 rounded-full border border-pink/40 bg-pink/5 px-2 py-0.5 text-[10px] text-pink"
+                        ? "shrink-0 rounded-full border border-cyan/40 bg-cyan/5 px-2 py-0.5 text-[11px] text-cyan"
+                        : "shrink-0 rounded-full border border-pink/40 bg-pink/5 px-2 py-0.5 text-[11px] text-pink"
                     }
                   >
                     {post.status === PostStatus.PUBLISHED ? "已发布" : "草稿"}

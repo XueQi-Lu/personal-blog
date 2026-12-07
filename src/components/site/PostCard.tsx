@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import type { PostWithRelations } from "@/lib/posts";
 import { cn, formatDate } from "@/lib/utils";
+import { SmartImage } from "@/components/site/SmartImage";
 
 export function PostCard({
   post,
@@ -19,10 +20,11 @@ export function PostCard({
           <div className="flex h-full flex-col overflow-hidden bg-bg-soft/95">
             <div className="relative aspect-[16/9] overflow-hidden">
               {post.coverImage ? (
-                <img
+                <SmartImage
                   src={post.coverImage}
                   alt={post.title}
-                  loading={priority ? "eager" : "lazy"}
+                  priority={priority}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
               ) : (
@@ -32,11 +34,11 @@ export function PostCard({
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-bg-soft via-bg-soft/10 to-transparent opacity-80" />
               {post.category && (
-                <span className="absolute left-3 top-3 rounded-full border border-cyan/40 bg-bg/70 px-2.5 py-1 text-[10px] tracking-wider text-cyan backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full border border-cyan/40 bg-bg/70 px-2.5 py-1 text-[11px] tracking-wider text-cyan backdrop-blur">
                   {post.category.name}
                 </span>
               )}
-              <span className="absolute bottom-3 right-3 rounded-full bg-bg/70 px-2 py-0.5 text-[10px] text-muted backdrop-blur">
+              <span className="absolute bottom-3 right-3 rounded-full bg-bg/70 px-2 py-0.5 text-[11px] text-muted backdrop-blur">
                 {post.readingTime} MIN
               </span>
             </div>
@@ -60,7 +62,7 @@ export function PostCard({
               <div className="mt-auto flex items-center justify-between pt-5">
                 <div className="flex flex-wrap gap-1.5">
                   {post.tags.slice(0, 2).map(({ tag }) => (
-                    <span key={tag.id} className="text-[10px] text-violet/80">
+                    <span key={tag.id} className="text-[11px] text-violet/80">
                       #{tag.name}
                     </span>
                   ))}

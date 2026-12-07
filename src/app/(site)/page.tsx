@@ -1,11 +1,16 @@
 import Link from "next/link";
 
 import { PostCard } from "@/components/site/PostCard";
+import { SmartImage } from "@/components/site/SmartImage";
 import { getCategoriesWithCounts, getLatestPosts, getStats, getTagsWithCounts } from "@/lib/posts";
 import { getSite } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   const [site, posts, categories, tags, stats] = await Promise.all([
@@ -84,7 +89,7 @@ export default async function HomePage() {
               ["标签", stats.tags],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl border border-line/20 bg-panel/30 px-4 py-3">
-                <dt className="text-[10px] tracking-[0.3em] text-muted">{label}</dt>
+                <dt className="text-[11px] tracking-[0.3em] text-muted">{label}</dt>
                 <dd className="mt-1 font-display text-xl text-fg">
                   {String(value).padStart(2, "0")}
                 </dd>
@@ -98,19 +103,19 @@ export default async function HomePage() {
           <div className="gradient-frame">
             <div className="relative overflow-hidden bg-bg-soft/90 p-5">
               <div className="relative aspect-square overflow-hidden rounded-xl border border-line/25">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={site.avatarUrl || "/avatar.png"}
+                <SmartImage
+                  src={site.avatarUrl || "/avatar.webp"}
                   alt={`${site.siteName} avatar`}
+                  priority
+                  sizes="(min-width: 1024px) 30vw, 100vw"
                   className="h-full w-full object-cover"
-                  fetchPriority="high"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
-                  <span className="rounded-full border border-cyan/40 bg-bg/70 px-2.5 py-1 text-[10px] tracking-[0.2em] text-cyan backdrop-blur">
+                  <span className="rounded-full border border-cyan/40 bg-bg/70 px-2.5 py-1 text-[11px] tracking-[0.2em] text-cyan backdrop-blur">
                     ONLINE
                   </span>
-                  <span className="font-display text-[10px] tracking-[0.3em] text-muted">
+                  <span className="font-display text-[11px] tracking-[0.3em] text-muted">
                     ID / YUKI
                   </span>
                 </div>
@@ -121,12 +126,12 @@ export default async function HomePage() {
                   <p className="font-jp text-lg font-bold leading-none text-fg">
                     {site.siteName}
                   </p>
-                  <p className="mt-1 text-[10px] tracking-[0.3em] text-muted">
+                  <p className="mt-1 text-[11px] tracking-[0.3em] text-muted">
                     {site.siteNameEn}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[10px] tracking-[0.2em] text-muted">UPDATED</p>
+                  <p className="text-[11px] tracking-[0.2em] text-muted">UPDATED</p>
                   <p className="font-display text-[11px] text-cyan/80">
                     {formatDate(posts[0]?.publishedAt ?? new Date())}
                   </p>
@@ -152,16 +157,17 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {site.heroImage && (
         <section className="relative overflow-hidden rounded-2xl border border-line/20">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={site.heroImage}
-            alt=""
-            loading="lazy"
-            className="h-48 w-full object-cover object-center sm:h-64"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/70 to-transparent" />
+          <div className="relative h-48 w-full sm:h-64">
+            <SmartImage
+              src={site.heroImage}
+              alt=""
+              sizes="100vw"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg via-bg/70 to-transparent" />
           <div className="absolute inset-y-0 left-0 flex max-w-md flex-col justify-center p-6 sm:p-9">
-            <p className="font-display text-[10px] tracking-[0.4em] text-cyan/70">
+            <p className="font-display text-[11px] tracking-[0.4em] text-cyan/70">
               SESSION / {new Date().getFullYear()}
             </p>
             <p className="mt-2 font-jp text-lg font-bold text-fg sm:text-xl">
@@ -194,7 +200,7 @@ export default async function HomePage() {
         {posts.length === 0 ? (
           <div className="panel py-16 text-center">
             <p className="font-jp text-lg text-muted">まだ記事がありません</p>
-            <p className="mt-2 text-sm text-muted/70">运行 `npm run db:seed` 或登录后台发布第一篇文章。</p>
+            <p className="mt-2 text-sm text-muted/85">运行 `npm run db:seed` 或登录后台发布第一篇文章。</p>
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -208,7 +214,7 @@ export default async function HomePage() {
               >
                 <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan/10 blur-2xl transition-opacity group-hover:opacity-90" />
                 <div>
-                  <p className="font-display text-[10px] tracking-[0.34em] text-cyan/60">
+                  <p className="font-display text-[11px] tracking-[0.34em] text-cyan/60">
                     ARCHIVE
                   </p>
                   <p className="mt-3 font-jp text-xl font-bold leading-snug text-fg group-hover:text-cyan">
@@ -246,7 +252,7 @@ export default async function HomePage() {
                 className="group relative overflow-hidden rounded-2xl border border-line/20 bg-panel/35 p-5 transition-colors hover:border-cyan/40"
               >
                 <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-cyan/10 blur-2xl transition-opacity group-hover:opacity-80" />
-                <p className="font-display text-[10px] tracking-[0.3em] text-cyan/60">
+                <p className="font-display text-[11px] tracking-[0.3em] text-cyan/60">
                   {String(cat._count.posts).padStart(2, "0")} POSTS
                 </p>
                 <p className="mt-2 font-jp text-lg font-bold text-fg group-hover:text-cyan">
@@ -276,7 +282,7 @@ export default async function HomePage() {
             {topTags.map((tag) => (
               <Link key={tag.id} href={`/tags/${tag.slug}`} className="chip">
                 #{tag.name}
-                <span className="text-[10px] text-muted/70">{tag._count.posts}</span>
+                <span className="text-[11px] text-muted/85">{tag._count.posts}</span>
               </Link>
             ))}
           </div>

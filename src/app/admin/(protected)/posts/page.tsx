@@ -5,7 +5,7 @@ import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
 import { Pagination } from "@/components/site/Pagination";
 import { deletePostAction, togglePostStatusAction } from "@/lib/actions/posts";
 import { prisma } from "@/lib/prisma";
-import { cn, formatDateTime } from "@/lib/utils";
+import { clampPage, cn, formatDateTime, parsePage } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +26,7 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
   const sp = await searchParams;
   const q = sp.q?.trim() || "";
   const status = sp.status === "DRAFT" || sp.status === "PUBLISHED" ? sp.status : "ALL";
-  const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
+  const requestedPage = parsePage(sp.page);
 
   const where: Prisma.PostWhereInput = {
     ...(status !== "ALL" ? { status: status as PostStatus } : {}),
@@ -40,17 +40,16 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
       : {}),
   };
 
-  const [total, posts] = await Promise.all([
-    prisma.post.count({ where }),
-    prisma.post.findMany({
-      where,
-      include: { category: true },
-      orderBy: { updatedAt: "desc" },
-      skip: (page - 1) * PAGE_SIZE,
-      take: PAGE_SIZE,
-    }),
-  ]);
+  const total = await prisma.post.count({ where });
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = clampPage(requestedPage, totalPages);
+  const posts = await prisma.post.findMany({
+    where,
+    include: { category: true },
+    orderBy: { updatedAt: "desc" },
+    skip: (page - 1) * PAGE_SIZE,
+    take: PAGE_SIZE,
+  });
 
   const makeHref = (nextPage: number) => {
     const params = new URLSearchParams();
@@ -77,7 +76,7 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-jp text-[10px] tracking-[0.4em] text-cyan/60">記事管理</p>
+          <p className="font-jp text-[11px] tracking-[0.4em] text-cyan/60">記事管理</p>
           <h1 className="mt-1 font-jp text-2xl font-bold text-fg">文章管理</h1>
           <p className="mt-1 text-xs text-muted">共 {total} 篇</p>
         </div>
@@ -149,28 +148,35 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
           </div>
         ) : (
           <ul className="divide-y divide-line/10">
-            {posts.map((post) => (
+            {posts.map((post) => {
+              const scheduled =
+                post.status === PostStatus.PUBLISHED &&
+                Boolean(post.publishedAt) &&
+                post.publishedAt!.getTime() > Date.now();
+              return (
               <li key={post.id} className="px-4 py-4 transition-colors hover:bg-panel/30 sm:px-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
-                          "rounded-full border px-2 py-0.5 text-[10px]",
-                          post.status === PostStatus.PUBLISHED
-                            ? "border-cyan/40 bg-cyan/5 text-cyan"
-                            : "border-pink/40 bg-pink/5 text-pink",
+                          "rounded-full border px-2 py-0.5 text-[11px]",
+                          scheduled
+                            ? "border-violet/40 bg-violet/5 text-violet"
+                            : post.status === PostStatus.PUBLISHED
+                              ? "border-cyan/40 bg-cyan/5 text-cyan"
+                              : "border-pink/40 bg-pink/5 text-pink",
                         )}
                       >
-                        {post.status === PostStatus.PUBLISHED ? "已发布" : "草稿"}
+                        {scheduled ? "定时发布" : post.status === PostStatus.PUBLISHED ? "已发布" : "草稿"}
                       </span>
                       {post.category && (
-                        <span className="text-[10px] text-violet/80">{post.category.name}</span>
+                        <span className="text-[11px] text-violet/80">{post.category.name}</span>
                       )}
-                      <span className="text-[10px] text-muted/60">/ {post.slug}</span>
+                      <span className="text-[11px] text-muted/80">/ {post.slug}</span>
                     </div>
                     <p className="mt-1.5 truncate text-sm font-medium text-fg">{post.title}</p>
-                    <p className="mt-0.5 text-[10px] text-muted">
+                    <p className="mt-0.5 text-[11px] text-muted">
                       更新于 {formatDateTime(post.updatedAt)}
                       {post.publishedAt ? ` · 发布于 ${formatDateTime(post.publishedAt)}` : ""}
                     </p>
@@ -209,7 +215,8 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
                   </div>
                 </div>
               </li>
-            ))}
+              );
+            })}
           </ul>
         )}
       </div>

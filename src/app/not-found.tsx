@@ -24,7 +24,7 @@ export default async function NotFound() {
             浏览文章
           </Link>
         </div>
-        <p className="mt-16 font-jp text-[10px] tracking-[0.4em] text-muted/40">
+        <p className="mt-16 font-jp text-[11px] tracking-[0.4em] text-muted/40">
           {site.siteName} / {site.siteNameEn}
         </p>
       </div>

@@ -52,7 +52,7 @@ export function LoginForm() {
         {pending ? "验证中…" : "登录后台"}
       </button>
 
-      <p className="pt-1 text-center text-[11px] text-muted/60">
+      <p className="pt-1 text-center text-[11px] text-muted/80">
         单用户后台 · 会话通过 httpOnly cookie 签名保存
       </p>
     </form>

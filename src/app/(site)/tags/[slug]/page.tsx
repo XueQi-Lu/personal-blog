@@ -6,6 +6,7 @@ import { Pagination } from "@/components/site/Pagination";
 import { PostCard } from "@/components/site/PostCard";
 import { listPublishedPosts } from "@/lib/posts";
 import { prisma } from "@/lib/prisma";
+import { parsePage } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,10 @@ type SearchParams = Promise<{ page?: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const tag = await prisma.tag.findUnique({ where: { slug } });
-  return { title: tag ? `#${tag.name}` : "标签未找到" };
+  return {
+    title: tag ? `#${tag.name}` : "标签未找到",
+    alternates: { canonical: `/tags/${slug}` },
+  };
 }
 
 export default async function TagDetailPage({
@@ -27,12 +31,15 @@ export default async function TagDetailPage({
 }) {
   const { slug } = await params;
   const sp = await searchParams;
-  const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
+  const requestedPage = parsePage(sp.page);
 
   const tag = await prisma.tag.findUnique({ where: { slug } });
   if (!tag) notFound();
 
-  const { posts, total, totalPages } = await listPublishedPosts({ tag: slug, page });
+  const { posts, total, totalPages, page } = await listPublishedPosts({
+    tag: slug,
+    page: requestedPage,
+  });
 
   return (
     <div className="pt-6">
@@ -45,7 +52,7 @@ export default async function TagDetailPage({
           <span className="text-violet/50">#</span>
           {tag.name}
         </h1>
-        <p className="mt-4 font-display text-[10px] tracking-[0.3em] text-cyan/60">
+        <p className="mt-4 font-display text-[11px] tracking-[0.3em] text-cyan/60">
           {String(total).padStart(2, "0")} ARTICLES TAGGED
         </p>
       </header>

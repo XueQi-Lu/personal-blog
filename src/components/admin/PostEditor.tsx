@@ -85,7 +85,7 @@ export function PostEditor({
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-jp text-[10px] tracking-[0.35em] text-cyan/60">
+          <p className="font-jp text-[11px] tracking-[0.35em] text-cyan/60">
             {post ? "記事を編集" : "新しい記事"}
           </p>
           <h1 className="mt-1 font-jp text-2xl font-bold text-fg">
@@ -142,7 +142,7 @@ export function PostEditor({
                   placeholder="auto-generated-from-title"
                   className="field font-mono !text-xs"
                 />
-                <p className="mt-1.5 text-[10px] text-muted/60">留空或重复时会自动处理。</p>
+                <p className="mt-1.5 text-[11px] text-muted/80">留空或重复时会自动处理。</p>
               </div>
               <div>
                 <label htmlFor="excerpt" className="label">
@@ -189,7 +189,7 @@ export function PostEditor({
                     key={tool.label}
                     type="button"
                     onClick={tool.run}
-                    className="rounded-md border border-line/20 px-1.5 py-1 font-mono text-[10px] text-muted transition-colors hover:border-cyan/40 hover:text-cyan"
+                    className="rounded-md border border-line/20 px-1.5 py-1 font-mono text-[11px] text-muted transition-colors hover:border-cyan/40 hover:text-cyan"
                     title={tool.label}
                   >
                     {tool.label}
@@ -219,13 +219,13 @@ export function PostEditor({
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
                     </div>
                   ) : (
-                    <p className="text-sm text-muted/60">还没有内容。切回「编辑」开始写作。</p>
+                    <p className="text-sm text-muted/80">还没有内容。切回「编辑」开始写作。</p>
                   )}
                 </div>
               </>
             )}
 
-            <div className="flex items-center justify-between border-t border-line/15 px-4 py-2 text-[10px] text-muted/70">
+            <div className="flex items-center justify-between border-t border-line/15 px-4 py-2 text-[11px] text-muted/85">
               <span>{content.length} 字符</span>
               <span>约 {readingTime} 分钟阅读</span>
             </div>
@@ -253,7 +253,7 @@ export function PostEditor({
 
             <div>
               <label htmlFor="publishedAt" className="label">
-                发布时间（可留空）
+                发布时间（北京时间，可留空）
               </label>
               <input
                 id="publishedAt"
@@ -262,8 +262,8 @@ export function PostEditor({
                 defaultValue={post?.publishedAtLocal ?? ""}
                 className="field !text-xs"
               />
-              <p className="mt-1.5 text-[10px] leading-relaxed text-muted/60">
-                留空时，发布状态下会自动使用当前时间；填入未来时间即为定时发布。
+              <p className="mt-1.5 text-[11px] leading-relaxed text-muted/80">
+                按北京时间（UTC+8）填写。留空时，发布状态下会自动使用当前时间；未来时间即定时发布。
               </p>
             </div>
           </div>
@@ -291,7 +291,7 @@ export function PostEditor({
             <div>
               <span className="label">标签</span>
               {tags.length === 0 ? (
-                <p className="text-[11px] text-muted/60">
+                <p className="text-[11px] text-muted/80">
                   还没有标签，<Link href="/admin/tags" className="text-cyan">去创建</Link>。
                 </p>
               ) : (
@@ -320,7 +320,7 @@ export function PostEditor({
             <ImageUploader
               name="coverImage"
               defaultValue={post?.coverImage ?? ""}
-              hint="支持 Blob 上传或外链"
+              hint="支持 Blob 上传（≤ 4MB）或外链"
             />
           </div>
         </aside>

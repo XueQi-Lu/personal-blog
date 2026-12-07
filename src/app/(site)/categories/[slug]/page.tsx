@@ -6,6 +6,7 @@ import { Pagination } from "@/components/site/Pagination";
 import { PostCard } from "@/components/site/PostCard";
 import { listPublishedPosts } from "@/lib/posts";
 import { prisma } from "@/lib/prisma";
+import { parsePage } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,10 @@ type SearchParams = Promise<{ page?: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const category = await prisma.category.findUnique({ where: { slug } });
-  return { title: category ? `${category.name} · 分类` : "分类未找到" };
+  return {
+    title: category ? `${category.name} · 分类` : "分类未找到",
+    alternates: { canonical: `/categories/${slug}` },
+  };
 }
 
 export default async function CategoryDetailPage({
@@ -27,7 +31,7 @@ export default async function CategoryDetailPage({
 }) {
   const { slug } = await params;
   const sp = await searchParams;
-  const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
+  const requestedPage = parsePage(sp.page);
 
   const category = await prisma.category.findUnique({
     where: { slug },
@@ -35,7 +39,10 @@ export default async function CategoryDetailPage({
   });
   if (!category) notFound();
 
-  const { posts, total, totalPages } = await listPublishedPosts({ category: slug, page });
+  const { posts, total, totalPages, page } = await listPublishedPosts({
+    category: slug,
+    page: requestedPage,
+  });
 
   return (
     <div className="pt-6">
@@ -51,7 +58,7 @@ export default async function CategoryDetailPage({
         {category.description && (
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{category.description}</p>
         )}
-        <p className="mt-4 font-display text-[10px] tracking-[0.3em] text-cyan/60">
+        <p className="mt-4 font-display text-[11px] tracking-[0.3em] text-cyan/60">
           {String(total).padStart(2, "0")} ARTICLES IN THIS CATEGORY
         </p>
       </header>

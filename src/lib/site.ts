@@ -18,8 +18,8 @@ export const DEFAULT_SITE: SiteInfo = {
   tagline: "在霓虹与代码之间，记录一些想法。",
   description:
     "一个关于前端工程、独立开发与二次元文化的小小角落。偶尔写代码，偶尔看番。",
-  avatarUrl: "/avatar.png",
-  heroImage: "/hero.png",
+  avatarUrl: "/avatar.webp",
+  heroImage: "/hero.webp",
   githubUrl: "https://github.com/XueQi-Lu",
   twitterUrl: "",
   email: "hello@example.com",

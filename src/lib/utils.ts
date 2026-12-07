@@ -66,11 +66,39 @@ export function formatDateTime(date: Date | string | null | undefined) {
   }).format(d);
 }
 
+const SHANGHAI_OFFSET_MS = 8 * 60 * 60 * 1000;
+
+/** Format a Date as the value expected by <input type="datetime-local"> in Asia/Shanghai. */
 export function toDatetimeLocal(date: Date | null | undefined) {
   if (!date) return "";
   const pad = (n: number) => String(n).padStart(2, "0");
-  const d = new Date(date);
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(
-    d.getMinutes(),
-  )}`;
+  const d = new Date(date.getTime() + SHANGHAI_OFFSET_MS);
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(
+    d.getUTCHours(),
+  )}:${pad(d.getUTCMinutes())}`;
+}
+
+/** Parse a datetime-local value as Asia/Shanghai (UTC+8), independent of server TZ. */
+export function parseShanghaiDatetimeLocal(value: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(value.trim());
+  if (!match) return null;
+  const [, year, month, day, hour, minute, second = "00"] = match;
+  const date = new Date(
+    Date.UTC(Number(year), Number(month) - 1, Number(day), Number(hour) - 8, Number(minute), Number(second)),
+  );
+  if (Number.isNaN(date.getTime())) return null;
+  // Reject values such as 2026-02-30 that JavaScript would silently roll over.
+  if (!toDatetimeLocal(date).startsWith(`${year}-${month}-${day}T${hour}:${minute}`)) return null;
+  return date;
+}
+
+export function parsePage(value: string | undefined | null) {
+  if (!value || !/^\d+$/.test(value.trim())) return 1;
+  const page = Number(value);
+  if (!Number.isSafeInteger(page) || page < 1) return 1;
+  return page;
+}
+
+export function clampPage(page: number, totalPages: number) {
+  return Math.min(Math.max(1, page), Math.max(1, totalPages));
 }

@@ -1,10 +1,11 @@
 import Link from "next/link";
 
+import { SmartImage } from "@/components/site/SmartImage";
 import { getSite } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "关于" };
+export const metadata = { title: "关于", alternates: { canonical: "/about" } };
 
 const SKILLS = [
   "TypeScript",
@@ -56,16 +57,16 @@ export default async function AboutPage() {
           <div className="gradient-frame">
             <div className="bg-bg-soft/90 p-5">
               <div className="relative aspect-square overflow-hidden rounded-xl border border-line/25">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={site.avatarUrl || "/avatar.png"}
+                <SmartImage
+                  src={site.avatarUrl || "/avatar.webp"}
                   alt={`${site.siteName} avatar`}
+                  sizes="(min-width: 1024px) 340px, 100vw"
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bg/70 to-transparent" />
               </div>
               <p className="mt-4 font-jp text-xl font-bold text-fg">{site.siteName}</p>
-              <p className="mt-1 font-display text-[10px] tracking-[0.3em] text-cyan/70">
+              <p className="mt-1 font-display text-[11px] tracking-[0.3em] text-cyan/70">
                 {site.siteNameEn}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted">{site.description}</p>
@@ -92,7 +93,7 @@ export default async function AboutPage() {
           </div>
 
           <div className="panel p-5">
-            <p className="text-[10px] tracking-[0.3em] text-muted">STATUS</p>
+            <p className="text-[11px] tracking-[0.3em] text-muted">STATUS</p>
             <p className="mt-2 flex items-center gap-2 text-sm text-fg/85">
               <span className="h-2 w-2 animate-pulse rounded-full bg-cyan shadow-[0_0_10px_2px_rgba(56,232,255,0.6)]" />
               正在写代码，偶尔写博客
@@ -141,7 +142,7 @@ export default async function AboutPage() {
               {TIMELINE.map((item) => (
                 <li key={item.year} className="relative">
                   <span className="absolute -left-[27px] top-1.5 h-2 w-2 rounded-full bg-cyan shadow-[0_0_8px_2px_rgba(56,232,255,0.5)]" />
-                  <p className="font-display text-[10px] tracking-[0.2em] text-cyan/70">{item.year}</p>
+                  <p className="font-display text-[11px] tracking-[0.2em] text-cyan/70">{item.year}</p>
                   <p className="mt-1 font-jp text-sm font-bold text-fg">{item.title}</p>
                   <p className="mt-1 text-xs leading-relaxed text-muted">{item.text}</p>
                 </li>

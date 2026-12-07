@@ -42,7 +42,7 @@ const posts = [
       "把旧的静态生成博客推倒重来，用 App Router、Server Actions 和 Prisma 重新搭一套。记录几个关键取舍。",
     category: "frontend",
     tags: ["nextjs", "react", "typescript"],
-    coverImage: "/covers/frontend.svg",
+    coverImage: "/covers/frontend.webp",
     daysAgo: 2,
     content: `> 旧博客用了三年，配置文件比文章还多。这次决定只保留真正需要的部分。
 
@@ -114,7 +114,7 @@ export async function savePostAction(prev, formData: FormData) {
       "白天写业务代码，晚上写自己的代码，间隙里看两集动画。这样的生活到底算不算浪费？",
     category: "anime",
     tags: ["acg", "life"],
-    coverImage: "/covers/anime.svg",
+    coverImage: "/covers/anime.webp",
     daysAgo: 6,
     content: `## 凌晨一点的显示器
 
@@ -153,7 +153,7 @@ export async function savePostAction(prev, formData: FormData) {
       "连接池、预览环境的环境变量、Blob 的访问权限……把项目部署到 Vercel 时真正会卡住人的地方。",
     category: "engineering",
     tags: ["deploy", "vercel", "prisma"],
-    coverImage: "/covers/indie.svg",
+    coverImage: "/covers/indie.webp",
     daysAgo: 11,
     content: `## Serverless 与连接池
 
@@ -209,7 +209,7 @@ if (!process.env.BLOB_READ_WRITE_TOKEN) {
       "把按钮和输入框堆进一个仓库，不等于有了设计系统。真正难的是约束与一致性。",
     category: "design",
     tags: ["design-system", "react"],
-    coverImage: "/covers/design.svg",
+    coverImage: "/covers/design.webp",
     daysAgo: 18,
     content: `## 组件库只是结果
 
@@ -257,7 +257,7 @@ Tailwind 里映射成颜色后，切换主题只需要改一个 \`data-theme\` �
       "消费级显卡能不能跑出可用的写作助手？记录一次从下载权重到接进编辑器的尝试。",
     category: "engineering",
     tags: ["ai", "life"],
-    coverImage: "/covers/ai-night.svg",
+    coverImage: "/covers/ai-night.webp",
     daysAgo: 25,
     content: `## 动机
 
@@ -384,8 +384,8 @@ async function main() {
       tagline: "在霓虹与代码之间，记录一些想法。",
       description:
         "一个关于前端工程、独立开发与二次元文化的小小角落。偶尔写代码，偶尔看番，偶尔在深夜怀疑人生。",
-      avatarUrl: "/avatar.png",
-      heroImage: "/hero.png",
+      avatarUrl: "/avatar.webp",
+      heroImage: "/hero.webp",
       githubUrl: "https://github.com/XueQi-Lu",
       twitterUrl: "",
       email: "hello@example.com",

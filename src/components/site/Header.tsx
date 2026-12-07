@@ -19,7 +19,7 @@ export function Header({ site }: { site: SiteInfo }) {
               <span className="block font-jp text-[15px] font-bold tracking-wide text-fg">
                 {site.siteName}
               </span>
-              <span className="block text-[10px] tracking-[0.28em] text-muted">
+              <span className="block text-[11px] tracking-[0.28em] text-muted">
                 {site.siteNameEn}
               </span>
             </span>
