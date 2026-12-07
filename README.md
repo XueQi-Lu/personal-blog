@@ -1,10 +1,11 @@
-# NEON / LOG · Personal Blog
+# 雪の間 / YUKI NO MA · Personal Blog
 
-一个日式动漫二次元 × 未来科技感风格的个人博客，基于 **Next.js App Router + TypeScript + Tailwind CSS + Prisma / PostgreSQL** 构建，自带单管理员后台。
+一个「手账拼贴 · 生活观察笔记」风格的个人博客，基于 **Next.js App Router + TypeScript + Tailwind CSS + Prisma / PostgreSQL** 构建，自带单管理员后台。
 
-- 深色近黑靛蓝底、霓虹青 / 粉 / 紫点缀、渐变描边、光晕与玻璃拟态。
-- 支持暗 / 亮主题切换（默认深色），尊重 `prefers-reduced-motion`。
-- 移动端底部导航、懒加载图片、响应式布局。
+- 米白格线纸面 + 墨蓝毛笔标题 + 朱红印章，胶带、贴纸、撕纸边、回形针等装饰全部用 CSS / 内联 SVG 绘制，不依赖外部素材。
+- 字体：Ma Shan Zheng（毛笔标题）、Noto Serif SC（正文）、Caveat（手写英文批注），通过 Google Fonts `<link>` 加载。
+- 支持亮 / 暗主题切换（默认亮色「纸面」，暗色为「夜间书桌」），尊重 `prefers-reduced-motion`。
+- 移动端底部导航、懒加载图片、响应式布局（390px 无横向溢出）。
 - Markdown 文章、代码高亮、阅读时间、上一篇 / 下一篇。
 - 后台支持文章增删改、草稿 / 发布 / 定时发布、封面上传、分类与标签管理。
 
@@ -14,7 +15,8 @@
 | --- | --- |
 | 框架 | Next.js 15（App Router、Server Actions） |
 | 语言 | TypeScript |
-| 样式 | Tailwind CSS 3 + `@tailwindcss/typography` |
+| 样式 | Tailwind CSS 3 + `@tailwindcss/typography`，设计令牌集中在 `src/app/globals.css` |
+| 字体 | Google Fonts：Ma Shan Zheng / Noto Serif SC / Caveat |
 | 数据库 | PostgreSQL + Prisma 6 |
 | Markdown | react-markdown + remark-gfm + rehype-highlight |
 | 认证 | HMAC-SHA256 签名 httpOnly Cookie + scrypt 密码哈希 |
@@ -24,17 +26,18 @@
 
 **前台**
 
-- 首页：Hero、最新文章、分类、标签云、社交入口。
+- 首页：手账式 Hero（毛笔大标题 + 朱红笔刷条 + 四角胶带相纸图 + 统计便签）、最近文章、目次、贴纸标签、今日小结、按年月归档。
 - 文章列表：分页、分类 / 标签筛选、关键词搜索。
-- 文章详情：Markdown 渲染、代码高亮、阅读时间、上一篇 / 下一篇。
+- 文章详情：左正文 + 右侧栏（作者卡、热门文章、便签提示），Markdown 渲染、代码高亮、阅读时间、上一篇 / 下一篇。
 - 分类页、标签页、关于页、404 页面。
-- 暗 / 亮主题切换（默认深色，localStorage 记忆）。
+- 亮 / 暗主题切换（默认亮色，localStorage 记忆）。
 
 **后台 `/admin`**
 
 - 单管理员登录（邮箱 + 密码，密码只存哈希）。
+- 概览：毛笔标题 + 暖色指标卡（文章 / 已发布 / 草稿 / 分类标签）+ 最近编辑列表 + 快捷入口。
 - 文章管理：新建 / 编辑 / 删除、草稿 ↔ 发布、定时发布。
-- Markdown 编辑器：实时预览、工具栏、slug 自动生成、封面上传。
+- Markdown 编辑器：实时预览、工具栏、slug 自动生成、封面上传（格线稿纸输入区）。
 - 分类 / 标签管理。
 - 列表分页、状态筛选、搜索，表单校验提示，删除二次确认。
 
@@ -164,7 +167,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 │   ├── schema.prisma          # Post / Category / Tag / SiteSetting
 │   ├── migrations/            # 数据库迁移
 │   └── seed.ts                # 示例数据
-├── public/                    # 头像、Hero 图、SVG 封面、favicon
+├── public/                    # 头像、Hero 图、文章封面（webp）、OG 图、favicon
 ├── scripts/hash-password.mjs  # 生成 scrypt 密码哈希
 ├── src/
 │   ├── app/
@@ -177,7 +180,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 │   │   ├── globals.css
 │   │   └── not-found.tsx
 │   ├── components/
-│   │   ├── site/              # Header / Footer / 背景 / 卡片 / 导航
+│   │   ├── site/              # Header / Footer / 背景 / 卡片 / 导航 / SVG 涂鸦与贴纸
 │   │   ├── admin/             # 编辑器 / 上传 / 确认删除
 │   │   └── markdown/
 │   └── lib/                   # prisma / auth / 数据查询 / Server Actions
@@ -192,7 +195,9 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 - **数据访问**：所有查库页面声明 `export const dynamic = "force-dynamic"`，构建阶段不访问数据库；公开查询统一使用 `visibleWhere`（只取已发布且发布时间已到）。
 - **定时发布**：文章状态为 `PUBLISHED` 且 `publishedAt <= now()` 才对外可见，后台可设置未来时间实现定时上线。
 - **上传**：`/api/upload` 需登录，优先写入 Vercel Blob；未配置或失败时返回可读错误信息，前端保留「填写图片 URL」输入。
-- **主题**：CSS 变量 + `data-theme` 属性切换，默认深色；动画在 `prefers-reduced-motion: reduce` 下自动关闭。
+- **主题**：CSS 变量 + `data-theme` 属性切换，默认亮色（米白纸张），暗色为「夜间书桌」；`layout.tsx` 内联脚本在首屏读取 `localStorage.theme` 避免闪烁；动画在 `prefers-reduced-motion: reduce` 下自动关闭。
+- **视觉令牌**：颜色以 `--c-*`（RGB 三元组，配合 Tailwind `<alpha-value>`）集中在 `src/app/globals.css`，语义为纸张 `bg/bg-soft/panel`、墨色 `line/fg/muted`、朱红 `accent`、淡蓝 `azure`、便签 `gold`、后台侧栏 `nav/nav-soft`（不随主题翻转）；`tailwind.config.ts` 只做映射。
+- **装饰实现**：纸胶带用 `clip-path` + 斜向条纹渐变、印章用不规则 `border-radius`、撕纸边用 `mask`、纸张颗粒用 `feTurbulence` data-URI，星形 / 爱心 / 回形针 / 对话框等涂鸦为 `src/components/site/Doodles.tsx` 中的内联 SVG，均不引用外部图片或第三方素材。
 
 ## License
 
