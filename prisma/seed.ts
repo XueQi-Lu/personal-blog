@@ -232,13 +232,13 @@ if (!process.env.BLOB_READ_WRITE_TOKEN) {
 
 \`\`\`css
 :root {
-  --c-bg: 6 9 18;
-  --c-cyan: 56 232 255;
+  --c-bg: 244 241 232;    /* 米白纸张 */
+  --c-accent: 191 59 44;  /* 朱红印章 */
 }
 
-[data-theme="light"] {
-  --c-bg: 244 246 252;
-  --c-cyan: 0 156 186;
+[data-theme="dark"] {
+  --c-bg: 25 29 41;       /* 夜间书桌 */
+  --c-accent: 214 100 78;
 }
 \`\`\`
 
