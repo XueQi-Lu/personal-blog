@@ -1,0 +1,149 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { Markdown } from "@/components/markdown/Markdown";
+import { getAdjacentPosts, getPostBySlug } from "@/lib/posts";
+import { excerptFrom, formatDate } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
+
+type Params = Promise<{ slug: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPostBySlug(decodeURIComponent(slug));
+  if (!post) return { title: "文章未找到" };
+  return {
+    title: post.title,
+    description: post.excerpt ?? excerptFrom(post.content),
+    openGraph: {
+      title: post.title,
+      description: post.excerpt ?? excerptFrom(post.content),
+      images: post.coverImage ? [post.coverImage] : undefined,
+      type: "article",
+    },
+  };
+}
+
+export default async function PostDetailPage({ params }: { params: Params }) {
+  const { slug } = await params;
+  const post = await getPostBySlug(decodeURIComponent(slug));
+  if (!post) notFound();
+
+  const { prev, next } = await getAdjacentPosts(post);
+
+  return (
+    <article className="relative mx-auto max-w-3xl pt-6">
+      <nav className="mb-8 flex items-center gap-2 text-[11px] tracking-wider text-muted">
+        <Link href="/" className="transition-colors hover:text-cyan">
+          首页
+        </Link>
+        <span className="text-muted/40">/</span>
+        <Link href="/posts" className="transition-colors hover:text-cyan">
+          文章
+        </Link>
+        <span className="text-muted/40">/</span>
+        <span className="truncate text-fg/60">{post.title}</span>
+      </nav>
+
+      <header>
+        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          {post.category && (
+            <Link
+              href={`/categories/${post.category.slug}`}
+              className="rounded-full border border-cyan/40 bg-cyan/5 px-2.5 py-1 text-cyan"
+            >
+              {post.category.name}
+            </Link>
+          )}
+          <span className="font-display tracking-[0.25em] text-muted/70">ARTICLE</span>
+        </div>
+
+        <h1 className="mt-4 font-jp text-3xl font-bold leading-tight text-fg sm:text-[2.5rem] sm:leading-[1.2]">
+          {post.title}
+        </h1>
+
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
+          <span className="flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M8 3v4M16 3v4M3 11h18" />
+            </svg>
+            <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            约 {post.readingTime} 分钟
+          </span>
+          <span className="font-display tracking-[0.2em] text-cyan/50">NO. {post.id.slice(-4).toUpperCase()}</span>
+        </div>
+      </header>
+
+      {post.coverImage && (
+        <div className="relative mt-8 overflow-hidden rounded-2xl border border-line/25">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={post.coverImage}
+            alt={post.title}
+            className="max-h-[440px] w-full object-cover"
+            fetchPriority="high"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/40 via-transparent to-transparent" />
+        </div>
+      )}
+
+      <div className="relative mt-10">
+        <span className="pointer-events-none absolute -left-10 top-2 hidden font-jp text-[10px] tracking-[0.4em] text-cyan/20 xl:block vertical-jp">
+          本文
+        </span>
+        <Markdown content={post.content} />
+      </div>
+
+      {post.tags.length > 0 && (
+        <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-line/20 pt-6">
+          <span className="mr-1 text-[11px] tracking-wider text-muted">タグ</span>
+          {post.tags.map(({ tag }) => (
+            <Link key={tag.id} href={`/tags/${tag.slug}`} className="chip">
+              #{tag.name}
+            </Link>
+          ))}
+        </div>
+      )}
+
+      <nav className="mt-12 grid gap-4 sm:grid-cols-2">
+        {prev ? (
+          <Link
+            href={`/posts/${prev.slug}`}
+            className="group rounded-xl border border-line/25 bg-panel/40 p-4 transition-colors hover:border-cyan/40"
+          >
+            <p className="text-[10px] tracking-[0.25em] text-muted">← 上一篇</p>
+            <p className="mt-1.5 line-clamp-1 text-sm text-fg/85 group-hover:text-cyan">{prev.title}</p>
+          </Link>
+        ) : (
+          <div />
+        )}
+        {next ? (
+          <Link
+            href={`/posts/${next.slug}`}
+            className="group rounded-xl border border-line/25 bg-panel/40 p-4 text-right transition-colors hover:border-pink/40"
+          >
+            <p className="text-[10px] tracking-[0.25em] text-muted">下一篇 →</p>
+            <p className="mt-1.5 line-clamp-1 text-sm text-fg/85 group-hover:text-pink">{next.title}</p>
+          </Link>
+        ) : (
+          <div />
+        )}
+      </nav>
+
+      <div className="mt-10 text-center">
+        <Link href="/posts" className="btn-ghost">
+          ← 返回文章列表
+        </Link>
+      </div>
+    </article>
+  );
+}

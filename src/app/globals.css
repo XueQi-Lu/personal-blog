@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+:root {
+  --c-bg: 6 9 18;
+  --c-bg-soft: 11 16 32;
+  --c-panel: 20 26 48;
+  --c-line: 96 132 210;
+  --c-fg: 232 236 255;
+  --c-muted: 148 160 202;
+  --c-cyan: 56 232 255;
+  --c-pink: 255 92 200;
+  --c-violet: 144 112 255;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-jp: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN",
+    sans-serif;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --c-bg: 244 246 252;
+  --c-bg-soft: 255 255 255;
+  --c-panel: 255 255 255;
+  --c-line: 128 146 200;
+  --c-fg: 22 26 46;
+  --c-muted: 92 102 136;
+  --c-cyan: 0 156 186;
+  --c-pink: 212 34 150;
+  --c-violet: 104 72 226;
+  color-scheme: light;
+}
+
+* {
+  border-color: rgb(var(--c-line) / 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-fg));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(var(--c-pink) / 0.35);
+  color: rgb(var(--c-fg));
+}
+
+/* Thin neon scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--c-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(rgb(var(--c-cyan) / 0.45), rgb(var(--c-violet) / 0.45));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--c-bg));
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .glass {
+    @apply border border-line/25 bg-panel/55 backdrop-blur-xl;
+  }
+
+  .panel {
+    @apply rounded-2xl glass shadow-panel;
+  }
+
+  .hairline {
+    @apply border border-line/25;
+  }
+
+  .neon-text {
+    @apply bg-gradient-to-r from-cyan via-violet to-pink bg-clip-text text-transparent;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line/30 bg-panel/50 px-3 py-1
+      text-xs text-muted transition-colors duration-200 hover:border-cyan/50 hover:text-cyan;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium
+      transition-all duration-200 focus-visible:outline-none focus-visible:ring-2
+      focus-visible:ring-cyan/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+  }
+
+  .btn-primary {
+    @apply btn relative overflow-hidden bg-gradient-to-r from-cyan/90 to-violet/90 text-[#04070f]
+      shadow-[0_0_28px_-6px_rgba(56,232,255,0.65)] hover:shadow-[0_0_36px_-4px_rgba(255,92,200,0.55)];
+  }
+
+  .btn-ghost {
+    @apply btn border border-line/35 bg-panel/40 text-fg/90 hover:border-cyan/50 hover:text-cyan;
+  }
+
+  .btn-danger {
+    @apply btn border border-pink/40 bg-pink/10 text-pink hover:bg-pink/20;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line/30 bg-bg-soft/70 px-3.5 py-2.5 text-sm text-fg
+      placeholder:text-muted/60 focus:border-cyan/60 focus:outline-none focus:ring-2 focus:ring-cyan/20;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium tracking-wide text-muted;
+  }
+
+  .tag-dot::before {
+    content: "";
+    @apply mr-2 inline-block h-1.5 w-1.5 rounded-full bg-cyan align-middle shadow-[0_0_8px_2px_rgba(56,232,255,0.55)];
+  }
+}
+
+/* Gradient 1px border wrapper */
+.gradient-frame {
+  position: relative;
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    rgb(var(--c-cyan) / 0.55),
+    rgb(var(--c-violet) / 0.25) 42%,
+    rgb(var(--c-pink) / 0.5)
+  );
+  padding: 1px;
+}
+.gradient-frame > * {
+  border-radius: calc(1rem - 1px);
+}
+
+/* HUD corner brackets */
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgb(var(--c-cyan) / 0.7);
+  border-style: solid;
+  pointer-events: none;
+}
+.hud::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.hud::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* Decorative vertical Japanese label */
+.vertical-jp {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.35em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Prose (article body)                                                */
+/* ------------------------------------------------------------------ */
+.prose-cyber {
+  @apply prose prose-invert max-w-none;
+  --tw-prose-body: rgb(var(--c-fg) / 0.82);
+  --tw-prose-headings: rgb(var(--c-fg));
+  --tw-prose-lead: rgb(var(--c-muted));
+  --tw-prose-links: rgb(var(--c-cyan));
+  --tw-prose-bold: rgb(var(--c-fg));
+  --tw-prose-counters: rgb(var(--c-muted));
+  --tw-prose-bullets: rgb(var(--c-violet));
+  --tw-prose-hr: rgb(var(--c-line) / 0.25);
+  --tw-prose-quotes: rgb(var(--c-fg) / 0.9);
+  --tw-prose-quote-borders: rgb(var(--c-pink) / 0.6);
+  --tw-prose-captions: rgb(var(--c-muted));
+  --tw-prose-code: rgb(var(--c-cyan));
+  --tw-prose-pre-code: rgb(226 232 255);
+  --tw-prose-pre-bg: rgb(6 9 18 / 0.92);
+  --tw-prose-th-borders: rgb(var(--c-line) / 0.35);
+  --tw-prose-td-borders: rgb(var(--c-line) / 0.2);
+}
+
+[data-theme="light"] .prose-cyber {
+  @apply prose;
+}
+
+.prose-cyber :where(h2):not(:where([class~="not-prose"] *)) {
+  @apply mt-12 border-l-2 border-cyan/70 pl-4 text-xl;
+}
+.prose-cyber :where(h3):not(:where([class~="not-prose"] *)) {
+  @apply mt-8 text-lg text-cyan/90;
+}
+.prose-cyber :where(a):not(:where([class~="not-prose"] *)) {
+  text-decoration: none;
+  border-bottom: 1px solid rgb(var(--c-cyan) / 0.4);
+}
+.prose-cyber :where(a):not(:where([class~="not-prose"] *)):hover {
+  border-bottom-color: rgb(var(--c-pink));
+}
+.prose-cyber :where(img):not(:where([class~="not-prose"] *)) {
+  @apply rounded-xl border border-line/25;
+}
+.prose-cyber :where(blockquote):not(:where([class~="not-prose"] *)) {
+  @apply rounded-r-xl bg-panel/40 px-5 py-1 font-normal italic backdrop-blur-sm;
+}
+.prose-cyber :where(code):not(:where(pre *)):not(:where([class~="not-prose"] *)) {
+  @apply rounded-md border border-line/25 bg-bg-soft/80 px-1.5 py-0.5 text-[0.85em] font-normal;
+}
+.prose-cyber :where(code):not(:where(pre *)):not(:where([class~="not-prose"] *))::before,
+.prose-cyber :where(code):not(:where(pre *)):not(:where([class~="not-prose"] *))::after {
+  content: "";
+}
+.prose-cyber :where(pre):not(:where([class~="not-prose"] *)) {
+  @apply rounded-xl border border-line/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)];
+}
+.prose-cyber :where(pre code):not(:where([class~="not-prose"] *)) {
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+.prose-cyber :where(hr):not(:where([class~="not-prose"] *)) {
+  @apply my-12;
+}
+.prose-cyber :where(table):not(:where([class~="not-prose"] *)) {
+  @apply overflow-hidden rounded-lg text-sm;
+}
+
+/* highlight.js: soften default background, keep our own frame */
+.prose-cyber pre code.hljs {
+  background: transparent;
+  padding: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                             */
+/* ------------------------------------------------------------------ */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-in {
+  animation: page-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Scanline sweep */
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(var(--c-cyan) / 0.045),
+    rgb(var(--c-cyan) / 0.07) 50%,
+    transparent
+  );
+  animation: scan 11s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scanline {
+    display: none;
+  }
+}
+
+/* Utility: fade-up with stagger via inline --i */
+.stagger {
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
