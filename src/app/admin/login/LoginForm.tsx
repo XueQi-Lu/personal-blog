@@ -42,7 +42,7 @@ export function LoginForm() {
       {state?.error && (
         <p
           role="alert"
-          className="border-2 border-cyan bg-cyan/10 px-3 py-2 text-xs text-cyan"
+          className="border border-cyan/60 bg-cyan/10 px-3 py-2 font-mono text-[11px] text-cyan"
         >
           {state.error}
         </p>
@@ -52,7 +52,7 @@ export function LoginForm() {
         {pending ? "验证中…" : "登录后台"}
       </button>
 
-      <p className="pt-1 text-center text-[11px] text-muted/80">
+      <p className="pt-1 text-center font-mono text-[9px] leading-relaxed text-muted/70">
         单用户后台 · 会话通过 httpOnly cookie 签名保存
       </p>
     </form>

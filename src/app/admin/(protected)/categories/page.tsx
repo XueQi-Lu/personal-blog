@@ -21,26 +21,28 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
 
   return (
     <div className="space-y-6">
-      <header className="border-b-[3px] border-line pb-4">
-        <p className="eyebrow text-cyan">カテゴリ管理 / CATEGORIES</p>
-        <h1 className="mt-1 font-manga text-2xl text-fg">分类管理</h1>
-        <p className="mt-1 text-xs text-muted">共 {categories.length} 个分类</p>
+      <header className="border-b border-line/30 pb-4">
+        <p className="eyebrow text-cyan">TOPICS / MANAGER</p>
+        <h1 className="mt-1 font-display text-2xl text-fg">分类管理</h1>
+        <p className="mt-1 font-mono text-[10px] text-muted">
+          TOTAL {String(categories.length).padStart(2, "0")}
+        </p>
       </header>
 
       {sp.error && (
-        <div className="border-2 border-cyan bg-cyan/10 px-4 py-3 text-sm text-cyan">
+        <div className="border border-cyan/60 bg-cyan/10 px-4 py-3 font-mono text-[11px] text-cyan">
           {sp.error}
         </div>
       )}
       {sp.ok && (
-        <div className="border-2 border-line bg-panel px-4 py-3 text-sm text-fg">
+        <div className="border border-line/40 bg-panel px-4 py-3 font-mono text-[11px] text-fg">
           操作成功。
         </div>
       )}
 
       <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
         <form action={createCategoryAction} className="panel h-fit space-y-3 p-5">
-          <p className="font-jp text-sm font-bold text-fg">新建分类</p>
+          <p className="font-display text-sm text-fg">新建分类</p>
           <div>
             <label htmlFor="new-name" className="label">
               名称 <span className="text-pink">*</span>
@@ -51,7 +53,7 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
             <label htmlFor="new-slug" className="label">
               Slug（可选）
             </label>
-            <input id="new-slug" name="slug" placeholder="frontend" className="field font-mono !text-xs" />
+            <input id="new-slug" name="slug" placeholder="frontend" className="field !text-xs" />
           </div>
           <div>
             <label htmlFor="new-desc" className="label">
@@ -66,7 +68,10 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
 
         <div className="panel overflow-hidden">
           {categories.length === 0 ? (
-            <div className="px-5 py-16 text-center text-sm text-muted">还没有分类。</div>
+            <div className="px-5 py-16 text-center">
+              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-cyan">EMPTY INDEX</p>
+              <p className="mt-3 text-sm text-muted">还没有分类。</p>
+            </div>
           ) : (
             <ul className="divide-y divide-line/10">
               {categories.map((cat) => (
@@ -75,16 +80,16 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-fg">{cat.name}</p>
-                        <p className="mt-0.5 text-[11px] text-muted">
+                        <p className="mt-0.5 font-mono text-[10px] text-muted">
                           /{cat.slug} · {cat._count.posts} 篇文章
                         </p>
                       </div>
-                      <span className="shrink-0 border-2 border-line/40 bg-panel px-2.5 py-1 text-[11px] text-fg transition-colors group-open:border-line group-open:bg-fg group-open:text-bg">
+                      <span className="shrink-0 border border-line/30 bg-panel px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-fg transition-colors group-open:border-cyan/60 group-open:text-cyan">
                         编辑 / 删除
                       </span>
                     </summary>
 
-                    <div className="mt-4 grid gap-4 border-2 border-line/30 bg-bg-soft p-4 md:grid-cols-[1fr_1fr_auto]">
+                    <div className="mt-4 grid gap-4 border border-line/25 bg-bg-soft/60 p-4 md:grid-cols-[1fr_1fr_auto]">
                       <form action={updateCategoryAction} className="contents">
                         <input type="hidden" name="id" value={cat.id} />
                         <div>
@@ -107,7 +112,7 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
                             id={`slug-${cat.id}`}
                             name="slug"
                             defaultValue={cat.slug}
-                            className="field font-mono !text-xs"
+                            className="field !text-xs"
                           />
                           <input
                             type="text"

@@ -28,18 +28,18 @@ export function Pagination({
         href={makeHref(Math.max(1, page - 1))}
         aria-disabled={page === 1}
         className={cn(
-          "border-2 border-line bg-panel px-3 py-2 text-xs text-fg shadow-comic-sm transition-colors",
+          "border border-line/40 bg-panel px-3 py-2 font-mono text-[11px] tracking-[0.06em] text-fg transition-colors",
           page === 1
             ? "pointer-events-none opacity-40"
-            : "hover:bg-fg hover:text-bg",
+            : "hover:border-cyan hover:text-cyan",
         )}
       >
-        ← 上一页
+        ← PREV
       </Link>
 
       {pages.map((p, i) =>
         p === "…" ? (
-          <span key={`gap-${i}`} className="px-1 text-xs text-muted/50">
+          <span key={`gap-${i}`} className="px-1 font-mono text-xs text-muted/50">
             …
           </span>
         ) : (
@@ -47,13 +47,13 @@ export function Pagination({
             key={p}
             href={makeHref(p)}
             className={cn(
-              "min-w-9 border-2 px-3 py-2 text-center text-xs transition-colors",
+              "min-w-9 border px-3 py-2 text-center font-mono text-[11px] transition-colors",
               p === page
-                ? "border-line bg-fg text-bg shadow-comic-sm"
-                : "border-line/40 bg-panel text-muted hover:border-line hover:text-fg",
+                ? "border-cyan bg-cyan text-bg-soft"
+                : "border-line/30 bg-panel text-muted hover:border-cyan/60 hover:text-cyan",
             )}
           >
-            {p}
+            {String(p).padStart(2, "0")}
           </Link>
         ),
       )}
@@ -62,13 +62,13 @@ export function Pagination({
         href={makeHref(Math.min(totalPages, page + 1))}
         aria-disabled={page === totalPages}
         className={cn(
-          "border-2 border-line bg-panel px-3 py-2 text-xs text-fg shadow-comic-sm transition-colors",
+          "border border-line/40 bg-panel px-3 py-2 font-mono text-[11px] tracking-[0.06em] text-fg transition-colors",
           page === totalPages
             ? "pointer-events-none opacity-40"
-            : "hover:bg-fg hover:text-bg",
+            : "hover:border-cyan hover:text-cyan",
         )}
       >
-        下一页 →
+        NEXT →
       </Link>
     </nav>
   );

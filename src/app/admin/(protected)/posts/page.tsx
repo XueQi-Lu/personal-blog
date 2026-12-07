@@ -74,11 +74,11 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-line pb-4">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-line/30 pb-4">
         <div>
-          <p className="eyebrow text-cyan">記事管理 / POSTS</p>
-          <h1 className="mt-1 font-manga text-2xl text-fg">文章管理</h1>
-          <p className="mt-1 text-xs text-muted">共 {total} 篇</p>
+          <p className="eyebrow text-cyan">POSTS / MANAGER</p>
+          <h1 className="mt-1 font-display text-2xl text-fg">文章管理</h1>
+          <p className="mt-1 font-mono text-[10px] text-muted">TOTAL {String(total).padStart(2, "0")}</p>
         </div>
         <Link href="/admin/posts/new" className="btn-primary text-xs">
           + 新建文章
@@ -88,10 +88,10 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
       {flash && (
         <div
           className={cn(
-            "border-2 px-4 py-3 text-sm",
+            "border px-4 py-3 font-mono text-[11px]",
             flash.tone === "error"
-              ? "border-cyan bg-cyan/10 text-cyan"
-              : "border-line bg-panel text-fg",
+              ? "border-cyan/60 bg-cyan/10 text-cyan"
+              : "border-line/40 bg-panel text-fg",
           )}
         >
           {flash.text}
@@ -114,10 +114,10 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
                 key={value}
                 href={qs ? `/admin/posts?${qs}` : "/admin/posts"}
                 className={cn(
-                  "border-2 px-3 py-1.5 text-xs transition-colors",
+                  "border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors",
                   status === value
-                    ? "border-line bg-fg text-bg shadow-comic-sm"
-                    : "border-line/40 bg-panel text-muted hover:border-line hover:text-fg",
+                    ? "border-cyan bg-cyan text-bg-soft"
+                    : "border-line/30 bg-panel text-muted hover:border-cyan/60 hover:text-cyan",
                 )}
               >
                 {label}
@@ -143,8 +143,9 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
 
       <div className="panel overflow-hidden">
         {posts.length === 0 ? (
-          <div className="px-5 py-16 text-center text-sm text-muted">
-            没有符合条件的文章。
+          <div className="px-5 py-16 text-center">
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-cyan">NO RECORDS</p>
+            <p className="mt-3 text-sm text-muted">没有符合条件的文章。</p>
           </div>
         ) : (
           <ul className="divide-y divide-line/10">
@@ -154,67 +155,67 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
                 Boolean(post.publishedAt) &&
                 post.publishedAt!.getTime() > Date.now();
               return (
-              <li key={post.id} className="px-4 py-4 transition-colors hover:bg-panel/30 sm:px-5">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={cn(
-                          "border-2 px-2 py-0.5 text-[10px]",
-                          scheduled
-                            ? "border-line bg-pink text-bg-soft"
-                            : post.status === PostStatus.PUBLISHED
-                              ? "border-line bg-cyan text-bg-soft"
-                              : "border-line bg-bg-soft text-fg",
+                <li key={post.id} className="px-4 py-4 transition-colors hover:bg-panel/30 sm:px-5">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={cn(
+                            "border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em]",
+                            scheduled
+                              ? "border-line/40 bg-pink text-bg-soft"
+                              : post.status === PostStatus.PUBLISHED
+                                ? "border-cyan/60 bg-cyan text-bg-soft"
+                                : "border-line/40 bg-bg-soft text-muted",
+                          )}
+                        >
+                          {scheduled ? "定时发布" : post.status === PostStatus.PUBLISHED ? "已发布" : "草稿"}
+                        </span>
+                        {post.category && (
+                          <span className="font-mono text-[10px] text-pink">{post.category.name}</span>
                         )}
-                      >
-                        {scheduled ? "定时发布" : post.status === PostStatus.PUBLISHED ? "已发布" : "草稿"}
-                      </span>
-                      {post.category && (
-                        <span className="text-[11px] text-pink">{post.category.name}</span>
-                      )}
-                      <span className="text-[11px] text-muted/80">/ {post.slug}</span>
+                        <span className="font-mono text-[10px] text-muted/70">/ {post.slug}</span>
+                      </div>
+                      <p className="mt-1.5 truncate text-sm font-medium text-fg">{post.title}</p>
+                      <p className="mt-0.5 font-mono text-[10px] text-muted">
+                        更新于 {formatDateTime(post.updatedAt)}
+                        {post.publishedAt ? ` · 发布于 ${formatDateTime(post.publishedAt)}` : ""}
+                      </p>
                     </div>
-                    <p className="mt-1.5 truncate text-sm font-medium text-fg">{post.title}</p>
-                    <p className="mt-0.5 text-[11px] text-muted">
-                      更新于 {formatDateTime(post.updatedAt)}
-                      {post.publishedAt ? ` · 发布于 ${formatDateTime(post.publishedAt)}` : ""}
-                    </p>
-                  </div>
 
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
-                    <Link
-                      href={`/admin/posts/${post.id}/edit`}
-                      className="border-2 border-line bg-panel px-3 py-1.5 text-[11px] text-fg transition-colors hover:bg-fg hover:text-bg"
-                    >
-                      编辑
-                    </Link>
-
-                    <form action={togglePostStatusAction}>
-                      <input type="hidden" name="id" value={post.id} />
-                      <button
-                        type="submit"
-                        className="border-2 border-line/40 bg-panel px-3 py-1.5 text-[11px] text-muted transition-colors hover:border-pink hover:text-pink"
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      <Link
+                        href={`/admin/posts/${post.id}/edit`}
+                        className="border border-line/40 bg-panel px-3 py-1.5 font-mono text-[10px] text-fg transition-colors hover:border-cyan hover:text-cyan"
                       >
-                        {post.status === PostStatus.PUBLISHED ? "转草稿" : "发布"}
-                      </button>
-                    </form>
+                        编辑
+                      </Link>
 
-                    <ConfirmSubmit
-                      action={deletePostAction}
-                      fields={{ id: post.id }}
-                      confirmText={`确定删除《${post.title}》吗？此操作不可撤销。`}
-                    >
-                      <button
-                        type="submit"
-                        className="border-2 border-cyan/60 bg-panel px-3 py-1.5 text-[11px] text-cyan transition-colors hover:bg-cyan hover:text-bg-soft"
+                      <form action={togglePostStatusAction}>
+                        <input type="hidden" name="id" value={post.id} />
+                        <button
+                          type="submit"
+                          className="border border-line/30 bg-panel px-3 py-1.5 font-mono text-[10px] text-muted transition-colors hover:border-pink hover:text-pink"
+                        >
+                          {post.status === PostStatus.PUBLISHED ? "转草稿" : "发布"}
+                        </button>
+                      </form>
+
+                      <ConfirmSubmit
+                        action={deletePostAction}
+                        fields={{ id: post.id }}
+                        confirmText={`确定删除《${post.title}》吗？此操作不可撤销。`}
                       >
-                        删除
-                      </button>
-                    </ConfirmSubmit>
+                        <button
+                          type="submit"
+                          className="border border-cyan/50 bg-panel px-3 py-1.5 font-mono text-[10px] text-cyan transition-colors hover:bg-cyan hover:text-bg-soft"
+                        >
+                          删除
+                        </button>
+                      </ConfirmSubmit>
+                    </div>
                   </div>
-                </div>
-              </li>
+                </li>
               );
             })}
           </ul>

@@ -381,7 +381,7 @@ async function main() {
       id: "site",
       siteName: "雪の間",
       siteNameEn: "YUKI NO MA",
-      tagline: "在霓虹与代码之间，记录一些想法。",
+      tagline: "在星图与代码之间，记录一些想法。",
       description:
         "一个关于前端工程、独立开发与二次元文化的小小角落。偶尔写代码，偶尔看番，偶尔在深夜怀疑人生。",
       avatarUrl: "/avatar.webp",

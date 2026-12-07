@@ -6,18 +6,18 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
-  { href: "/admin", label: "概览", jp: "ダッシュボード", exact: true },
-  { href: "/admin/posts", label: "文章", jp: "記事" },
-  { href: "/admin/categories", label: "分类", jp: "カテゴリ" },
-  { href: "/admin/tags", label: "标签", jp: "タグ" },
-  { href: "/admin/settings", label: "站点设置", jp: "設定" },
+  { href: "/admin", label: "概览", code: "01", en: "DASH", exact: true },
+  { href: "/admin/posts", label: "文章", code: "02", en: "POSTS" },
+  { href: "/admin/categories", label: "分类", code: "03", en: "CATS" },
+  { href: "/admin/tags", label: "标签", code: "04", en: "TAGS" },
+  { href: "/admin/settings", label: "站点设置", code: "05", en: "CONFIG" },
 ];
 
 export function AdminNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="space-y-1.5">
+    <nav className="space-y-1">
       {ITEMS.map((item) => {
         const active = item.exact
           ? pathname === item.href
@@ -27,28 +27,25 @@ export function AdminNav() {
             key={item.href}
             href={item.href}
             className={cn(
-              "group flex items-center justify-between border-2 px-3 py-2.5 text-sm transition-all",
+              "group relative flex items-center justify-between border-l-2 px-3 py-2.5 transition-colors",
               active
-                ? "border-line bg-fg text-bg shadow-[3px_3px_0_0_rgb(var(--c-cyan))]"
-                : "border-transparent text-muted hover:border-line/30 hover:bg-bg-soft hover:text-fg",
+                ? "border-cyan bg-bg-soft text-fg"
+                : "border-transparent text-muted hover:bg-bg-soft hover:text-fg",
             )}
           >
             <span className="flex items-center gap-2.5">
-              <span
-                className={cn(
-                  "h-2 w-2 transition-all",
-                  active ? "bg-cyan" : "bg-line/40 group-hover:bg-cyan",
-                )}
-              />
-              <span className="font-manga text-[13px]">{item.label}</span>
+              <span className={cn("font-mono text-[8px]", active ? "text-cyan" : "text-muted/50")}>
+                {item.code}
+              </span>
+              <span className="font-mono text-[12px]">{item.label}</span>
             </span>
             <span
               className={cn(
-                "font-display text-[9px] tracking-widest",
-                active ? "text-bg/60" : "text-muted/50 group-hover:text-cyan",
+                "font-mono text-[8px] uppercase tracking-[0.16em]",
+                active ? "text-cyan" : "text-muted/35 group-hover:text-cyan/70",
               )}
             >
-              {item.jp}
+              {item.en}
             </span>
           </Link>
         );

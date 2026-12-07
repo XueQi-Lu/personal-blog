@@ -47,61 +47,59 @@ export default async function PostDetailPage({ params }: { params: Params }) {
   if (!post) notFound();
 
   const { prev, next } = await getAdjacentPosts(post);
+  const logId = post.id.slice(-4).toUpperCase();
 
   return (
-    <article className="relative mx-auto max-w-3xl pt-6">
-      <nav className="mb-8 flex items-center gap-2 border-b-2 border-line/15 pb-3 font-display text-[10px] tracking-[0.14em] text-muted">
+    <article className="relative mx-auto max-w-3xl pt-4">
+      <nav className="mb-8 flex flex-wrap items-center gap-2 border-b border-line/20 pb-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
         <Link href="/" className="transition-colors hover:text-cyan">
-          首页
+          HOME
         </Link>
         <span className="text-muted/40">/</span>
         <Link href="/posts" className="transition-colors hover:text-cyan">
-          文章
+          LOG
         </Link>
         <span className="text-muted/40">/</span>
         <span className="truncate text-fg/60">{post.title}</span>
       </nav>
 
       <header>
-        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+        <div className="flex flex-wrap items-center gap-2">
           {post.category && (
             <Link
               href={`/categories/${post.category.slug}`}
-              className="-rotate-1 border-2 border-line bg-cyan px-2 py-0.5 font-display text-[10px] tracking-wider text-bg-soft shadow-comic-sm"
+              className="border border-cyan/55 bg-cyan/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-cyan transition-colors hover:bg-cyan hover:text-bg-soft"
             >
               {post.category.name}
             </Link>
           )}
-          <span className="border-2 border-line/30 px-2 py-0.5 font-display text-[10px] tracking-[0.2em] text-muted">
-            ARTICLE / {post.id.slice(-4).toUpperCase()}
+          <span className="border border-line/30 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
+            LOG / {logId}
           </span>
+          <span className="stamp">TRANSMISSION</span>
         </div>
 
-        <h1 className="mt-4 font-manga text-[2rem] leading-[1.18] text-fg sm:text-[2.85rem]">
+        <h1 className="mt-5 font-display text-[2rem] leading-[1.16] tracking-[-0.005em] text-fg sm:text-[2.8rem]">
           {post.title}
         </h1>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y-2 border-line/15 py-2.5 text-xs text-muted">
-          <span className="flex items-center gap-1.5">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7">
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M8 3v4M16 3v4M3 11h18" />
-            </svg>
-            <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
-          </span>
-          <span className="flex items-center gap-1.5">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 2" />
-            </svg>
-            约 {post.readingTime} 分钟
-          </span>
-          <span className="font-display tracking-[0.2em] text-cyan">NO. {post.id.slice(-4).toUpperCase()}</span>
+        <div className="mt-6 grid grid-cols-2 gap-px border-y border-line/20 bg-line/15 sm:grid-cols-4">
+          {[
+            ["DATE", formatDate(post.publishedAt)],
+            ["READ", `${post.readingTime} MIN`],
+            ["SEQ", logId],
+            ["STATUS", "PUBLISHED"],
+          ].map(([key, value]) => (
+            <div key={key} className="bg-bg px-3 py-2">
+              <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-muted/60">{key}</p>
+              <p className="mt-1 truncate font-mono text-[11px] text-fg/90">{value}</p>
+            </div>
+          ))}
         </div>
       </header>
 
       {post.coverImage && (
-        <div className="manga-image relative mt-8 aspect-[16/9] max-h-[440px] overflow-hidden border-[3px] border-line shadow-comic">
+        <div className="film-frame relative mt-8 aspect-[16/9] max-h-[440px] overflow-hidden border border-line/40 shadow-print">
           <SmartImage
             src={post.coverImage}
             alt={post.title}
@@ -113,15 +111,18 @@ export default async function PostDetailPage({ params }: { params: Params }) {
       )}
 
       <div className="relative mt-10">
-        <span className="pointer-events-none absolute -left-10 top-2 hidden font-manga text-[11px] tracking-[0.4em] text-cyan/30 xl:block vertical-jp">
-          本文
+        <span
+          className="pointer-events-none absolute -left-8 top-2 hidden font-mono text-[8px] tracking-[0.3em] text-cyan/40 [writing-mode:vertical-rl] xl:block"
+          aria-hidden
+        >
+          TRANSMISSION / LOG
         </span>
         <Markdown content={post.content} />
       </div>
 
       {post.tags.length > 0 && (
-        <div className="mt-12 flex flex-wrap items-center gap-2 border-t-[3px] border-line pt-6">
-          <span className="mr-1 border-2 border-line bg-fg px-2 py-0.5 font-display text-[10px] tracking-[0.16em] text-bg">
+        <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-line/25 pt-6">
+          <span className="mr-1 border border-line/50 bg-fg px-2 py-0.5 font-mono text-[9px] tracking-[0.16em] text-bg">
             TAGS
           </span>
           {post.tags.map(({ tag }) => (
@@ -136,9 +137,9 @@ export default async function PostDetailPage({ params }: { params: Params }) {
         {prev ? (
           <Link
             href={`/posts/${prev.slug}`}
-            className="group border-[3px] border-line bg-panel p-4 shadow-comic-sm transition-all hover:-translate-y-0.5 hover:shadow-comic"
+            className="group border border-line/40 bg-panel p-4 shadow-print-sm transition-all hover:-translate-y-0.5 hover:border-cyan/70 hover:shadow-print"
           >
-            <p className="font-display text-[10px] tracking-[0.2em] text-cyan">← 上一篇</p>
+            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan">← PREV / 上一篇</p>
             <p className="mt-1.5 line-clamp-1 text-sm text-fg/85 group-hover:text-cyan">{prev.title}</p>
           </Link>
         ) : (
@@ -147,9 +148,9 @@ export default async function PostDetailPage({ params }: { params: Params }) {
         {next ? (
           <Link
             href={`/posts/${next.slug}`}
-            className="group border-[3px] border-line bg-panel p-4 text-right shadow-comic-sm transition-all hover:-translate-y-0.5 hover:shadow-comic"
+            className="group border border-line/40 bg-panel p-4 text-right shadow-print-sm transition-all hover:-translate-y-0.5 hover:border-cyan/70 hover:shadow-print"
           >
-            <p className="font-display text-[10px] tracking-[0.2em] text-cyan">下一篇 →</p>
+            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan">NEXT / 下一篇 →</p>
             <p className="mt-1.5 line-clamp-1 text-sm text-fg/85 group-hover:text-cyan">{next.title}</p>
           </Link>
         ) : (

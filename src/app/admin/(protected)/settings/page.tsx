@@ -26,19 +26,21 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
 
   return (
     <div className="space-y-6">
-      <header className="border-b-[3px] border-line pb-4">
-        <p className="eyebrow text-cyan">サイト設定 / SETTINGS</p>
-        <h1 className="mt-1 font-manga text-2xl text-fg">站点设置</h1>
-        <p className="mt-1 text-xs text-muted">这些信息会出现在首页 Hero、页脚与关于页。</p>
+      <header className="border-b border-line/30 pb-4">
+        <p className="eyebrow text-cyan">CONFIG / SITE</p>
+        <h1 className="mt-1 font-display text-2xl text-fg">站点设置</h1>
+        <p className="mt-1 font-mono text-[10px] text-muted">
+          这些信息会出现在首页 Hero、页脚与关于页。
+        </p>
       </header>
 
       {sp.error && (
-        <div className="border-2 border-cyan bg-cyan/10 px-4 py-3 text-sm text-cyan">
+        <div className="border border-cyan/60 bg-cyan/10 px-4 py-3 font-mono text-[11px] text-cyan">
           {sp.error}
         </div>
       )}
       {sp.ok && (
-        <div className="border-2 border-line bg-panel px-4 py-3 text-sm text-fg">
+        <div className="border border-line/40 bg-panel px-4 py-3 font-mono text-[11px] text-fg">
           设置已保存。
         </div>
       )}
@@ -56,7 +58,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
               <label htmlFor="siteNameEn" className="label">
                 英文站名
               </label>
-              <input id="siteNameEn" name="siteNameEn" defaultValue={site.siteNameEn} className="field font-display !text-xs" />
+              <input id="siteNameEn" name="siteNameEn" defaultValue={site.siteNameEn} className="field !text-xs" />
             </div>
           </div>
 
@@ -106,7 +108,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
             <button type="submit" className="btn-primary w-full text-xs">
               保存设置
             </button>
-            <p className="mt-3 text-[11px] leading-relaxed text-muted/80">
+            <p className="mt-3 font-mono text-[10px] leading-relaxed text-muted/80">
               修改会立即影响前台页面。图片上传需要配置 BLOB_READ_WRITE_TOKEN，否则请填写图片外链。
             </p>
           </div>

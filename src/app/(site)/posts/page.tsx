@@ -44,26 +44,31 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
 
   return (
     <div>
-      <header className="relative mb-8 border-b-[3px] border-line pb-5 pt-6">
-        <p className="eyebrow text-cyan">記事一覧 / ARCHIVE</p>
+      <header className="relative mb-8 border-b border-line/30 pb-5 pt-6">
+        <p className="eyebrow text-cyan">INDEX / ARCHIVE</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-manga text-3xl text-fg sm:text-4xl">文章</h1>
-          <p className="border-2 border-line bg-panel px-2.5 py-1 font-display text-[10px] tracking-[0.16em] text-muted shadow-comic-sm">
-            共 <span className="text-cyan">{String(total).padStart(2, "0")}</span> 篇
-          </p>
+          <h1 className="font-display text-3xl text-fg sm:text-4xl">文章</h1>
+          <p className="stamp">TOTAL {String(total).padStart(2, "0")}</p>
         </div>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+        <p className="mt-3 max-w-2xl font-mono text-[11px] leading-relaxed text-muted">
           关于代码、设计与二次元的零散记录。用分类和标签筛选，或者直接搜索标题。
         </p>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[9px] uppercase tracking-[0.18em] text-muted/55">
+          <span>
+            PAGE {String(page).padStart(2, "0")} / {String(Math.max(1, totalPages)).padStart(2, "0")}
+          </span>
+          <span>CATEGORY {category ? category.toUpperCase() : "ALL"}</span>
+          {tag && <span>TAG #{tag}</span>}
+        </div>
       </header>
 
       <div className="mb-8 space-y-4">
-        <form action="/posts" method="get" className="flex gap-2" role="search">
+        <form action="/posts" method="get" className="flex flex-col gap-2 sm:flex-row" role="search">
           {category && <input type="hidden" name="category" value={category} />}
           {tag && <input type="hidden" name="tag" value={tag} />}
           <div className="relative flex-1">
-            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted/80">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted/70">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </svg>
@@ -81,20 +86,23 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
             搜索
           </button>
           {(q || category || tag) && (
-            <Link href="/posts" className="btn-ghost shrink-0 text-muted">
+            <Link href="/posts" className="btn-ghost shrink-0 !text-muted">
               重置
             </Link>
           )}
         </form>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="mr-1 font-mono text-[9px] uppercase tracking-[0.2em] text-muted/55">
+            FILTER
+          </span>
           <Link
             href={q ? `/posts?q=${encodeURIComponent(q)}` : "/posts"}
             className={cn(
-              "border-2 px-3 py-1.5 text-xs transition-colors",
+              "border px-2.5 py-1 font-mono text-[10px] tracking-[0.05em] transition-colors",
               !category
-                ? "border-line bg-fg text-bg shadow-comic-sm"
-                : "border-line/40 bg-panel text-muted hover:border-line hover:text-fg",
+                ? "border-cyan bg-cyan text-bg-soft"
+                : "border-line/30 bg-panel text-muted hover:border-cyan/60 hover:text-cyan",
             )}
           >
             全部
@@ -111,31 +119,34 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
                 key={cat.id}
                 href={qs ? `/posts?${qs}` : "/posts"}
                 className={cn(
-                  "border-2 px-3 py-1.5 text-xs transition-colors",
+                  "border px-2.5 py-1 font-mono text-[10px] tracking-[0.05em] transition-colors",
                   active
-                    ? "border-line bg-fg text-bg shadow-comic-sm"
-                    : "border-line/40 bg-panel text-muted hover:border-line hover:text-fg",
+                    ? "border-cyan bg-cyan text-bg-soft"
+                    : "border-line/30 bg-panel text-muted hover:border-cyan/60 hover:text-cyan",
                 )}
               >
                 {cat.name}
-                <span className="ml-1.5 font-display text-[10px] text-cyan">{cat._count.posts}</span>
+                <span className="ml-1.5 font-mono text-[9px] opacity-70">{cat._count.posts}</span>
               </Link>
             );
           })}
         </div>
 
         {tag && (
-          <p className="text-xs text-muted">
+          <p className="font-mono text-[10px] text-muted">
             正在筛选标签：
-            <span className="ml-1 font-manga text-pink">#{tag}</span>
+            <span className="ml-1 text-pink">#{tag}</span>
           </p>
         )}
       </div>
 
       {posts.length === 0 ? (
         <div className="panel py-20 text-center">
-          <p className="font-manga text-lg text-muted">該当する記事がありません</p>
-          <p className="mt-2 text-sm text-muted/85">试试换个关键词，或者清空筛选条件。</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan">NO SIGNAL</p>
+          <p className="mt-3 font-display text-lg text-muted">没有匹配的文章</p>
+          <p className="mt-2 font-mono text-[11px] text-muted/85">
+            试试换个关键词，或者清空筛选条件。
+          </p>
           <Link href="/posts" className="btn-ghost mt-6">
             查看全部文章
           </Link>

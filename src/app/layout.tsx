@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5efe2",
+  themeColor: "#f1e9d6",
   width: "device-width",
   initialScale: 1,
 };
@@ -53,8 +53,8 @@ function ConfigScreen({ message }: { message: string }) {
       <body className="min-h-screen antialiased">
         <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
           <p className="eyebrow text-cyan">CONFIG / ERROR</p>
-          <h1 className="manga-title mt-3 text-3xl text-fg">服务端配置错误</h1>
-          <pre className="mt-6 whitespace-pre-wrap border-[3px] border-line bg-panel p-5 text-xs leading-relaxed text-fg/85 shadow-comic">
+          <h1 className="mt-3 font-display text-3xl leading-tight text-fg">服务端配置错误</h1>
+          <pre className="mt-6 whitespace-pre-wrap border border-line/50 bg-panel p-5 font-mono text-xs leading-relaxed text-fg/85 shadow-print-sm">
             {message}
           </pre>
           <p className="mt-5 text-xs text-muted">
@@ -84,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=ZCOOL+KuaiLe&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -43,10 +43,13 @@ export default async function AboutPage() {
 
   return (
     <div className="pt-6">
-      <header className="mb-10 border-b-[3px] border-line pb-5">
-        <p className="eyebrow text-cyan">アバウト / PROFILE</p>
-        <h1 className="mt-2 font-manga text-3xl text-fg sm:text-4xl">关于</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+      <header className="mb-10 border-b border-line/30 pb-5">
+        <p className="eyebrow text-cyan">PROFILE / DOSSIER</p>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+          <h1 className="font-display text-3xl text-fg sm:text-4xl">关于</h1>
+          <span className="stamp">REV C · EST. 2022</span>
+        </div>
+        <p className="mt-3 max-w-2xl font-mono text-[11px] leading-relaxed text-muted">
           {site.tagline}
         </p>
       </header>
@@ -54,9 +57,13 @@ export default async function AboutPage() {
       <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         {/* Profile card */}
         <aside className="space-y-5">
-          <div className="gradient-frame">
-            <div className="bg-bg-soft p-5">
-              <div className="manga-image relative aspect-square overflow-hidden border-[3px] border-line">
+          <div className="blueprint panel overflow-hidden">
+            <div className="flex items-center justify-between border-b border-line/20 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
+              <span>CREW FILE / 01</span>
+              <span className="text-cyan">ACTIVE</span>
+            </div>
+            <div className="p-5">
+              <div className="film-frame relative aspect-square overflow-hidden border border-line/40">
                 <SmartImage
                   src={site.avatarUrl || "/avatar.webp"}
                   alt={`${site.siteName} avatar`}
@@ -64,50 +71,65 @@ export default async function AboutPage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <p className="mt-4 font-manga text-xl text-fg">{site.siteName}</p>
-              <p className="mt-1 font-display text-[10px] tracking-[0.24em] text-cyan">
+              <p className="mt-4 font-display text-xl text-fg">{site.siteName}</p>
+              <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.24em] text-cyan">
                 {site.siteNameEn}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{site.description}</p>
+              <p className="mt-3 font-mono text-[11px] leading-relaxed text-muted">
+                {site.description}
+              </p>
 
-              <div className="mt-5 space-y-2 border-t-2 border-line/20 pt-4 text-xs">
+              <div className="mt-5 space-y-2 border-t border-line/15 pt-4 font-mono text-[10px]">
                 {site.githubUrl && (
                   <p className="flex justify-between gap-4">
-                    <span className="text-muted">GitHub</span>
-                    <a href={site.githubUrl} target="_blank" rel="noreferrer" className="truncate text-cyan hover:underline">
+                    <span className="uppercase tracking-[0.12em] text-muted">GitHub</span>
+                    <a
+                      href={site.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="truncate text-cyan hover:underline"
+                    >
                       {site.githubUrl.replace(/^https?:\/\//, "")}
                     </a>
                   </p>
                 )}
                 {site.email && (
                   <p className="flex justify-between gap-4">
-                    <span className="text-muted">Email</span>
+                    <span className="uppercase tracking-[0.12em] text-muted">Email</span>
                     <a href={`mailto:${site.email}`} className="truncate text-cyan hover:underline">
                       {site.email}
                     </a>
                   </p>
                 )}
+                <p className="flex justify-between gap-4">
+                  <span className="uppercase tracking-[0.12em] text-muted">Coords</span>
+                  <span className="text-fg/80">33.9°N / 118.2°W</span>
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="panel p-5">
-            <p className="eyebrow text-fg">STATUS</p>
-            <p className="mt-2 flex items-center gap-2 text-sm text-fg/85">
-              <span className="h-2 w-2 animate-pulse bg-cyan" />
-              正在写代码，偶尔写博客
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-muted">
-              如果你也对前端、动画或独立开发感兴趣，欢迎来聊聊。
-            </p>
+          <div className="panel relative overflow-hidden p-5">
+            <div className="tech-grid-fine absolute inset-0 opacity-70" aria-hidden />
+            <div className="relative">
+              <p className="eyebrow text-fg">STATUS</p>
+              <p className="mt-2 flex items-center gap-2 font-mono text-[11px] text-fg/85">
+                <span className="signal-pulse h-1.5 w-1.5 bg-cyan" aria-hidden />
+                正在写代码，偶尔写博客
+              </p>
+              <p className="mt-2 font-mono text-[10px] leading-relaxed text-muted">
+                如果你也对前端、动画或独立开发感兴趣，欢迎来聊聊。
+              </p>
+            </div>
           </div>
         </aside>
 
         {/* Main */}
         <div className="space-y-10">
           <section className="panel p-6 sm:p-8">
-            <h2 className="font-manga text-lg text-fg">关于这个博客</h2>
-            <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted">
+            <p className="eyebrow text-cyan">BRIEFING / 简报</p>
+            <h2 className="mt-2 font-display text-lg text-fg">关于这个博客</h2>
+            <div className="mt-4 space-y-4 font-mono text-[11.5px] leading-[1.9] text-muted">
               <p>
                 这里是 {site.siteName}，一个不太正式的个人空间。我会把平时折腾的东西丢在这里：
                 前端工程实践、设计笔记、独立开发的过程记录，以及一些看完动画之后无处安放的感想。
@@ -116,15 +138,15 @@ export default async function AboutPage() {
                 技术上用 Next.js App Router + TypeScript + Prisma，数据库是 PostgreSQL，
                 部署在 Vercel 上。后台是自己写的一套轻量管理界面，够用就好。
               </p>
-              <p className="border-[3px] border-line border-l-8 border-l-cyan bg-panel px-4 py-3 font-manga text-[13px] text-fg/85 shadow-comic-sm">
+              <p className="border border-line/40 border-l-[3px] border-l-cyan bg-bg-soft/60 px-4 py-3 text-[12px] text-fg/85">
                 「把喜欢的事情，用认真一点的方式做下去。」
               </p>
             </div>
           </section>
 
           <section>
-            <p className="eyebrow text-cyan">スキル / TOOLS</p>
-            <h2 className="mt-2 font-manga text-lg text-fg">常用工具</h2>
+            <p className="eyebrow text-cyan">TOOLS / 装备</p>
+            <h2 className="mt-2 font-display text-lg text-fg">常用工具</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {SKILLS.map((skill) => (
                 <span key={skill} className="chip">
@@ -135,15 +157,19 @@ export default async function AboutPage() {
           </section>
 
           <section>
-            <p className="eyebrow text-cyan">ヒストリー / TIMELINE</p>
-            <h2 className="mt-2 font-manga text-lg text-fg">一点履历</h2>
-            <ol className="mt-5 space-y-5 border-l-[3px] border-line pl-6">
+            <p className="eyebrow text-cyan">TIMELINE / 履历</p>
+            <h2 className="mt-2 font-display text-lg text-fg">一点履历</h2>
+            <ol className="mt-5 space-y-5 border-l border-line/25 pl-6">
               {TIMELINE.map((item) => (
                 <li key={item.year} className="relative">
-                  <span className="absolute -left-[30px] top-1.5 h-3 w-3 border-2 border-line bg-cyan" />
-                  <p className="font-display text-[10px] tracking-[0.18em] text-cyan">{item.year}</p>
-                  <p className="mt-1 font-manga text-sm text-fg">{item.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">{item.text}</p>
+                  <span className="absolute -left-[27px] top-1.5 h-2.5 w-2.5 border border-cyan bg-bg" aria-hidden />
+                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-cyan">
+                    {item.year}
+                  </p>
+                  <p className="mt-1 font-display text-sm text-fg">{item.title}</p>
+                  <p className="mt-1 font-mono text-[10.5px] leading-relaxed text-muted">
+                    {item.text}
+                  </p>
                 </li>
               ))}
             </ol>

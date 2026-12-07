@@ -83,12 +83,12 @@ export function PostEditor({
     <form action={formAction} className="pb-24">
       {post?.id && <input type="hidden" name="id" value={post.id} />}
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-line pb-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line/40 pb-4">
         <div>
           <p className="eyebrow text-cyan">
-            {post ? "記事を編集" : "新しい記事"}
+            {post ? "MISSION LOG · EDIT ENTRY" : "MISSION LOG · NEW ENTRY"}
           </p>
-          <h1 className="mt-1 font-manga text-2xl text-fg">
+          <h1 className="mt-1 font-display text-2xl text-fg">
             {post ? "编辑文章" : "新建文章"}
           </h1>
         </div>
@@ -103,7 +103,7 @@ export function PostEditor({
       </div>
 
       {state?.error && (
-        <p role="alert" className="mb-5 border-2 border-cyan bg-cyan/10 px-4 py-3 text-sm text-cyan">
+        <p role="alert" className="mb-5 border border-cyan bg-cyan/10 px-4 py-3 font-mono text-sm text-cyan">
           {state.error}
         </p>
       )}
@@ -161,7 +161,7 @@ export function PostEditor({
           </div>
 
           <div className="panel overflow-hidden">
-            <div className="flex items-center justify-between gap-2 border-b-[3px] border-line px-4 py-2.5">
+            <div className="flex items-center justify-between gap-2 border-b border-line/40 px-4 py-2.5">
               <div className="flex gap-1">
                 {(
                   [
@@ -175,8 +175,8 @@ export function PostEditor({
                     onClick={() => setTab(key)}
                     className={
                       tab === key
-                        ? "border-2 border-line bg-fg px-3 py-1.5 text-xs text-bg"
-                        : "border-2 border-transparent px-3 py-1.5 text-xs text-muted hover:border-line/30 hover:text-fg"
+                        ? "border border-cyan bg-cyan px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-bg-soft"
+                        : "border border-transparent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:border-line/40 hover:text-fg"
                     }
                   >
                     {label}
@@ -189,7 +189,7 @@ export function PostEditor({
                     key={tool.label}
                     type="button"
                     onClick={tool.run}
-                    className="border-2 border-line/40 bg-panel px-1.5 py-1 font-mono text-[11px] text-muted transition-colors hover:border-line hover:bg-fg hover:text-bg"
+                    className="border border-line/40 bg-panel px-1.5 py-1 font-mono text-[11px] text-muted transition-colors hover:border-line hover:bg-fg hover:text-bg"
                     title={tool.label}
                   >
                     {tool.label}
@@ -225,7 +225,7 @@ export function PostEditor({
               </>
             )}
 
-            <div className="flex items-center justify-between border-t-2 border-line/20 px-4 py-2 text-[11px] text-muted/85">
+            <div className="flex items-center justify-between border-t border-line/20 px-4 py-2 font-mono text-[11px] text-muted/85">
               <span>{content.length} 字符</span>
               <span>约 {readingTime} 分钟阅读</span>
             </div>
@@ -327,7 +327,7 @@ export function PostEditor({
       </div>
 
       {/* Mobile sticky save */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t-[3px] border-line bg-bg-soft p-3 xl:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line/60 bg-bg-soft p-3 xl:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-1">
           <span className="text-[11px] text-muted">
             {status === "PUBLISHED" ? "发布后可见" : "草稿不会出现在前台"}
