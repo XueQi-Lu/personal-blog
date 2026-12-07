@@ -1,35 +1,47 @@
 import "server-only";
 
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { getAuthConfig, passwordFingerprint } from "@/lib/env";
+
 const COOKIE_NAME = "nb_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
+const scryptAsync = promisify(scrypt) as (
+  password: string | Buffer,
+  salt: string | Buffer,
+  keylen: number,
+) => Promise<Buffer>;
 
-export type Session = { email: string; exp: number };
-
-function getSecret() {
-  const secret = process.env.AUTH_SECRET;
-  if (!secret || secret.length < 16) {
-    throw new Error("AUTH_SECRET is missing or too short. See .env.example.");
-  }
-  return secret;
-}
+export type Session = { email: string; fp: string; exp: number };
 
 function b64url(input: Buffer | string) {
   return Buffer.from(input).toString("base64url");
 }
 
-function sign(payload: string) {
-  return createHmac("sha256", getSecret()).update(payload).digest("base64url");
+function sign(payload: string, secret: string) {
+  return createHmac("sha256", secret).update(payload).digest("base64url");
+}
+
+function safeEqual(a: string, b: string) {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
 }
 
 export function createSessionToken(email: string) {
+  const config = getAuthConfig();
   const payload = b64url(
-    JSON.stringify({ email, exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS }),
+    JSON.stringify({
+      email,
+      fp: passwordFingerprint(config.adminHash, config.authSecret),
+      exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
+    }),
   );
-  return `${payload}.${sign(payload)}`;
+  return `${payload}.${sign(payload, config.authSecret)}`;
 }
 
 export function verifySessionToken(token: string | undefined | null): Session | null {
@@ -37,15 +49,18 @@ export function verifySessionToken(token: string | undefined | null): Session | 
   const [payload, signature] = token.split(".");
   if (!payload || !signature) return null;
 
-  const expected = sign(payload);
-  const a = Buffer.from(signature);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  const config = getAuthConfig();
+  const expected = sign(payload, config.authSecret);
+  if (!safeEqual(signature, expected)) return null;
 
   try {
     const session = JSON.parse(Buffer.from(payload, "base64url").toString()) as Session;
-    if (!session?.email || typeof session.exp !== "number") return null;
+    if (!session?.email || typeof session.exp !== "number" || !session.fp) return null;
     if (session.exp * 1000 < Date.now()) return null;
+    // Bind the cookie to the current admin account and password hash. A password
+    // change (or ADMIN_EMAIL change) invalidates every existing session.
+    if (!safeEqual(session.email, config.adminEmail)) return null;
+    if (!safeEqual(session.fp, passwordFingerprint(config.adminHash, config.authSecret))) return null;
     return session;
   } catch {
     return null;
@@ -92,21 +107,22 @@ export async function clearSessionCookie() {
 
 const SCRYPT_KEYLEN = 64;
 
-export function hashPassword(password: string) {
+export async function hashPassword(password: string) {
   const salt = randomBytes(16);
-  const key = scryptSync(password, salt, SCRYPT_KEYLEN);
+  const key = await scryptAsync(password, salt, SCRYPT_KEYLEN);
   // Colon-separated on purpose: `$` would be expanded by dotenv in .env files.
   return `scrypt:${salt.toString("hex")}:${key.toString("hex")}`;
 }
 
-export function verifyPassword(password: string, stored: string | undefined) {
+export async function verifyPassword(password: string, stored: string | undefined) {
   if (!stored) return false;
   const parts = stored.split(":");
   if (parts.length !== 3 || parts[0] !== "scrypt") return false;
   try {
     const salt = Buffer.from(parts[1], "hex");
     const expected = Buffer.from(parts[2], "hex");
-    const actual = scryptSync(password, salt, expected.length || SCRYPT_KEYLEN);
+    if (salt.length === 0 || expected.length === 0) return false;
+    const actual = await scryptAsync(password, salt, expected.length);
     return actual.length === expected.length && timingSafeEqual(actual, expected);
   } catch {
     return false;
@@ -114,8 +130,5 @@ export function verifyPassword(password: string, stored: string | undefined) {
 }
 
 export function safeEqualStrings(a: string, b: string) {
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
-  if (bufA.length !== bufB.length) return false;
-  return timingSafeEqual(bufA, bufB);
+  return safeEqual(a, b);
 }
