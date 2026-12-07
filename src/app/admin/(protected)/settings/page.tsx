@@ -26,19 +26,19 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
 
   return (
     <div className="space-y-6">
-      <header>
-        <p className="font-jp text-[11px] tracking-[0.4em] text-cyan/60">サイト設定</p>
-        <h1 className="mt-1 font-jp text-2xl font-bold text-fg">站点设置</h1>
+      <header className="border-b-[3px] border-line pb-4">
+        <p className="eyebrow text-cyan">サイト設定 / SETTINGS</p>
+        <h1 className="mt-1 font-manga text-2xl text-fg">站点设置</h1>
         <p className="mt-1 text-xs text-muted">这些信息会出现在首页 Hero、页脚与关于页。</p>
       </header>
 
       {sp.error && (
-        <div className="rounded-xl border border-pink/40 bg-pink/10 px-4 py-3 text-sm text-pink">
+        <div className="border-2 border-cyan bg-cyan/10 px-4 py-3 text-sm text-cyan">
           {sp.error}
         </div>
       )}
       {sp.ok && (
-        <div className="rounded-xl border border-cyan/40 bg-cyan/10 px-4 py-3 text-sm text-cyan">
+        <div className="border-2 border-line bg-panel px-4 py-3 text-sm text-fg">
           设置已保存。
         </div>
       )}

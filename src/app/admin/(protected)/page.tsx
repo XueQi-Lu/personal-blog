@@ -22,16 +22,16 @@ export default async function AdminDashboardPage() {
   const cards = [
     { label: "已发布", value: stats.posts, jp: "公開中", accent: "text-cyan" },
     { label: "草稿", value: stats.drafts, jp: "下書き", accent: "text-pink" },
-    { label: "分类", value: stats.categories, jp: "カテゴリ", accent: "text-violet" },
+    { label: "分类", value: stats.categories, jp: "カテゴリ", accent: "text-fg" },
     { label: "标签", value: stats.tags, jp: "タグ", accent: "text-fg" },
   ];
 
   return (
     <div className="space-y-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-line pb-4">
         <div>
-          <p className="font-jp text-[11px] tracking-[0.4em] text-cyan/60">ダッシュボード</p>
-          <h1 className="mt-1 font-jp text-2xl font-bold text-fg">概览</h1>
+          <p className="eyebrow text-cyan">ダッシュボード / CONTROL</p>
+          <h1 className="mt-1 font-manga text-2xl text-fg">概览</h1>
           <p className="mt-1 text-xs text-muted">
             {site?.siteName || "雪の間"} · 今天是{" "}
             {new Intl.DateTimeFormat("zh-CN", {
@@ -47,21 +47,20 @@ export default async function AdminDashboardPage() {
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
-          <div key={card.label} className="panel relative overflow-hidden p-5">
-            <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-cyan/10 blur-2xl" />
-            <p className="text-[11px] tracking-[0.3em] text-muted">{card.jp}</p>
-            <p className={`mt-2 font-display text-3xl ${card.accent}`}>
+          <div key={card.label} className="panel p-5">
+            <p className="font-display text-[10px] tracking-[0.22em] text-muted">{card.jp}</p>
+            <p className={`mt-2 font-manga text-4xl leading-none ${card.accent}`}>
               {String(card.value).padStart(2, "0")}
             </p>
-            <p className="mt-1 text-xs text-muted">{card.label}</p>
+            <p className="mt-2 border-t-2 border-line/15 pt-2 text-xs text-muted">{card.label}</p>
           </div>
         ))}
       </section>
 
       <section className="panel overflow-hidden">
-        <div className="flex items-center justify-between border-b border-line/20 px-5 py-3.5">
-          <h2 className="font-jp text-sm font-bold text-fg">最近编辑</h2>
-          <Link href="/admin/posts" className="text-[11px] text-muted hover:text-cyan">
+        <div className="flex items-center justify-between border-b-[3px] border-line px-5 py-3.5">
+          <h2 className="font-manga text-sm text-fg">最近编辑</h2>
+          <Link href="/admin/posts" className="font-display text-[10px] tracking-wider text-muted hover:text-cyan">
             全部文章 →
           </Link>
         </div>
@@ -74,12 +73,12 @@ export default async function AdminDashboardPage() {
             </Link>
           </div>
         ) : (
-          <ul className="divide-y divide-line/10">
+          <ul className="divide-y-2 divide-line/10">
             {recent.map((post) => (
               <li key={post.id}>
                 <Link
                   href={`/admin/posts/${post.id}/edit`}
-                  className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-panel/40"
+                  className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-bg-soft"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-fg/90">{post.title}</p>
@@ -90,8 +89,8 @@ export default async function AdminDashboardPage() {
                   <span
                     className={
                       post.status === PostStatus.PUBLISHED
-                        ? "shrink-0 rounded-full border border-cyan/40 bg-cyan/5 px-2 py-0.5 text-[11px] text-cyan"
-                        : "shrink-0 rounded-full border border-pink/40 bg-pink/5 px-2 py-0.5 text-[11px] text-pink"
+                        ? "shrink-0 border-2 border-line bg-cyan px-2 py-0.5 text-[10px] text-bg-soft"
+                        : "shrink-0 border-2 border-line bg-bg-soft px-2 py-0.5 text-[10px] text-fg"
                     }
                   >
                     {post.status === PostStatus.PUBLISHED ? "已发布" : "草稿"}
@@ -112,10 +111,10 @@ export default async function AdminDashboardPage() {
           <Link
             key={href}
             href={href}
-            className="group rounded-2xl border border-line/20 bg-panel/35 p-5 transition-colors hover:border-cyan/40"
+            className="group border-[3px] border-line bg-panel p-5 shadow-comic-sm transition-all hover:-translate-y-0.5 hover:shadow-comic"
           >
-            <p className="font-display text-[9px] tracking-[0.3em] text-cyan/50">{jp}</p>
-            <p className="mt-1.5 text-sm font-medium text-fg group-hover:text-cyan">{title}</p>
+            <p className="font-display text-[9px] tracking-[0.24em] text-cyan">{jp}</p>
+            <p className="mt-1.5 font-manga text-sm text-fg group-hover:text-cyan">{title}</p>
             <p className="mt-1 text-[11px] text-muted">{desc}</p>
           </Link>
         ))}

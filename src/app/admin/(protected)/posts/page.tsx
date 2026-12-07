@@ -74,10 +74,10 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-line pb-4">
         <div>
-          <p className="font-jp text-[11px] tracking-[0.4em] text-cyan/60">記事管理</p>
-          <h1 className="mt-1 font-jp text-2xl font-bold text-fg">文章管理</h1>
+          <p className="eyebrow text-cyan">記事管理 / POSTS</p>
+          <h1 className="mt-1 font-manga text-2xl text-fg">文章管理</h1>
           <p className="mt-1 text-xs text-muted">共 {total} 篇</p>
         </div>
         <Link href="/admin/posts/new" className="btn-primary text-xs">
@@ -88,10 +88,10 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
       {flash && (
         <div
           className={cn(
-            "rounded-xl border px-4 py-3 text-sm",
+            "border-2 px-4 py-3 text-sm",
             flash.tone === "error"
-              ? "border-pink/40 bg-pink/10 text-pink"
-              : "border-cyan/40 bg-cyan/10 text-cyan",
+              ? "border-cyan bg-cyan/10 text-cyan"
+              : "border-line bg-panel text-fg",
           )}
         >
           {flash.text}
@@ -114,10 +114,10 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
                 key={value}
                 href={qs ? `/admin/posts?${qs}` : "/admin/posts"}
                 className={cn(
-                  "rounded-lg border px-3 py-1.5 text-xs transition-colors",
+                  "border-2 px-3 py-1.5 text-xs transition-colors",
                   status === value
-                    ? "border-cyan/50 bg-cyan/10 text-cyan"
-                    : "border-line/25 text-muted hover:border-cyan/40 hover:text-cyan",
+                    ? "border-line bg-fg text-bg shadow-comic-sm"
+                    : "border-line/40 bg-panel text-muted hover:border-line hover:text-fg",
                 )}
               >
                 {label}
@@ -160,18 +160,18 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
-                          "rounded-full border px-2 py-0.5 text-[11px]",
+                          "border-2 px-2 py-0.5 text-[10px]",
                           scheduled
-                            ? "border-violet/40 bg-violet/5 text-violet"
+                            ? "border-line bg-pink text-bg-soft"
                             : post.status === PostStatus.PUBLISHED
-                              ? "border-cyan/40 bg-cyan/5 text-cyan"
-                              : "border-pink/40 bg-pink/5 text-pink",
+                              ? "border-line bg-cyan text-bg-soft"
+                              : "border-line bg-bg-soft text-fg",
                         )}
                       >
                         {scheduled ? "定时发布" : post.status === PostStatus.PUBLISHED ? "已发布" : "草稿"}
                       </span>
                       {post.category && (
-                        <span className="text-[11px] text-violet/80">{post.category.name}</span>
+                        <span className="text-[11px] text-pink">{post.category.name}</span>
                       )}
                       <span className="text-[11px] text-muted/80">/ {post.slug}</span>
                     </div>
@@ -185,7 +185,7 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
                   <div className="flex shrink-0 flex-wrap items-center gap-2">
                     <Link
                       href={`/admin/posts/${post.id}/edit`}
-                      className="rounded-lg border border-line/30 px-3 py-1.5 text-[11px] text-muted transition-colors hover:border-cyan/40 hover:text-cyan"
+                      className="border-2 border-line bg-panel px-3 py-1.5 text-[11px] text-fg transition-colors hover:bg-fg hover:text-bg"
                     >
                       编辑
                     </Link>
@@ -194,7 +194,7 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
                       <input type="hidden" name="id" value={post.id} />
                       <button
                         type="submit"
-                        className="rounded-lg border border-line/30 px-3 py-1.5 text-[11px] text-muted transition-colors hover:border-violet/50 hover:text-violet"
+                        className="border-2 border-line/40 bg-panel px-3 py-1.5 text-[11px] text-muted transition-colors hover:border-pink hover:text-pink"
                       >
                         {post.status === PostStatus.PUBLISHED ? "转草稿" : "发布"}
                       </button>
@@ -207,7 +207,7 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
                     >
                       <button
                         type="submit"
-                        className="rounded-lg border border-pink/30 px-3 py-1.5 text-[11px] text-pink/80 transition-colors hover:bg-pink/10"
+                        className="border-2 border-cyan/60 bg-panel px-3 py-1.5 text-[11px] text-cyan transition-colors hover:bg-cyan hover:text-bg-soft"
                       >
                         删除
                       </button>

@@ -17,14 +17,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <Background />
 
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-line/20 bg-bg-soft/60 backdrop-blur-xl lg:flex">
-        <div className="flex h-16 items-center gap-3 border-b border-line/15 px-5">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan/80 via-violet/70 to-pink/80 font-jp text-sm font-bold text-[#04070f]">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r-[3px] border-line bg-panel lg:flex">
+        <div className="flex h-16 items-center gap-3 border-b-[3px] border-line px-5">
+          <span className="grid h-9 w-9 place-items-center border-[3px] border-line bg-fg font-manga text-lg text-bg shadow-[3px_3px_0_0_rgb(var(--c-cyan))]">
             雪
           </span>
           <div>
-            <p className="text-[13px] font-medium text-fg">管理后台</p>
-            <p className="font-display text-[8px] tracking-[0.3em] text-muted">CONTROL</p>
+            <p className="font-manga text-[15px] text-fg">管理后台</p>
+            <p className="font-display text-[8px] tracking-[0.3em] text-cyan">CONTROL</p>
           </div>
         </div>
 
@@ -32,21 +32,21 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <AdminNav />
         </div>
 
-        <div className="border-t border-line/15 p-4">
+        <div className="border-t-[3px] border-line p-4">
           <p className="mb-3 truncate text-[11px] text-muted" title={session.email}>
             {session.email}
           </p>
           <div className="flex gap-2">
             <Link
               href="/"
-              className="flex-1 rounded-lg border border-line/25 px-2 py-1.5 text-center text-[11px] text-muted transition-colors hover:border-cyan/40 hover:text-cyan"
+              className="flex-1 border-2 border-line bg-bg-soft px-2 py-1.5 text-center text-[11px] text-fg shadow-comic-sm transition-colors hover:bg-fg hover:text-bg"
             >
               查看站点
             </Link>
             <form action={logoutAction} className="flex-1">
               <button
                 type="submit"
-                className="w-full rounded-lg border border-pink/30 px-2 py-1.5 text-[11px] text-pink/80 transition-colors hover:bg-pink/10"
+                className="w-full border-2 border-cyan bg-bg-soft px-2 py-1.5 text-[11px] text-cyan shadow-comic-sm transition-colors hover:bg-cyan hover:text-bg-soft"
               >
                 退出
               </button>
@@ -56,26 +56,26 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </aside>
 
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 border-b border-line/20 bg-bg/85 backdrop-blur-xl lg:hidden">
+      <div className="sticky top-0 z-30 border-b-[3px] border-line bg-bg lg:hidden">
         <div className="flex h-14 items-center justify-between px-4">
           <Link href="/admin" className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-cyan/80 to-pink/80 font-jp text-xs font-bold text-[#04070f]">
+            <span className="grid h-8 w-8 place-items-center border-2 border-line bg-fg font-manga text-sm text-bg shadow-[2px_2px_0_0_rgb(var(--c-cyan))]">
               雪
             </span>
-            <span className="text-sm text-fg">管理后台</span>
+            <span className="font-manga text-sm text-fg">管理后台</span>
           </Link>
           <div className="flex items-center gap-2">
-            <Link href="/" className="rounded-lg border border-line/25 px-2.5 py-1.5 text-[11px] text-muted">
+            <Link href="/" className="border-2 border-line bg-panel px-2.5 py-1.5 text-[11px] text-fg">
               站点
             </Link>
             <form action={logoutAction}>
-              <button type="submit" className="rounded-lg border border-pink/30 px-2.5 py-1.5 text-[11px] text-pink/80">
+              <button type="submit" className="border-2 border-cyan bg-panel px-2.5 py-1.5 text-[11px] text-cyan">
                 退出
               </button>
             </form>
           </div>
         </div>
-        <div className="overflow-x-auto border-t border-line/10 px-2 py-2">
+        <div className="overflow-x-auto border-t-2 border-line/20 px-2 py-2">
           <div className="flex min-w-max gap-1">
             {[
               ["概览", "/admin"],
@@ -87,7 +87,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               <Link
                 key={href}
                 href={href}
-                className="rounded-lg px-3 py-1.5 text-xs text-muted hover:bg-panel/60 hover:text-fg"
+                className="border-2 border-transparent px-3 py-1.5 text-xs text-muted hover:border-line hover:bg-panel hover:text-fg"
               >
                 {label}
               </Link>

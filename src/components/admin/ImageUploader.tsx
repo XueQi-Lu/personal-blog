@@ -47,7 +47,7 @@ export function ImageUploader({
       <span className="label">{label}</span>
 
       <div className="flex gap-3">
-        <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-lg border border-line/25 bg-bg-soft/70">
+        <div className="relative h-20 w-28 shrink-0 overflow-hidden border-2 border-line bg-bg-soft">
           {url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={url} alt="封面预览" className="h-full w-full object-cover" />
@@ -57,7 +57,7 @@ export function ImageUploader({
             </div>
           )}
           {uploading && (
-            <div className="absolute inset-0 grid place-items-center bg-bg/70 text-[11px] text-cyan">
+            <div className="absolute inset-0 grid place-items-center bg-bg/80 text-[11px] text-cyan">
               上传中…
             </div>
           )}
@@ -83,7 +83,7 @@ export function ImageUploader({
             />
             <label
               htmlFor={`upload-${name}`}
-              className="inline-flex cursor-pointer items-center rounded-lg border border-line/30 px-2.5 py-1.5 text-[11px] text-muted transition-colors hover:border-cyan/40 hover:text-cyan peer-focus-visible:ring-2 peer-focus-visible:ring-cyan/60 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg"
+              className="inline-flex cursor-pointer items-center border-2 border-line/50 bg-panel px-2.5 py-1.5 text-[11px] text-fg transition-colors hover:border-line hover:bg-fg hover:text-bg peer-focus-visible:ring-2 peer-focus-visible:ring-cyan/60 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg"
             >
               {uploading ? "上传中…" : "上传图片（PNG / JPG / WebP / GIF，≤ 4MB）"}
             </label>
@@ -91,7 +91,7 @@ export function ImageUploader({
               <button
                 type="button"
                 onClick={() => setUrl("")}
-                className="rounded-lg border border-line/25 px-2.5 py-1.5 text-[11px] text-muted transition-colors hover:border-pink/40 hover:text-pink"
+                className="border-2 border-line/40 bg-panel px-2.5 py-1.5 text-[11px] text-muted transition-colors hover:border-cyan hover:text-cyan"
               >
                 移除
               </button>
@@ -102,9 +102,9 @@ export function ImageUploader({
       </div>
 
       {error && (
-        <p role="alert" className="mt-2 rounded-lg border border-pink/35 bg-pink/10 px-3 py-2 text-[11px] leading-relaxed text-pink">
+        <p role="alert" className="mt-2 border-2 border-cyan bg-cyan/10 px-3 py-2 text-[11px] leading-relaxed text-cyan">
           {error}
-          <span className="mt-1 block text-pink/85">未配置 Vercel Blob 时，请直接把图片外链粘贴到上面的输入框。</span>
+          <span className="mt-1 block text-cyan/85">未配置 Vercel Blob 时，请直接把图片外链粘贴到上面的输入框。</span>
         </p>
       )}
     </div>

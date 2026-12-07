@@ -17,19 +17,19 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
 
   return (
     <div className="space-y-6">
-      <header>
-        <p className="font-jp text-[11px] tracking-[0.4em] text-violet/60">タグ管理</p>
-        <h1 className="mt-1 font-jp text-2xl font-bold text-fg">标签管理</h1>
+      <header className="border-b-[3px] border-line pb-4">
+        <p className="eyebrow text-cyan">タグ管理 / TAGS</p>
+        <h1 className="mt-1 font-manga text-2xl text-fg">标签管理</h1>
         <p className="mt-1 text-xs text-muted">共 {tags.length} 个标签</p>
       </header>
 
       {sp.error && (
-        <div className="rounded-xl border border-pink/40 bg-pink/10 px-4 py-3 text-sm text-pink">
+        <div className="border-2 border-cyan bg-cyan/10 px-4 py-3 text-sm text-cyan">
           {sp.error}
         </div>
       )}
       {sp.ok && (
-        <div className="rounded-xl border border-cyan/40 bg-cyan/10 px-4 py-3 text-sm text-cyan">
+        <div className="border-2 border-line bg-panel px-4 py-3 text-sm text-fg">
           操作成功。
         </div>
       )}
@@ -73,7 +73,7 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
                 <li key={tag.id} className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-fg">
-                      <span className="text-violet/50">#</span>
+                      <span className="text-cyan/60">#</span>
                       {tag.name}
                     </p>
                     <p className="mt-0.5 text-[11px] text-muted">
@@ -82,7 +82,7 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
                   </div>
 
                   <details className="w-full sm:w-auto">
-                    <summary className="cursor-pointer list-none rounded-lg border border-line/30 px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-cyan/40 hover:text-cyan">
+                    <summary className="cursor-pointer list-none border-2 border-line/40 bg-panel px-2.5 py-1 text-[11px] text-fg transition-colors hover:border-line hover:bg-fg hover:text-bg">
                       编辑
                     </summary>
                     <form action={updateTagAction} className="mt-3 flex flex-wrap items-end gap-2">
@@ -113,7 +113,7 @@ export default async function AdminTagsPage({ searchParams }: { searchParams: Se
                   >
                     <button
                       type="submit"
-                      className="rounded-lg border border-pink/30 px-2.5 py-1 text-[11px] text-pink/80 transition-colors hover:bg-pink/10"
+                      className="border-2 border-cyan/60 bg-panel px-2.5 py-1 text-[11px] text-cyan transition-colors hover:bg-cyan hover:text-bg-soft"
                     >
                       删除
                     </button>

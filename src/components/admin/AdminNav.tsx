@@ -17,7 +17,7 @@ export function AdminNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="space-y-1">
+    <nav className="space-y-1.5">
       {ITEMS.map((item) => {
         const active = item.exact
           ? pathname === item.href
@@ -27,22 +27,27 @@ export function AdminNav() {
             key={item.href}
             href={item.href}
             className={cn(
-              "group flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition-colors",
+              "group flex items-center justify-between border-2 px-3 py-2.5 text-sm transition-all",
               active
-                ? "bg-gradient-to-r from-cyan/15 to-transparent text-cyan"
-                : "text-muted hover:bg-panel/50 hover:text-fg",
+                ? "border-line bg-fg text-bg shadow-[3px_3px_0_0_rgb(var(--c-cyan))]"
+                : "border-transparent text-muted hover:border-line/30 hover:bg-bg-soft hover:text-fg",
             )}
           >
-            <span className="flex items-center gap-3">
+            <span className="flex items-center gap-2.5">
               <span
                 className={cn(
-                  "h-1.5 w-1.5 rounded-full transition-all",
-                  active ? "bg-cyan shadow-[0_0_8px_2px_rgba(56,232,255,0.6)]" : "bg-line/60",
+                  "h-2 w-2 transition-all",
+                  active ? "bg-cyan" : "bg-line/40 group-hover:bg-cyan",
                 )}
               />
-              {item.label}
+              <span className="font-manga text-[13px]">{item.label}</span>
             </span>
-            <span className="text-[9px] tracking-widest text-muted/40 group-hover:text-cyan/50">
+            <span
+              className={cn(
+                "font-display text-[9px] tracking-widest",
+                active ? "text-bg/60" : "text-muted/50 group-hover:text-cyan",
+              )}
+            >
               {item.jp}
             </span>
           </Link>

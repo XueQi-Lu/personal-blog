@@ -42,7 +42,7 @@ export function LoginForm() {
       {state?.error && (
         <p
           role="alert"
-          className="rounded-lg border border-pink/40 bg-pink/10 px-3 py-2 text-xs text-pink"
+          className="border-2 border-cyan bg-cyan/10 px-3 py-2 text-xs text-cyan"
         >
           {state.error}
         </p>

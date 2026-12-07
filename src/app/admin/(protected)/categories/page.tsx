@@ -21,19 +21,19 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
 
   return (
     <div className="space-y-6">
-      <header>
-        <p className="font-jp text-[11px] tracking-[0.4em] text-cyan/60">カテゴリ管理</p>
-        <h1 className="mt-1 font-jp text-2xl font-bold text-fg">分类管理</h1>
+      <header className="border-b-[3px] border-line pb-4">
+        <p className="eyebrow text-cyan">カテゴリ管理 / CATEGORIES</p>
+        <h1 className="mt-1 font-manga text-2xl text-fg">分类管理</h1>
         <p className="mt-1 text-xs text-muted">共 {categories.length} 个分类</p>
       </header>
 
       {sp.error && (
-        <div className="rounded-xl border border-pink/40 bg-pink/10 px-4 py-3 text-sm text-pink">
+        <div className="border-2 border-cyan bg-cyan/10 px-4 py-3 text-sm text-cyan">
           {sp.error}
         </div>
       )}
       {sp.ok && (
-        <div className="rounded-xl border border-cyan/40 bg-cyan/10 px-4 py-3 text-sm text-cyan">
+        <div className="border-2 border-line bg-panel px-4 py-3 text-sm text-fg">
           操作成功。
         </div>
       )}
@@ -79,12 +79,12 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
                           /{cat.slug} · {cat._count.posts} 篇文章
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-lg border border-line/30 px-2.5 py-1 text-[11px] text-muted transition-colors group-open:border-cyan/40 group-open:text-cyan">
+                      <span className="shrink-0 border-2 border-line/40 bg-panel px-2.5 py-1 text-[11px] text-fg transition-colors group-open:border-line group-open:bg-fg group-open:text-bg">
                         编辑 / 删除
                       </span>
                     </summary>
 
-                    <div className="mt-4 grid gap-4 rounded-xl border border-line/20 bg-bg/40 p-4 md:grid-cols-[1fr_1fr_auto]">
+                    <div className="mt-4 grid gap-4 border-2 border-line/30 bg-bg-soft p-4 md:grid-cols-[1fr_1fr_auto]">
                       <form action={updateCategoryAction} className="contents">
                         <input type="hidden" name="id" value={cat.id} />
                         <div>
