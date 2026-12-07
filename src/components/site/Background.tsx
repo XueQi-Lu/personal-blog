@@ -1,9 +1,31 @@
+import {
+  CatSilhouette,
+  CompassRose,
+  Heart,
+  Paperclip,
+  Sparkle,
+  Star,
+} from "@/components/site/Doodles";
+
 export function Background({ edgeText = true }: { edgeText?: boolean }) {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* graph paper */}
       <div className="paper-grid-fine absolute inset-0 opacity-70" />
       <div className="paper-grid absolute inset-0 opacity-60" />
+
+      {/* warm paper washes — 让"纸面"不是一片素色 */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: [
+            "radial-gradient(38rem 30rem at 12% 6%, rgb(var(--c-gold) / 0.18), transparent 62%)",
+            "radial-gradient(44rem 34rem at 88% 16%, rgb(var(--c-accent) / 0.07), transparent 60%)",
+            "radial-gradient(36rem 30rem at 8% 84%, rgb(var(--c-azure) / 0.11), transparent 62%)",
+            "radial-gradient(30rem 26rem at 80% 90%, rgb(var(--c-gold) / 0.10), transparent 58%)",
+          ].join(", "),
+        }}
+      />
 
       {/* pale blue technical line work */}
       <svg
@@ -64,6 +86,41 @@ export function Background({ edgeText = true }: { edgeText?: boolean }) {
       <div className="absolute bottom-24 right-7 hidden h-10 w-px bg-azure/40 lg:block" />
       <div className="absolute bottom-24 right-7 hidden h-px w-10 bg-azure/40 lg:block" />
 
+      {/* notebook margin line + punch holes */}
+      <div className="absolute bottom-0 left-14 top-0 hidden w-px bg-accent/20 sm:block" />
+      {[18, 48, 78].map((t) => (
+        <span
+          key={t}
+          className="absolute left-5 hidden h-3.5 w-3.5 rounded-full border border-line/20 bg-bg shadow-[inset_0_1.5px_3px_rgb(var(--c-shadow)/0.22)] lg:block"
+          style={{ top: `${t}%` }}
+        />
+      ))}
+
+      {/* coffee ring stain */}
+      <svg
+        className="absolute bottom-[5%] left-[2.5%] hidden h-44 w-44 text-accent/[0.13] lg:block"
+        viewBox="0 0 160 160"
+        fill="none"
+        stroke="currentColor"
+      >
+        <ellipse cx="80" cy="80" rx="58" ry="54" strokeWidth="7" strokeOpacity="0.5" transform="rotate(-6 80 80)" />
+        <ellipse cx="80" cy="80" rx="48" ry="45" strokeWidth="2" strokeOpacity="0.7" transform="rotate(-6 80 80)" />
+        <path d="M96 30c14 6 24 16 28 30" strokeWidth="5" strokeOpacity="0.35" strokeLinecap="round" />
+      </svg>
+
+      {/* washi tape scraps pinned to the desk */}
+      <span className="tape absolute left-[6%] top-[112px] hidden h-5 w-[104px] rotate-[-5deg] opacity-40 md:block" />
+      <span className="tape-blue absolute right-[9%] top-[44%] hidden h-5 w-[96px] rotate-[8deg] opacity-30 lg:block" />
+      <span className="tape-cream absolute bottom-[10%] left-[7%] hidden h-5 w-[84px] rotate-[12deg] opacity-40 lg:block" />
+
+      {/* doodles in the margins */}
+      <CompassRose className="absolute right-7 top-[192px] hidden h-10 w-10 rotate-[-9deg] text-azure/[0.16] xl:block" />
+      <Paperclip className="absolute left-7 top-[170px] hidden h-7 w-7 rotate-[14deg] text-azure/[0.22] xl:block" />
+      <Star className="absolute left-6 top-1/2 hidden h-4 w-4 text-accent/[0.18] xl:block" />
+      <Sparkle className="absolute left-8 bottom-[16%] hidden h-5 w-5 text-azure/[0.18] lg:block" />
+      <Heart className="absolute left-[31%] bottom-3 hidden h-4 w-4 rotate-[-8deg] text-accent/[0.12] lg:block" />
+      <CatSilhouette className="absolute bottom-5 right-7 hidden h-8 w-8 rotate-[7deg] text-line/[0.12] lg:block" />
+
       {edgeText && (
         <>
           <span className="absolute left-4 top-1/2 hidden -translate-y-1/2 -rotate-90 font-hand text-[15px] tracking-wide text-azure/70 lg:block">
@@ -77,6 +134,15 @@ export function Background({ edgeText = true }: { edgeText?: boolean }) {
           </span>
         </>
       )}
+
+      {/* vignette — 边缘略暗，纸面有纵深 */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(120% 92% at 50% 40%, transparent 58%, rgb(var(--c-shadow) / 0.055) 100%)",
+        }}
+      />
 
       <div className="grain absolute inset-0" />
     </div>

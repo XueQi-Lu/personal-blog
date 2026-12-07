@@ -27,11 +27,18 @@ const PAGE_SIZE = 10;
 export default async function AdminPostsPage({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const q = sp.q?.trim() || "";
-  const status = sp.status === "DRAFT" || sp.status === "PUBLISHED" ? sp.status : "ALL";
+  const status =
+    sp.status === "DRAFT" || sp.status === "PUBLISHED" || sp.status === "SCHEDULED"
+      ? sp.status
+      : "ALL";
   const requestedPage = parsePage(sp.page);
 
   const where: Prisma.PostWhereInput = {
-    ...(status !== "ALL" ? { status: status as PostStatus } : {}),
+    ...(status === "SCHEDULED"
+      ? { status: PostStatus.PUBLISHED, publishedAt: { gt: new Date() } }
+      : status !== "ALL"
+        ? { status: status as PostStatus }
+        : {}),
     ...(q
       ? {
           OR: [
@@ -106,6 +113,7 @@ export default async function AdminPostsPage({ searchParams }: { searchParams: S
           {[
             ["ALL", "全部"],
             ["PUBLISHED", "已发布"],
+            ["SCHEDULED", "定时"],
             ["DRAFT", "草稿"],
           ].map(([value, label]) => {
             const params = new URLSearchParams();

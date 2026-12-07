@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useMemo, useRef, useState } from "react";
+import { useActionState, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -47,6 +47,7 @@ export function PostEditor({
   const [tab, setTab] = useState<"write" | "preview">("write");
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const readingTime = useMemo(() => estimateReadingTime(content), [content]);
 
   function onTitleChange(value: string) {
@@ -69,6 +70,22 @@ export function PostEditor({
     });
   }
 
+  /** Ctrl/⌘ + S 保存，B 加粗，I 斜体 — 只拦截编辑器相关的组合键。 */
+  function onKeyDown(e: KeyboardEvent<HTMLFormElement>) {
+    if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+    const key = e.key.toLowerCase();
+    if (key === "s") {
+      e.preventDefault();
+      formRef.current?.requestSubmit();
+    } else if (key === "b" && document.activeElement === textareaRef.current) {
+      e.preventDefault();
+      insert("**", "**", "加粗文字");
+    } else if (key === "i" && document.activeElement === textareaRef.current) {
+      e.preventDefault();
+      insert("*", "*", "斜体");
+    }
+  }
+
   const tools = [
     { label: "H2", run: () => insert("\n## ", "\n", "小标题") },
     { label: "B", run: () => insert("**", "**", "加粗文字") },
@@ -77,11 +94,12 @@ export function PostEditor({
     { label: "{}", run: () => insert("\n```ts\n", "\n```\n", "console.log('hello')") },
     { label: ">", run: () => insert("\n> ", "\n", "引用") },
     { label: "[]", run: () => insert("[", "](https://)", "链接文字") },
+    { label: "img", run: () => insert("![", "](https://)", "图片描述") },
     { label: "——", run: () => insert("\n\n---\n\n") },
   ];
 
   return (
-    <form action={formAction} className="pb-24">
+    <form ref={formRef} action={formAction} onKeyDown={onKeyDown} className="pb-24">
       {post?.id && <input type="hidden" name="id" value={post.id} />}
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -236,9 +254,14 @@ export function PostEditor({
               </>
             )}
 
-            <div className="flex items-center justify-between border-t border-dashed border-line/20 px-4 py-2 text-[12px] text-muted">
-              <span>{content.length} 字符</span>
-              <span className="hand text-[16px]">约 {readingTime} 分钟读完</span>
+            <div className="flex items-center justify-between gap-3 border-t border-dashed border-line/20 px-4 py-2 text-[12px] text-muted">
+              <span className="hidden font-mono text-[11px] text-muted/70 sm:inline">
+                Ctrl/⌘ S 保存 · B 加粗 · I 斜体
+              </span>
+              <span className="flex items-center gap-4">
+                <span>{content.length} 字符</span>
+                <span className="hand text-[16px]">约 {readingTime} 分钟读完</span>
+              </span>
             </div>
           </div>
         </div>

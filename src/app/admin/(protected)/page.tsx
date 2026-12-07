@@ -27,7 +27,8 @@ function bars(value: number) {
 }
 
 export default async function AdminDashboardPage() {
-  const [stats, recent, site] = await Promise.all([
+  const now = new Date();
+  const [stats, recent, site, scheduledCount] = await Promise.all([
     getStats(),
     prisma.post.findMany({
       orderBy: { updatedAt: "desc" },
@@ -35,6 +36,9 @@ export default async function AdminDashboardPage() {
       include: { category: true, tags: { include: { tag: true } } },
     }),
     prisma.siteSetting.findUnique({ where: { id: "site" } }),
+    prisma.post.count({
+      where: { status: PostStatus.PUBLISHED, publishedAt: { gt: now } },
+    }),
   ]);
 
   const cards: {
@@ -59,7 +63,7 @@ export default async function AdminDashboardPage() {
       value: stats.posts,
       Icon: Sparkle,
       tone: "azure",
-      extra: "",
+      extra: scheduledCount > 0 ? `${scheduledCount} 篇定时` : "",
     },
     {
       label: "草稿",
@@ -75,11 +79,9 @@ export default async function AdminDashboardPage() {
       value: stats.categories,
       Icon: BookmarkDoodle,
       tone: "accent",
-      extra: String(stats.tags),
+      extra: `${stats.tags} 个标签`,
     },
   ];
-
-  const now = new Date();
 
   const today = new Intl.DateTimeFormat("zh-CN", {
     dateStyle: "full",
@@ -140,7 +142,7 @@ export default async function AdminDashboardPage() {
                   {String(card.value).padStart(2, "0")}
                 </span>
                 {card.extra && (
-                  <span className="hand text-[16px] text-muted">/ {card.extra} 个标签</span>
+                  <span className="hand text-[16px] text-muted">/ {card.extra}</span>
                 )}
               </p>
 
@@ -251,6 +253,7 @@ export default async function AdminDashboardPage() {
             <div className="mt-4 space-y-2.5">
               {[
                 ["文章管理", "创建、编辑、发布或删除", "/admin/posts"],
+                ["定时队列", "查看排期中的文章", "/admin/posts?status=SCHEDULED"],
                 ["分类管理", "整理文章的主题", "/admin/categories"],
                 ["标签管理", "给笔记贴好贴纸", "/admin/tags"],
                 ["站点设置", "站名、简介与链接", "/admin/settings"],
@@ -281,9 +284,18 @@ export default async function AdminDashboardPage() {
             />
             <p className="font-brush text-[1.05rem] text-fg">今日小结</p>
             <p className="mt-2 text-[13px] leading-[1.9] text-fg/75">
-              已发布 {stats.posts} 篇，草稿 {stats.drafts} 篇。
+              已发布 {stats.posts} 篇、草稿 {stats.drafts} 篇
+              {scheduledCount > 0 ? `，定时队列里排着 ${scheduledCount} 篇` : ""}。
               慢慢写，别急着一次说完。
             </p>
+            {scheduledCount > 0 && (
+              <Link
+                href="/admin/posts?status=SCHEDULED"
+                className="hand mt-2 inline-block text-[15px] text-accent transition-colors hover:text-fg"
+              >
+                看看定时队列 →
+              </Link>
+            )}
           </div>
         </aside>
       </div>
