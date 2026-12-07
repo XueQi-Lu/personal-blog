@@ -3,8 +3,37 @@ import { NextResponse } from "next/server";
 
 import { getSession } from "@/lib/auth";
 
-const MAX_BYTES = 8 * 1024 * 1024; // 8MB
-const ALLOWED = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/svg+xml"]);
+const MAX_BYTES = 4 * 1024 * 1024; // 4MB
+const MAX_MULTIPART_BYTES = MAX_BYTES + 512 * 1024; // file + multipart overhead
+
+const EXTENSION: Record<string, string> = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/gif": "gif",
+  "image/webp": "webp",
+};
+
+/** Detect the real image type from magic bytes; never trust the client MIME. */
+function detectImageType(buffer: Buffer): string | null {
+  if (buffer.length >= 8 && buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+    return "image/png";
+  }
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+    return "image/jpeg";
+  }
+  const ascii = buffer.subarray(0, 6).toString("ascii");
+  if (ascii === "GIF87a" || ascii === "GIF89a") {
+    return "image/gif";
+  }
+  if (
+    buffer.length >= 12 &&
+    buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
+    buffer.subarray(8, 12).toString("ascii") === "WEBP"
+  ) {
+    return "image/webp";
+  }
+  return null;
+}
 
 export const runtime = "nodejs";
 
@@ -24,6 +53,11 @@ export async function POST(request: Request) {
     );
   }
 
+  const contentLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLength) && contentLength > MAX_MULTIPART_BYTES) {
+    return NextResponse.json({ error: "文件过大，请上传 4MB 以内的图片。" }, { status: 413 });
+  }
+
   let formData: FormData;
   try {
     formData = await request.formData();
@@ -35,22 +69,32 @@ export async function POST(request: Request) {
   if (!(file instanceof File)) {
     return NextResponse.json({ error: "没有找到要上传的文件。" }, { status: 400 });
   }
-  if (!ALLOWED.has(file.type)) {
+  if (file.size === 0) {
+    return NextResponse.json({ error: "文件为空，请重新选择图片。" }, { status: 400 });
+  }
+  if (file.size > MAX_BYTES) {
+    return NextResponse.json({ error: "文件过大，请上传 4MB 以内的图片。" }, { status: 413 });
+  }
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const contentType = detectImageType(buffer);
+  if (!contentType) {
     return NextResponse.json(
-      { error: `不支持的文件类型：${file.type || "未知"}。请上传 PNG / JPG / WebP / GIF / SVG。` },
+      { error: "仅支持 PNG / JPG / WebP / GIF 图片，且文件内容必须与格式一致。" },
       { status: 415 },
     );
   }
-  if (file.size > MAX_BYTES) {
-    return NextResponse.json({ error: "文件过大，请上传 8MB 以内的图片。" }, { status: 413 });
-  }
 
   try {
-    const safeName = file.name.replace(/[^\w.\-]/g, "_").slice(-60) || "cover";
-    const blob = await put(`covers/${Date.now()}-${safeName}`, file, {
+    const baseName =
+      file.name
+        .replace(/\.[^.]+$/, "")
+        .replace(/[^\w.\-]/g, "_")
+        .slice(-50) || "cover";
+    const blob = await put(`covers/${Date.now()}-${baseName}.${EXTENSION[contentType]}`, buffer, {
       access: "public",
       addRandomSuffix: true,
-      contentType: file.type,
+      contentType,
     });
     return NextResponse.json({ url: blob.url });
   } catch (error) {
