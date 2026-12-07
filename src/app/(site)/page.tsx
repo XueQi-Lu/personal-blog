@@ -125,6 +125,28 @@ export default async function HomePage() {
               </span>
               <span className="hand text-[17px] text-muted">{today}</span>
             </div>
+
+            {/* 二次元贴纸：原创水彩小人 + 漫画网点 */}
+            <div className="pointer-events-none absolute right-0 top-1 hidden w-[118px] rotate-[4deg] lg:block">
+              <span
+                aria-hidden
+                className="screentone absolute -right-4 top-3 h-[86px] w-[86px] rounded-full opacity-70"
+              />
+              <span className="sticker relative block w-full">
+                <span className="relative block aspect-[336/500] w-full">
+                  <SmartImage
+                    src="/doodles/chibi-wave.webp"
+                    alt=""
+                    sizes="118px"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+              </span>
+              <span
+                aria-hidden
+                className="tape absolute -left-6 top-6 h-4 w-[44px] rotate-[-16deg] opacity-70"
+              />
+            </div>
           </div>
 
           {/* 右：主图拼贴 */}

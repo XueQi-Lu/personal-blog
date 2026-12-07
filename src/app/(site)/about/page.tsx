@@ -154,6 +154,19 @@ export default async function AboutPage() {
               aria-hidden
               className="tape tape-blue absolute -right-3 -top-2.5 h-5 w-[66px] rotate-[11deg] opacity-85"
             />
+            <div className="pointer-events-none absolute -top-9 right-7 hidden w-[96px] rotate-[5deg] sm:block">
+              <span aria-hidden className="screentone absolute -left-4 top-8 h-14 w-14 rounded-full opacity-60" />
+              <span className="sticker relative block w-full">
+                <span className="relative block aspect-[384/500] w-full">
+                  <SmartImage
+                    src="/doodles/chibi-neko.webp"
+                    alt=""
+                    sizes="96px"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+              </span>
+            </div>
             <h2 className="relative inline-block font-brush text-[1.6rem] leading-tight text-fg">
               关于这个博客
               <BrushUnderline className="absolute -bottom-2 left-0 h-2.5 w-full text-accent/55" />

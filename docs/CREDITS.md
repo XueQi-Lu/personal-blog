@@ -24,11 +24,14 @@ CSS 与内联 SVG 绘制，不含第三方图片。仓库里唯一的位图素�
 
 以下均为本项目生成 / 绘制的原创图，不涉及第三方版权素材：
 
+- `public/doodles/chibi-wave.webp`、`public/doodles/chibi-neko.webp`：
+  AI 生成的原创 Q 版水彩小人（挥手 / 猫耳读书），无真实画师作品，无既存动漫 IP 角色
 - `public/covers/anime.webp`：二次元篇封面（水笔插画风格，配合该篇主题）
 - `public/hero.webp`：首页主图
 - `public/avatar.webp`：头像
 - `public/og-default.jpg`：社交分享默认图
 - `public/favicon.svg`、`src/components/site/Doodles.tsx`：矢量图标与涂鸦
+  （含新增的樱花 `Sakura`，全部手写 SVG）
 
 ## 字体
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Background } from "@/components/site/Background";
 import { StickerBadge } from "@/components/site/StickerBadge";
+import { SmartImage } from "@/components/site/SmartImage";
 import { ArrowSquiggle, Sparkle, Star } from "@/components/site/Doodles";
 import { getSite } from "@/lib/site";
 
@@ -30,6 +31,20 @@ export default async function NotFound() {
           </p>
 
           <h1 className="mt-3 font-brush text-[4.4rem] leading-none text-fg sm:text-[6rem]">404</h1>
+
+          <div className="pointer-events-none absolute -bottom-7 -right-6 hidden w-[104px] rotate-[6deg] sm:block">
+            <span aria-hidden className="screentone absolute -left-5 top-6 h-16 w-16 rounded-full opacity-60" />
+            <span className="sticker relative block w-full">
+              <span className="relative block aspect-[336/500] w-full">
+                <SmartImage
+                  src="/doodles/chibi-wave.webp"
+                  alt=""
+                  sizes="104px"
+                  className="h-full w-full object-contain"
+                />
+              </span>
+            </span>
+          </div>
 
           <p className="mt-4 font-brush text-[1.35rem] text-fg">页面找不到啦</p>
           <p className="mx-auto mt-3 max-w-sm text-[13.5px] leading-[1.95] text-muted">

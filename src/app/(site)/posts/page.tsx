@@ -2,8 +2,8 @@ import Link from "next/link";
 
 import { Pagination } from "@/components/site/Pagination";
 import { PostCard } from "@/components/site/PostCard";
+import { SmartImage } from "@/components/site/SmartImage";
 import {
-  CatSilhouette,
   SearchDoodle,
   Sparkle,
   SpeechBubble,
@@ -155,8 +155,17 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
             className="tape tape-blue absolute -right-3 -bottom-2.5 h-5 w-[72px] rotate-[-8deg]"
           />
           <div className="relative mx-auto inline-block">
-            <CatSilhouette className="mx-auto h-14 w-14 text-line/45" />
-            <SpeechBubble className="absolute -right-9 -top-3 h-8 w-10 rotate-[8deg] text-accent/45" />
+            <span className="sticker relative mx-auto block w-[92px] rotate-[2deg]">
+              <span className="relative block aspect-[336/500] w-full">
+                <SmartImage
+                  src="/doodles/chibi-wave.webp"
+                  alt=""
+                  sizes="92px"
+                  className="h-full w-full object-contain"
+                />
+              </span>
+            </span>
+            <SpeechBubble className="absolute -right-10 top-2 h-8 w-10 rotate-[8deg] text-accent/45" />
           </div>
           <p className="mt-4 hand text-[22px] text-accent">这一页是空白的</p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-[1.9] text-muted">
