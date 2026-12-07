@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
     const current = document.documentElement.dataset.theme;
@@ -30,7 +30,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={theme === "dark" ? "切换到亮色主题" : "切换到暗色主题"}
       title={theme === "dark" ? "亮色" : "暗色"}
       className={cn(
-        "group inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line/30 bg-panel/40 text-muted transition-colors hover:border-cyan/50 hover:text-cyan",
+        "group inline-flex h-9 w-9 items-center justify-center border-2 border-line bg-panel text-fg shadow-comic-sm transition-colors hover:bg-cyan/10 hover:text-cyan",
         className,
       )}
     >

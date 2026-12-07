@@ -8,18 +8,17 @@ import type { SiteInfo } from "@/lib/site";
 export function Header({ site }: { site: SiteInfo }) {
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line/20 bg-bg/70 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b-[3px] border-line bg-bg">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/" className="group flex items-center gap-3">
-            <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan/80 via-violet/70 to-pink/80 font-jp text-lg font-bold text-[#04070f] shadow-[0_0_18px_-2px_rgba(56,232,255,0.6)]">
+            <span className="relative grid h-10 w-10 place-items-center border-[3px] border-line bg-fg font-manga text-xl text-bg shadow-[3px_3px_0_0_rgb(var(--c-cyan))] transition-transform group-hover:-translate-y-0.5">
               雪
-              <span className="absolute -inset-1 -z-10 rounded-xl bg-cyan/20 blur-md transition-opacity group-hover:opacity-100" />
             </span>
             <span className="leading-tight">
-              <span className="block font-jp text-[15px] font-bold tracking-wide text-fg">
+              <span className="block font-manga text-[16px] leading-none text-fg">
                 {site.siteName}
               </span>
-              <span className="block text-[11px] tracking-[0.28em] text-muted">
+              <span className="mt-1 block font-display text-[9px] tracking-[0.22em] text-muted">
                 {site.siteNameEn}
               </span>
             </span>
@@ -31,7 +30,7 @@ export function Header({ site }: { site: SiteInfo }) {
             <ThemeToggle />
             <Link
               href="/admin"
-              className="hidden rounded-xl border border-line/30 px-3 py-2 text-xs text-muted transition-colors hover:border-cyan/50 hover:text-cyan sm:inline-flex"
+              className="hidden border-2 border-line bg-panel px-3 py-2 font-display text-[10px] tracking-[0.14em] text-fg shadow-comic-sm transition-colors hover:bg-fg hover:text-bg sm:inline-flex"
             >
               ADMIN
             </Link>

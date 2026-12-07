@@ -1,18 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron } from "next/font/google";
 
 import "highlight.js/styles/atom-one-dark.css";
 import "./globals.css";
 
 import { assertServerEnv, ConfigError } from "@/lib/env";
 import { getMetadataBase } from "@/lib/site-url";
-
-const orbitron = Orbitron({
-  subsets: ["latin"],
-  weight: ["500", "700", "900"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
@@ -41,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060912",
+  themeColor: "#f5efe2",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,12 +49,12 @@ const themeScript = `
 
 function ConfigScreen({ message }: { message: string }) {
   return (
-    <html lang="zh-CN" data-theme="dark" className={orbitron.variable}>
+    <html lang="zh-CN" data-theme="light">
       <body className="min-h-screen antialiased">
         <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
-          <p className="font-display text-[11px] tracking-[0.4em] text-pink">CONFIG / ERROR</p>
-          <h1 className="mt-3 font-jp text-3xl font-bold text-fg">服务端配置错误</h1>
-          <pre className="mt-6 whitespace-pre-wrap rounded-2xl border border-pink/30 bg-panel/60 p-5 text-xs leading-relaxed text-fg/85">
+          <p className="eyebrow text-cyan">CONFIG / ERROR</p>
+          <h1 className="manga-title mt-3 text-3xl text-fg">服务端配置错误</h1>
+          <pre className="mt-6 whitespace-pre-wrap border-[3px] border-line bg-panel p-5 text-xs leading-relaxed text-fg/85 shadow-comic">
             {message}
           </pre>
           <p className="mt-5 text-xs text-muted">
@@ -86,13 +78,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <html lang="zh-CN" data-theme="dark" suppressHydrationWarning className={orbitron.variable}>
+    <html lang="zh-CN" data-theme="light" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=ZCOOL+KuaiLe&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

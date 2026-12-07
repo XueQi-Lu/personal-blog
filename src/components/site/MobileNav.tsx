@@ -9,9 +9,7 @@ const ITEMS = [
   {
     href: "/",
     label: "首页",
-    icon: (
-      <path d="M3 10.5 12 3l9 7.5V21H3z" />
-    ),
+    icon: <path d="M3 10.5 12 3l9 7.5V21H3z" />,
   },
   {
     href: "/posts",
@@ -39,7 +37,7 @@ export function MobileNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line/25 bg-bg-soft/80 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-line bg-bg-soft pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className="mx-auto flex max-w-md items-stretch justify-between px-2">
         {ITEMS.map((item) => {
           const active =
@@ -49,16 +47,19 @@ export function MobileNav() {
               <Link
                 href={item.href}
                 className={cn(
-                  "flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-lg py-2 text-[11px] transition-colors",
-                  active ? "text-cyan" : "text-muted",
+                  "relative flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 font-display text-[10px] tracking-wide transition-colors",
+                  active ? "bg-fg text-bg" : "text-muted hover:bg-panel hover:text-fg",
                 )}
               >
+                {active && (
+                  <span className="absolute inset-x-3 top-0 h-1 bg-cyan" aria-hidden />
+                )}
                 <svg
                   viewBox="0 0 24 24"
-                  className={cn("h-5 w-5", active && "drop-shadow-[0_0_6px_rgba(56,232,255,0.7)]")}
+                  className="h-5 w-5"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.6"
+                  strokeWidth={active ? "2.1" : "1.7"}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >

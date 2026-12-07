@@ -26,16 +26,16 @@ export function SiteNav({ className }: { className?: string }) {
             key={link.href}
             href={link.href}
             className={cn(
-              "group relative rounded-lg px-3.5 py-2 text-sm transition-colors",
-              active ? "text-fg" : "text-muted hover:text-fg",
+              "relative border-2 px-3 py-1.5 font-display text-[12px] tracking-[0.04em] transition-all",
+              active
+                ? "-translate-y-0.5 border-line bg-fg text-bg shadow-[2px_2px_0_0_rgb(var(--c-cyan))]"
+                : "border-transparent text-muted hover:border-line hover:bg-panel hover:text-fg",
             )}
           >
-            <span className="relative z-10">{link.label}</span>
-            <span className="absolute inset-x-3 -bottom-px h-px bg-gradient-to-r from-cyan via-violet to-pink opacity-0 transition-opacity group-hover:opacity-70" />
+            {link.label}
             {active && (
-              <span className="absolute inset-0 -z-0 rounded-lg bg-gradient-to-r from-cyan/10 to-pink/10" />
+              <span className="absolute -right-1 -top-1 h-2 w-2 bg-cyan" aria-hidden />
             )}
-            <span className="pointer-events-none absolute right-1.5 top-1.5 h-1 w-1 rounded-full bg-cyan opacity-0 shadow-[0_0_6px_2px_rgba(56,232,255,0.6)] transition-opacity group-hover:opacity-100" />
             <span className="sr-only">{link.jp}</span>
           </Link>
         );

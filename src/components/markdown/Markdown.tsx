@@ -25,7 +25,7 @@ export function Markdown({ content, className }: { content: string; className?: 
               src={typeof src === "string" ? src : undefined}
               alt={alt ?? ""}
               loading="lazy"
-              className="mx-auto rounded-xl border border-line/25"
+              className="mx-auto"
             />
           ),
         }}

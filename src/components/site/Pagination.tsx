@@ -28,10 +28,10 @@ export function Pagination({
         href={makeHref(Math.max(1, page - 1))}
         aria-disabled={page === 1}
         className={cn(
-          "rounded-lg border border-line/30 px-3 py-2 text-xs text-muted transition-colors",
+          "border-2 border-line bg-panel px-3 py-2 text-xs text-fg shadow-comic-sm transition-colors",
           page === 1
             ? "pointer-events-none opacity-40"
-            : "hover:border-cyan/50 hover:text-cyan",
+            : "hover:bg-fg hover:text-bg",
         )}
       >
         ← 上一页
@@ -47,10 +47,10 @@ export function Pagination({
             key={p}
             href={makeHref(p)}
             className={cn(
-              "min-w-9 rounded-lg border px-3 py-2 text-center text-xs transition-colors",
+              "min-w-9 border-2 px-3 py-2 text-center text-xs transition-colors",
               p === page
-                ? "border-cyan/50 bg-cyan/10 text-cyan"
-                : "border-line/30 text-muted hover:border-cyan/40 hover:text-cyan",
+                ? "border-line bg-fg text-bg shadow-comic-sm"
+                : "border-line/40 bg-panel text-muted hover:border-line hover:text-fg",
             )}
           >
             {p}
@@ -62,10 +62,10 @@ export function Pagination({
         href={makeHref(Math.min(totalPages, page + 1))}
         aria-disabled={page === totalPages}
         className={cn(
-          "rounded-lg border border-line/30 px-3 py-2 text-xs text-muted transition-colors",
+          "border-2 border-line bg-panel px-3 py-2 text-xs text-fg shadow-comic-sm transition-colors",
           page === totalPages
             ? "pointer-events-none opacity-40"
-            : "hover:border-cyan/50 hover:text-cyan",
+            : "hover:bg-fg hover:text-bg",
         )}
       >
         下一页 →

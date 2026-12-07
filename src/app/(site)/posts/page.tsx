@@ -44,12 +44,12 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
 
   return (
     <div>
-      <header className="relative mb-10 pt-6">
-        <p className="font-jp text-[11px] tracking-[0.42em] text-cyan/60">記事一覧</p>
+      <header className="relative mb-8 border-b-[3px] border-line pb-5 pt-6">
+        <p className="eyebrow text-cyan">記事一覧 / ARCHIVE</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-jp text-3xl font-bold text-fg sm:text-4xl">文章</h1>
-          <p className="text-xs tracking-wider text-muted">
-            共 <span className="font-display text-cyan">{String(total).padStart(2, "0")}</span> 篇
+          <h1 className="font-manga text-3xl text-fg sm:text-4xl">文章</h1>
+          <p className="border-2 border-line bg-panel px-2.5 py-1 font-display text-[10px] tracking-[0.16em] text-muted shadow-comic-sm">
+            共 <span className="text-cyan">{String(total).padStart(2, "0")}</span> 篇
           </p>
         </div>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
@@ -91,10 +91,10 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
           <Link
             href={q ? `/posts?q=${encodeURIComponent(q)}` : "/posts"}
             className={cn(
-              "rounded-full border px-3 py-1.5 text-xs transition-colors",
+              "border-2 px-3 py-1.5 text-xs transition-colors",
               !category
-                ? "border-cyan/50 bg-cyan/10 text-cyan"
-                : "border-line/30 text-muted hover:border-cyan/40 hover:text-cyan",
+                ? "border-line bg-fg text-bg shadow-comic-sm"
+                : "border-line/40 bg-panel text-muted hover:border-line hover:text-fg",
             )}
           >
             全部
@@ -111,14 +111,14 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
                 key={cat.id}
                 href={qs ? `/posts?${qs}` : "/posts"}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs transition-colors",
+                  "border-2 px-3 py-1.5 text-xs transition-colors",
                   active
-                    ? "border-cyan/50 bg-cyan/10 text-cyan"
-                    : "border-line/30 text-muted hover:border-cyan/40 hover:text-cyan",
+                    ? "border-line bg-fg text-bg shadow-comic-sm"
+                    : "border-line/40 bg-panel text-muted hover:border-line hover:text-fg",
                 )}
               >
                 {cat.name}
-                <span className="ml-1.5 text-[11px] opacity-60">{cat._count.posts}</span>
+                <span className="ml-1.5 font-display text-[10px] text-cyan">{cat._count.posts}</span>
               </Link>
             );
           })}
@@ -127,14 +127,14 @@ export default async function PostsPage({ searchParams }: { searchParams: Search
         {tag && (
           <p className="text-xs text-muted">
             正在筛选标签：
-            <span className="ml-1 text-violet">#{tag}</span>
+            <span className="ml-1 font-manga text-pink">#{tag}</span>
           </p>
         )}
       </div>
 
       {posts.length === 0 ? (
         <div className="panel py-20 text-center">
-          <p className="font-jp text-lg text-muted">該当する記事がありません</p>
+          <p className="font-manga text-lg text-muted">該当する記事がありません</p>
           <p className="mt-2 text-sm text-muted/85">试试换个关键词，或者清空筛选条件。</p>
           <Link href="/posts" className="btn-ghost mt-6">
             查看全部文章

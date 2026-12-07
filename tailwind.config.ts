@@ -28,11 +28,14 @@ const config: Config = {
         ],
         jp: ["var(--font-jp)", "var(--font-sans)", "sans-serif"],
         display: ["var(--font-display)", "var(--font-jp)", "sans-serif"],
+        manga: ["var(--font-manga)", "var(--font-jp)", "sans-serif"],
       },
       boxShadow: {
         glow: "0 0 24px rgba(53, 230, 255, 0.18)",
         "glow-pink": "0 0 28px rgba(255, 92, 200, 0.18)",
         panel: "0 18px 50px -24px rgba(0, 0, 0, 0.85)",
+        comic: "6px 6px 0 0 rgb(var(--c-shadow))",
+        "comic-sm": "3px 3px 0 0 rgb(var(--c-shadow))",
       },
       backgroundImage: {
         "grid-fine":

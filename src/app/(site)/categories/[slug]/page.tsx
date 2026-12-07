@@ -46,26 +46,28 @@ export default async function CategoryDetailPage({
 
   return (
     <div className="pt-6">
-      <header className="relative mb-10 overflow-hidden rounded-2xl border border-line/20 bg-panel/30 p-6 sm:p-8">
-        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-cyan/10 blur-3xl" />
-        <span className="pointer-events-none absolute bottom-2 right-5 font-jp text-4xl font-bold text-fg/[0.04] sm:text-6xl">
+      <header className="relative mb-10 overflow-hidden border-[3px] border-line bg-panel p-6 shadow-comic sm:p-8">
+        <div className="halftone-soft absolute inset-0 opacity-60" aria-hidden />
+        <span className="pointer-events-none absolute -bottom-4 right-4 font-manga text-5xl leading-none text-line/[0.07] sm:text-7xl">
           カテゴリ
         </span>
-        <Link href="/categories" className="text-[11px] tracking-wider text-muted hover:text-cyan">
-          ← 全部分类
-        </Link>
-        <h1 className="mt-3 font-jp text-3xl font-bold text-fg sm:text-4xl">{category.name}</h1>
-        {category.description && (
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{category.description}</p>
-        )}
-        <p className="mt-4 font-display text-[11px] tracking-[0.3em] text-cyan/60">
-          {String(total).padStart(2, "0")} ARTICLES IN THIS CATEGORY
-        </p>
+        <div className="relative">
+          <Link href="/categories" className="font-display text-[10px] tracking-[0.16em] text-muted hover:text-cyan">
+            ← 全部分类
+          </Link>
+          <h1 className="mt-3 font-manga text-3xl text-fg sm:text-4xl">{category.name}</h1>
+          {category.description && (
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{category.description}</p>
+          )}
+          <p className="mt-4 inline-block border-2 border-line bg-cyan px-2 py-0.5 font-display text-[10px] tracking-[0.16em] text-bg-soft shadow-comic-sm">
+            {String(total).padStart(2, "0")} ARTICLES
+          </p>
+        </div>
       </header>
 
       {posts.length === 0 ? (
         <div className="panel py-20 text-center">
-          <p className="font-jp text-lg text-muted">この分類にはまだ記事がありません</p>
+          <p className="font-manga text-lg text-muted">この分類にはまだ記事がありません</p>
           <Link href="/posts" className="btn-ghost mt-6">
             去看全部文章
           </Link>

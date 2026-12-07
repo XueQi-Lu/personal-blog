@@ -43,9 +43,9 @@ export default async function AboutPage() {
 
   return (
     <div className="pt-6">
-      <header className="mb-12">
-        <p className="font-jp text-[11px] tracking-[0.42em] text-cyan/60">アバウト</p>
-        <h1 className="mt-2 font-jp text-3xl font-bold text-fg sm:text-4xl">关于</h1>
+      <header className="mb-10 border-b-[3px] border-line pb-5">
+        <p className="eyebrow text-cyan">アバウト / PROFILE</p>
+        <h1 className="mt-2 font-manga text-3xl text-fg sm:text-4xl">关于</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
           {site.tagline}
         </p>
@@ -53,25 +53,24 @@ export default async function AboutPage() {
 
       <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         {/* Profile card */}
-        <aside className="space-y-4">
+        <aside className="space-y-5">
           <div className="gradient-frame">
-            <div className="bg-bg-soft/90 p-5">
-              <div className="relative aspect-square overflow-hidden rounded-xl border border-line/25">
+            <div className="bg-bg-soft p-5">
+              <div className="manga-image relative aspect-square overflow-hidden border-[3px] border-line">
                 <SmartImage
                   src={site.avatarUrl || "/avatar.webp"}
                   alt={`${site.siteName} avatar`}
                   sizes="(min-width: 1024px) 340px, 100vw"
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg/70 to-transparent" />
               </div>
-              <p className="mt-4 font-jp text-xl font-bold text-fg">{site.siteName}</p>
-              <p className="mt-1 font-display text-[11px] tracking-[0.3em] text-cyan/70">
+              <p className="mt-4 font-manga text-xl text-fg">{site.siteName}</p>
+              <p className="mt-1 font-display text-[10px] tracking-[0.24em] text-cyan">
                 {site.siteNameEn}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted">{site.description}</p>
 
-              <div className="mt-5 space-y-2 border-t border-line/20 pt-4 text-xs">
+              <div className="mt-5 space-y-2 border-t-2 border-line/20 pt-4 text-xs">
                 {site.githubUrl && (
                   <p className="flex justify-between gap-4">
                     <span className="text-muted">GitHub</span>
@@ -93,9 +92,9 @@ export default async function AboutPage() {
           </div>
 
           <div className="panel p-5">
-            <p className="text-[11px] tracking-[0.3em] text-muted">STATUS</p>
+            <p className="eyebrow text-fg">STATUS</p>
             <p className="mt-2 flex items-center gap-2 text-sm text-fg/85">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-cyan shadow-[0_0_10px_2px_rgba(56,232,255,0.6)]" />
+              <span className="h-2 w-2 animate-pulse bg-cyan" />
               正在写代码，偶尔写博客
             </p>
             <p className="mt-2 text-xs leading-relaxed text-muted">
@@ -107,7 +106,7 @@ export default async function AboutPage() {
         {/* Main */}
         <div className="space-y-10">
           <section className="panel p-6 sm:p-8">
-            <h2 className="font-jp text-lg font-bold text-fg">关于这个博客</h2>
+            <h2 className="font-manga text-lg text-fg">关于这个博客</h2>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted">
               <p>
                 这里是 {site.siteName}，一个不太正式的个人空间。我会把平时折腾的东西丢在这里：
@@ -117,15 +116,15 @@ export default async function AboutPage() {
                 技术上用 Next.js App Router + TypeScript + Prisma，数据库是 PostgreSQL，
                 部署在 Vercel 上。后台是自己写的一套轻量管理界面，够用就好。
               </p>
-              <p className="rounded-lg border-l-2 border-pink/50 bg-pink/5 px-4 py-3 font-jp text-[13px] text-fg/75">
+              <p className="border-[3px] border-line border-l-8 border-l-cyan bg-panel px-4 py-3 font-manga text-[13px] text-fg/85 shadow-comic-sm">
                 「把喜欢的事情，用认真一点的方式做下去。」
               </p>
             </div>
           </section>
 
           <section>
-            <p className="font-jp text-[11px] tracking-[0.4em] text-cyan/60">スキル</p>
-            <h2 className="mt-2 font-jp text-lg font-bold text-fg">常用工具</h2>
+            <p className="eyebrow text-cyan">スキル / TOOLS</p>
+            <h2 className="mt-2 font-manga text-lg text-fg">常用工具</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {SKILLS.map((skill) => (
                 <span key={skill} className="chip">
@@ -136,14 +135,14 @@ export default async function AboutPage() {
           </section>
 
           <section>
-            <p className="font-jp text-[11px] tracking-[0.4em] text-violet/60">ヒストリー</p>
-            <h2 className="mt-2 font-jp text-lg font-bold text-fg">一点履历</h2>
-            <ol className="mt-5 space-y-5 border-l border-line/25 pl-6">
+            <p className="eyebrow text-cyan">ヒストリー / TIMELINE</p>
+            <h2 className="mt-2 font-manga text-lg text-fg">一点履历</h2>
+            <ol className="mt-5 space-y-5 border-l-[3px] border-line pl-6">
               {TIMELINE.map((item) => (
                 <li key={item.year} className="relative">
-                  <span className="absolute -left-[27px] top-1.5 h-2 w-2 rounded-full bg-cyan shadow-[0_0_8px_2px_rgba(56,232,255,0.5)]" />
-                  <p className="font-display text-[11px] tracking-[0.2em] text-cyan/70">{item.year}</p>
-                  <p className="mt-1 font-jp text-sm font-bold text-fg">{item.title}</p>
+                  <span className="absolute -left-[30px] top-1.5 h-3 w-3 border-2 border-line bg-cyan" />
+                  <p className="font-display text-[10px] tracking-[0.18em] text-cyan">{item.year}</p>
+                  <p className="mt-1 font-manga text-sm text-fg">{item.title}</p>
                   <p className="mt-1 text-xs leading-relaxed text-muted">{item.text}</p>
                 </li>
               ))}
