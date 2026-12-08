@@ -112,6 +112,22 @@ export function CatSilhouette({ className, ...rest }: DoodleProps) {
   );
 }
 
+/** Five-petal sakura blossom, used as a small ACG-flavoured accent. */
+export function Sakura({ className, ...rest }: DoodleProps) {
+  return (
+    <Svg className={className} {...rest}>
+      {[0, 72, 144, 216, 288].map((deg) => (
+        <path
+          key={deg}
+          d="M12 12c-1.2-2.4-1.2-5.2 0-6.8 1.2 1.6 1.2 4.4 0 6.8Z"
+          transform={`rotate(${deg} 12 12)`}
+        />
+      ))}
+      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" fillOpacity="0.55" />
+    </Svg>
+  );
+}
+
 export function ClockDoodle({ className, ...rest }: DoodleProps) {
   return (
     <Svg className={className} {...rest}>

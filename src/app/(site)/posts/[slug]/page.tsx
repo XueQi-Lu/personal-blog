@@ -9,10 +9,13 @@ import {
   BookmarkDoodle,
   Heart,
   PinDoodle,
+  Sakura,
   Sparkle,
   SpeechBubble,
   Star,
+  WaveRule,
 } from "@/components/site/Doodles";
+import { ReadingProgress } from "@/components/site/ReadingProgress";
 import { SmartImage } from "@/components/site/SmartImage";
 import { getAdjacentPosts, getLatestPosts, getPostBySlug } from "@/lib/posts";
 import { getSite } from "@/lib/site";
@@ -67,6 +70,7 @@ export default async function PostDetailPage({ params }: { params: Params }) {
 
   return (
     <div className="pt-4">
+      <ReadingProgress />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-10">
         {/* ------------------------------------------------------------ */}
         {/* 正文                                                          */}
@@ -109,61 +113,100 @@ export default async function PostDetailPage({ params }: { params: Params }) {
             </div>
           )}
 
-          <header className="relative">
-            <div className="flex flex-wrap items-center gap-2.5">
-              {post.category && (
-                <Link
-                  href={`/categories/${post.category.slug}`}
-                  className="pill"
-                >
-                  {post.category.name}
-                </Link>
-              )}
-              <span className="hand text-[17px] text-muted">第 {no} 篇</span>
-            </div>
+          <div className="card relative px-5 py-7 sm:px-9 sm:py-10">
+            <span
+              aria-hidden
+              className="tape absolute -left-4 -top-2.5 h-5 w-[72px] rotate-[-12deg]"
+            />
+            <span
+              aria-hidden
+              className="paper-grid-fine pointer-events-none absolute inset-0 rounded-[inherit] opacity-60"
+            />
 
-            <h1 className="mt-4 font-brush text-[2.1rem] leading-[1.2] text-fg sm:text-[2.9rem]">
-              {post.title}
-            </h1>
+            <header className="relative">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {post.category && (
+                  <Link
+                    href={`/categories/${post.category.slug}`}
+                    className="pill"
+                  >
+                    {post.category.name}
+                  </Link>
+                )}
+                <span className="hand text-[17px] text-muted">第 {no} 篇</span>
+              </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-dashed border-line/25 py-3 text-[13px] text-muted">
-              <span className="flex items-center gap-2">
-                <span className="relative block h-7 w-7 overflow-hidden rounded-full border-2 border-white shadow-sm dark:border-panel">
-                  <SmartImage
-                    src={site.avatarUrl || "/avatar.webp"}
-                    alt={site.siteName}
-                    sizes="28px"
-                    className="h-full w-full object-cover"
-                  />
+              <h1 className="mt-4 font-brush text-[2.1rem] leading-[1.2] text-fg sm:text-[2.9rem]">
+                {post.title}
+              </h1>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-dashed border-line/25 py-3 text-[13px] text-muted">
+                <span className="flex items-center gap-2">
+                  <span className="relative block h-7 w-7 overflow-hidden rounded-full border-2 border-white shadow-sm dark:border-panel">
+                    <SmartImage
+                      src={site.avatarUrl || "/avatar.webp"}
+                      alt={site.siteName}
+                      sizes="28px"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                  <span className="font-brush text-[15px] text-fg">{site.siteName}</span>
                 </span>
-                <span className="font-brush text-[15px] text-fg">{site.siteName}</span>
-              </span>
-              <time dateTime={post.publishedAt?.toISOString()} className="flex items-center gap-1.5">
-                <PinDoodle className="h-3.5 w-3.5 text-azure" />
-                {formatDate(post.publishedAt)}
-              </time>
-              <span>阅读约 {post.readingTime} 分钟</span>
+                <time dateTime={post.publishedAt?.toISOString()} className="flex items-center gap-1.5">
+                  <PinDoodle className="h-3.5 w-3.5 text-azure" />
+                  {formatDate(post.publishedAt)}
+                </time>
+                <span>阅读约 {post.readingTime} 分钟</span>
+              </div>
+
+              {post.excerpt && (
+                <p className="mt-5 text-[14px] leading-[1.95] text-muted">{post.excerpt}</p>
+              )}
+            </header>
+
+            <div className="relative mt-8">
+              <Markdown content={post.content} />
             </div>
 
-            {post.excerpt && (
-              <p className="mt-5 text-[14px] leading-[1.95] text-muted">{post.excerpt}</p>
+            {post.tags.length > 0 && (
+              <div className="relative mt-11 flex flex-wrap items-center gap-2">
+                <span className="hand mr-1 text-[17px] text-muted">贴在这里：</span>
+                {post.tags.map(({ tag }) => (
+                  <Link key={tag.id} href={`/tags/${tag.slug}`} className="pill">
+                    #{tag.name}
+                  </Link>
+                ))}
+              </div>
             )}
-          </header>
 
-          <div className="mt-8">
-            <Markdown content={post.content} />
-          </div>
-
-          {post.tags.length > 0 && (
-            <div className="mt-11 flex flex-wrap items-center gap-2">
-              <span className="hand mr-1 text-[17px] text-muted">贴在这里：</span>
-              {post.tags.map(({ tag }) => (
-                <Link key={tag.id} href={`/tags/${tag.slug}`} className="pill">
-                  #{tag.name}
-                </Link>
-              ))}
+            {/* 落款：手绘「完」+ 猫耳小人贴纸 */}
+            <div className="relative mt-10 flex flex-col items-center gap-5 border-t border-dashed border-line/20 pt-7 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+              <WaveRule className="hidden h-2.5 w-28 text-azure/45 sm:block" />
+              <div className="flex items-center gap-3">
+                <span aria-hidden className="h-px w-7 bg-line/25" />
+                <Sakura className="h-4 w-4 text-accent/70" />
+                <span className="hand text-[19px] text-muted">完</span>
+                <Sakura className="h-4 w-4 rotate-[24deg] text-accent/70" />
+                <span aria-hidden className="h-px w-7 bg-line/25" />
+              </div>
+              <div className="pointer-events-none relative w-[84px] rotate-[4deg] sm:w-[92px] sm:justify-self-end">
+                <span
+                  aria-hidden
+                  className="screentone absolute -left-4 top-7 h-14 w-14 rounded-full opacity-60"
+                />
+                <span className="sticker relative block w-full">
+                  <span className="relative block aspect-[384/500] w-full">
+                    <SmartImage
+                      src="/doodles/chibi-neko.webp"
+                      alt=""
+                      sizes="96px"
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                </span>
+              </div>
             </div>
-          )}
+          </div>
 
           <nav className="mt-10 grid gap-4 sm:grid-cols-2">
             {prev ? (

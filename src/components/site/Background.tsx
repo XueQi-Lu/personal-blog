@@ -3,6 +3,7 @@ import {
   CompassRose,
   Heart,
   Paperclip,
+  Sakura,
   Sparkle,
   Star,
 } from "@/components/site/Doodles";
@@ -120,6 +121,11 @@ export function Background({ edgeText = true }: { edgeText?: boolean }) {
       <Sparkle className="absolute left-8 bottom-[16%] hidden h-5 w-5 text-azure/[0.18] lg:block" />
       <Heart className="absolute left-[31%] bottom-3 hidden h-4 w-4 rotate-[-8deg] text-accent/[0.12] lg:block" />
       <CatSilhouette className="absolute bottom-5 right-7 hidden h-8 w-8 rotate-[7deg] text-line/[0.12] lg:block" />
+
+      {/* sakura petals drifting across the margins */}
+      <Sakura className="absolute left-[3%] top-[30%] hidden h-5 w-5 rotate-[14deg] text-accent/30 md:block" />
+      <Sakura className="absolute right-[3.5%] top-[58%] hidden h-6 w-6 rotate-[-10deg] text-accent/25 lg:block" />
+      <Sakura className="absolute left-[42%] top-[3.5%] hidden h-4 w-4 rotate-[28deg] text-accent/25 xl:block" />
 
       {edgeText && (
         <>

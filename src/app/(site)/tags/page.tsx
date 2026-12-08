@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { CompassRose, Sparkle, Star } from "@/components/site/Doodles";
+import { SmartImage } from "@/components/site/SmartImage";
 import { getTagsWithCounts } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
@@ -37,8 +38,21 @@ export default async function TagsPage() {
           <p className="mt-2 text-sm text-muted">还没有标签。</p>
         </div>
       ) : (
-        <div className="card relative overflow-hidden p-7 sm:p-9">
-          <div className="paper-grid-fine absolute inset-0 opacity-70" aria-hidden />
+        <div className="card relative p-7 sm:p-9">
+          <div className="paper-grid-fine absolute inset-0 rounded-[inherit] opacity-70" aria-hidden />
+          <div className="pointer-events-none absolute -top-9 right-7 hidden w-[96px] rotate-[5deg] sm:block">
+            <span aria-hidden className="screentone absolute -left-4 top-8 h-14 w-14 rounded-full opacity-60" />
+            <span className="sticker relative block w-full">
+              <span className="relative block aspect-[384/500] w-full">
+                <SmartImage
+                  src="/doodles/chibi-neko.webp"
+                  alt=""
+                  sizes="96px"
+                  className="h-full w-full object-contain"
+                />
+              </span>
+            </span>
+          </div>
           <div className="relative flex flex-wrap items-center gap-x-4 gap-y-5">
             {tags
               .slice()

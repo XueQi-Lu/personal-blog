@@ -7,6 +7,7 @@ import {
   Heart,
   MailDoodle,
   Paperclip,
+  Sakura,
   Sparkle,
   SpeechBubble,
   Star,
@@ -386,6 +387,15 @@ export default async function HomePage() {
           <span className="stamp shrink-0 rotate-[2deg] text-[15px]">NO.{no}</span>
         </Link>
       </section>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* 收尾：手绘落款                                                   */}
+      {/* ---------------------------------------------------------------- */}
+      <div className="flex items-center justify-center gap-3 text-muted">
+        <Sakura className="h-4 w-4 text-accent/70" />
+        <span className="hand text-[17px]">今天也写到这里</span>
+        <Sakura className="h-4 w-4 rotate-[24deg] text-accent/70" />
+      </div>
     </div>
   );
 }
