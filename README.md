@@ -35,15 +35,16 @@
 | --- | --- |
 | ![首页桌面](docs/preview/01-home-desktop.webp) | ![首页手机](docs/preview/02-home-mobile.webp) |
 
-| 文章详情 | 文章列表 · 手机 |
+| 文章详情（整页） | 文章列表 · 手机 |
 | --- | --- |
 | ![文章详情](docs/preview/03-post-desktop.webp) | ![文章列表手机](docs/preview/04-posts-mobile.webp) |
 
-| 后台概览 | Markdown 编辑器 |
+| 后台概览 | Markdown 编辑器（整页） |
 | --- | --- |
 | ![后台概览](docs/preview/05-admin-dashboard.webp) | ![编辑器](docs/preview/06-admin-editor.webp) |
 
-截图位于 `docs/preview/`（WebP，仅用于文档，不参与站点构建）。
+截图位于 `docs/preview/`（WebP，仅用于文档，不参与站点构建）。标了「整页」的是从头到尾的完整页面，
+另外两张手机图取景到最后一个完整卡片为止——页面比手机屏幕长得多，截半屏没有意义。
 
 ---
 
