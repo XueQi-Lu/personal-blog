@@ -31,7 +31,7 @@
 
 ## 预览
 
-| 首页 · 桌面 | 首页 · 手机 |
+| 首页 · 桌面（整页） | 首页 · 手机 |
 | --- | --- |
 | ![首页桌面](docs/preview/01-home-desktop.webp) | ![首页手机](docs/preview/02-home-mobile.webp) |
 
