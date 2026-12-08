@@ -35,4 +35,25 @@ CSS 与内联 SVG 绘制，不含第三方图片。仓库里唯一的位图素�
 
 ## 字体
 
-- Ma Shan Zheng、Noto Serif SC、Caveat —— 经 Google Fonts 加载，均为 SIL Open Font License 1.1。
+本站使用的三款字体全部是 **SIL Open Font License 1.1** 的免费字体，可商用、可再分发
+（再分发时不得改名出售、须保留许可与版权声明）：
+
+| 字族 | 用途 | 许可 |
+| --- | --- | --- |
+| Ma Shan Zheng（马善政毛笔楷书） | 大标题、`.brush` | OFL 1.1 |
+| Noto Serif SC（思源宋体） | 正文 | OFL 1.1 |
+| Caveat | 手写批注、`.hand`、印章 | OFL 1.1 |
+
+字体文件**自托管**在 `public/fonts/`，不再从 `fonts.googleapis.com` 加载 —— 该域名在
+中国大陆不可达，会让整站的 FCP 卡在跨域渲染阻塞样式上。
+
+- `scripts/fetch-fonts.mjs`：从 Google Fonts 拉取 CSS 与全部 woff2 分片，按内容哈希
+  命名后写入 `public/fonts/`，并生成 `src/app/fonts.css`；同时把三份 OFL 许可原文
+  抓成 `public/fonts/{caveat,mashanzheng,notoserifsc}-OFL.txt` 一起分发
+- Google 对这三款字族是「一个可变字体文件 + 每个请求字重重复声明一次」，脚本把同一
+  文件的多个字重块合并成 `font-weight: 400 700` 这样的区间，样式表因此小一半
+- `next.config.ts` 给 `/fonts/*` 加了 `max-age=31536000, immutable`
+- 重新生成：`node scripts/fetch-fonts.mjs`
+
+许可原文以上方三个 `-OFL.txt` 文件为准，上游仓库为
+[google/fonts](https://github.com/google/fonts)。

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import "highlight.js/styles/atom-one-dark.css";
+import "./fonts.css";
 import "./globals.css";
 
 import { assertServerEnv, ConfigError } from "@/lib/env";
@@ -82,12 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN" data-theme="light" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Caveat:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
-        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen antialiased">{children}</body>

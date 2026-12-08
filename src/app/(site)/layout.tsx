@@ -8,9 +8,15 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
   return (
     <>
+      <a href="#main" className="skip-link">
+        跳到正文
+      </a>
       <Background />
       <Header site={site} />
-      <main className="page-in mx-auto w-full max-w-6xl px-4 pb-24 pt-8 sm:px-6 md:pb-12">
+      <main
+        id="main"
+        className="page-in mx-auto w-full max-w-6xl px-4 pb-24 pt-8 sm:px-6 md:pb-12"
+      >
         {children}
       </main>
       <Footer site={site} />

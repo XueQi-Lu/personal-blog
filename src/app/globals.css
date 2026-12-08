@@ -65,6 +65,34 @@ body {
   color: #fff;
 }
 
+/* Keyboard focus: one consistent ring for everything that isn't a button or a
+   field (those define their own in the components layer). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-azure));
+    outline-offset: 3px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 60;
+  background: rgb(var(--c-panel));
+  border: 1px solid rgb(var(--c-line) / 0.22);
+  border-radius: 999px;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgb(var(--c-fg));
+  box-shadow: 0 10px 18px -16px rgb(var(--c-shadow) / 0.8);
+  transition: top 150ms ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -663,6 +691,26 @@ body {
 }
 .twinkle {
   animation: twinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--c-line) / 0.05),
+    rgb(var(--c-line) / 0.12),
+    rgb(var(--c-line) / 0.05)
+  );
+  background-size: 200% 100%;
+  border-radius: 6px;
+  animation: skeleton 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

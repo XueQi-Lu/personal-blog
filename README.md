@@ -3,9 +3,10 @@
 一个「手账拼贴 · 生活观察笔记」风格的个人博客，基于 **Next.js App Router + TypeScript + Tailwind CSS + Prisma / PostgreSQL** 构建，自带单管理员后台。
 
 - 米白格线纸面 + 墨蓝毛笔标题 + 朱红印章，胶带、贴纸、撕纸边、回形针等装饰全部用 CSS / 内联 SVG 绘制；照片使用免费可商用的 Unsplash License 素材（见 `docs/CREDITS.md`）。
-- 字体：Ma Shan Zheng（毛笔标题）、Noto Serif SC（正文）、Caveat（手写英文批注），通过 Google Fonts `<link>` 加载。
+- 字体：Ma Shan Zheng（毛笔标题）、Noto Serif SC（正文）、Caveat（手写英文批注），均为 OFL 免费字体，由 `scripts/fetch-fonts.mjs` 镜像到 `public/fonts/` 自托管（不依赖 fonts.googleapis.com）。
 - 支持亮 / 暗主题切换（默认亮色「纸面」，暗色为「夜间书桌」），尊重 `prefers-reduced-motion`。
 - 移动端底部导航、懒加载图片、响应式布局（390px 无横向溢出）。
+- 前台有路由级骨架屏（`loading.tsx`）与错误边界（`error.tsx`），慢查询时先出纸面再填内容；键盘可达（统一焦点环 + 「跳到正文」链接）。
 - Markdown 文章、代码高亮、阅读时间、上一篇 / 下一篇。
 - 后台支持文章增删改、草稿 / 发布 / 定时发布、封面上传、分类与标签管理。
 
@@ -34,7 +35,7 @@
 | 框架 | Next.js 15（App Router、Server Actions） |
 | 语言 | TypeScript |
 | 样式 | Tailwind CSS 3 + `@tailwindcss/typography`，设计令牌集中在 `src/app/globals.css` |
-| 字体 | Google Fonts：Ma Shan Zheng / Noto Serif SC / Caveat |
+| 字体 | 自托管 Google Fonts 镜像：Ma Shan Zheng / Noto Serif SC / Caveat（OFL 1.1） |
 | 数据库 | PostgreSQL + Prisma 6 |
 | Markdown | react-markdown + remark-gfm + rehype-highlight |
 | 认证 | HMAC-SHA256 签名 httpOnly Cookie + scrypt 密码哈希 |

@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
     // `npm run lint` is the source of truth; keep builds fast and deterministic.
     ignoreDuringBuilds: true,
   },
+  async headers() {
+    return [
+      {
+        // Mirrored by scripts/fetch-fonts.mjs with content-hashed filenames.
+        source: "/fonts/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
 };
 
 if (!process.env.NEXT_PUBLIC_SITE_URL) {
