@@ -33,6 +33,11 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
   },
+  alternates: {
+    types: {
+      "application/rss+xml": [{ url: "/feed.xml", title: "雪の間 RSS 订阅" }],
+    },
+  },
 };
 
 export const viewport: Viewport = {
