@@ -92,6 +92,14 @@ export function Footer({ site }: { site: SiteInfo }) {
                 </li>
               )}
               <li>
+                <a
+                  href="/feed.xml"
+                  className="inline-flex items-center gap-2 text-fg/80 transition-colors hover:text-accent"
+                >
+                  <Heart className="h-3 w-3 text-accent/70" /> RSS 订阅
+                </a>
+              </li>
+              <li>
                 <Link
                   href="/admin"
                   className="inline-flex items-center gap-2 text-muted transition-colors hover:text-accent"
