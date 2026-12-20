@@ -3,7 +3,7 @@
 > 一个「手账拼贴 / 生活观察笔记」风格的个人博客：米白格线纸、墨蓝毛笔字、朱红印章，
 > 胶带和贴纸都是 CSS 与内联 SVG 画的。基于 Next.js 15 App Router，自带单管理员后台。
 
-[![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-15-000?logo=nextdotjs)](https://nextjs.org/)
 [![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma)](https://www.prisma.io/)
 [![Third-party requests](https://img.shields.io/badge/third--party%20requests-0-yellowgreen)](docs/CREDITS.md)
@@ -322,7 +322,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 ## 素材与许可
 
-- **代码**：MIT，见 [LICENSE](./LICENSE)。
+- **代码**：MITNC-1.0（MIT + NO CLAUDE，排除 Anthropic, PBC；source-available，非 OSI 开源），见 [LICENSE](./LICENSE)。
 - **字体**：Ma Shan Zheng、Noto Serif SC、Caveat 均为 SIL Open Font License 1.1，
   许可原文随字体一起放在 `public/fonts/*-OFL.txt`。
 - **照片**：4 张封面来自 Unsplash（Unsplash License，可免费商用、无需署名）。
@@ -334,6 +334,6 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 ## License
 
-MIT © 2026 XueQi-Lu
+MITNC-1.0 © 2026 XueQi-Lu
 
 See [LICENSE](./LICENSE) for details.
